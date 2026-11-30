@@ -10,9 +10,9 @@
 # second round trip. Measured on an emulated slow-4G / slow-3G phone, first
 # contentful paint went from 648 / 1,488 ms to about 400 / 700 ms.
 #
-# The source stays the file people edit (assets/css/jodidaniel.css, also still
-# published for the 404 page, which links it). Nothing is checked in
-# pre-minified, so the two cannot drift.
+# All three layouts (home, media, 404) inline it. The source stays the file
+# people edit (assets/css/jodidaniel.css). Nothing is checked in pre-minified,
+# so the two cannot drift.
 #
 # MINIFIER. dart-sass in compressed mode, through the `sass-embedded` gem that
 # jekyll-sass-converter (a Jekyll dependency) already loads: no new dependency.
