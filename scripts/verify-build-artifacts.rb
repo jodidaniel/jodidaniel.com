@@ -249,8 +249,8 @@ end
 puts "== 404 page is the site's own, and the icon set is Jodi's =="
 # The 404 used to take the cms-platform theme's `default` layout: dark, unrelated
 # to this site, with an "RSS" link to a feed that has no entries.
-check(failures, "404.html uses the site's own stylesheet, not the theme's main.css") do
-  notfound_html&.include?("/assets/css/jodidaniel.css") && !notfound_html.include?("/assets/css/main.css")
+check(failures, "404.html uses the site's own stylesheet (inlined), not the theme's main.css") do
+  notfound_html&.match?(%r{<style>[^<]*\.not-found\{}) && !notfound_html.include?("/assets/css/main.css")
 end
 check(failures, "404.html advertises no feed (no RSS link, no alternate feed <link>)") do
   notfound_html && !notfound_html.include?("feed.xml") && !notfound_html.match?(/>\s*RSS\s*</) &&
@@ -873,18 +873,19 @@ font_preload_pages.each do |page|
 end
 
 puts
-puts "== The stylesheet is inlined and minified on the home and media pages =="
+puts "== The stylesheet is inlined and minified on the home, 404 and media pages =="
 # jodidaniel.css was the only render-blocking request on these pages: a second
 # round trip before first paint, 54% of it comments. _plugins/inline_css.rb now
 # minifies it at build time and the layouts put it in a <style> (measured, slow
-# 4G: first contentful paint 648 -> ~400 ms). The readable file stays the edited
-# source and is still published for the 404 page. Parsed with scans of lexical
-# tokens (<link>, <style>, url(), braces), not a CSS parser.
+# 4G: first contentful paint 648 -> ~400 ms). The 404 inlines it too. The
+# readable file stays the edited source. Parsed with scans of lexical tokens
+# (<link>, <style>, url(), braces), not a CSS parser.
 css_source = File.read(File.join(ROOT, "assets", "css", "jodidaniel.css"), encoding: "utf-8")
-css_source_rules = css_source.gsub(%r{/\*.*?\*/}m, "").count("{")
-inline_pages = ["index.html"] + Dir.glob(File.join(SITE, "media", "*", "index.html")).sort.map { |f| f.delete_prefix("#{SITE}/") }
-check(failures, "the build has the home page and at least one media page to check (#{inline_pages.size} pages)") do
-  inline_pages.size >= 2
+css_source_code = css_source.gsub(%r{/\*.*?\*/}m, "")
+css_source_rules = css_source_code.count("{")
+inline_pages = ["index.html", "404.html"] + Dir.glob(File.join(SITE, "media", "*", "index.html")).sort.map { |f| f.delete_prefix("#{SITE}/") }
+check(failures, "the build has the home page, the 404 and at least one media page to check (#{inline_pages.size} pages)") do
+  inline_pages.size >= 3
 end
 inline_pages.each do |page|
   html = read(File.join(SITE, page)).to_s
@@ -897,8 +898,8 @@ inline_pages.each do |page|
   check(failures, "#{page} inlines the stylesheet in a <style> element") do
     !inline.empty? && inline.include?("body") && inline.include?("@media")
   end
-  check(failures, "#{page} inline CSS is minified: no comments, no newlines, under 60% of the source (#{inline.bytesize} of #{css_source.bytesize} bytes)") do
-    !inline.empty? && !inline.include?("/*") && !inline.include?("\n") && inline.bytesize < css_source.bytesize * 0.6
+  check(failures, "#{page} inline CSS is minified: no comments, no newlines, under 80% of the source without comments (#{inline.bytesize} of #{css_source_code.bytesize} bytes)") do
+    !inline.empty? && !inline.include?("/*") && !inline.include?("\n") && inline.bytesize < css_source_code.bytesize * 0.8
   end
   check(failures, "#{page} inline CSS keeps every rule of the source (#{css_source_rules} braces)") do
     inline.count("{") == css_source_rules && inline.count("}") == css_source_rules

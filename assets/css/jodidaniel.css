@@ -1,11 +1,11 @@
-/* Self-hosted fonts (latin subset, woff2; sources and OFL licenses in
+/* The site's only stylesheet. Every layout (home, media, 404) inlines it,
+   minified, at build time (_plugins/inline_css.rb): edit it here.
+
+   Self-hosted fonts (latin subset, woff2; sources and OFL licenses in
    assets/fonts/SOURCES.txt). Raleway is one variable file limited to the
-   600-700 weight axis, the only weights the site sets (headings 700, labels
-   600): a Raleway rule at any other weight renders at the nearest of the two.
-   `swap` shows fallback text at once and swaps the font in when it arrives.
-   The two critical files are preloaded in the layouts' <head>. The home and
-   media layouts inline this file, minified (_plugins/inline_css.rb); edit it
-   here. */
+   600-700 weight axis, the only weights the site sets; a Raleway rule at any
+   other weight renders at the nearer of the two. The two first-paint files
+   are preloaded by _includes/head-start.html. */
 @font-face {
     font-family: 'Raleway';
     font-style: normal;
@@ -24,6 +24,7 @@
     unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+/* 400 is used only by <strong> in the accomplishments list (`bolder` than 300). */
 @font-face {
     font-family: 'Source Sans Pro';
     font-style: normal;
@@ -42,41 +43,30 @@
     unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+/* The palette. scripts/a11y_rules.rb resolves these var()s when it scores
+   contrast, so a color stays checked wherever it is used. */
+:root {
+    --navy: #1a3a5c;
+    --blue: #2d5a7b;
+    --teal: #5dd9e8;
+    --muted: #5a6a7a;
+    --meta: #5f6f7f;
+    --panel: #f8fafc;
+    --hairline: #e8eef3;
+    --heading-font: 'Raleway', sans-serif;
+    --radius: 0.5rem;
+    --lift-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-/* issue #198 item 3: NOT `scroll-behavior: smooth` here. That CSS property
-   governs every browser-native "scroll an element into view" — including
-   the one the browser runs on every keyboard Tab focus move, not just the
-   nav-pill/back-to-top anchor clicks it was meant for. With it global, a
-   brisk keyboard tabber trails the focus ring by ~150ms/press and it sits
-   off-viewport for ~2 Tab stops across the page's largest gap
-   (Expertise -> Media). CSS has no way to scope scroll-behavior to only
-   *some* scroll-into-view triggers, so the smooth scroll for pill/
-   back-to-top clicks is done explicitly in JS (see the inline <script> in
-   _layouts/home.html) via scrollIntoView({behavior:'smooth'}), leaving the
-   default (instant) scroll-behavior below to govern keyboard focus jumps. */
-html {
-    scroll-behavior: auto;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    /* Standard-practice guard: if scroll-behavior: smooth is ever
-       reintroduced here (or by a future rule), reduced-motion visitors
-       still get instant scrolling. The back-to-top control's own
-       show/hide + hover motion is disabled too — it's new in this same
-       change, so it starts out motion-safe. */
-    html {
-        scroll-behavior: auto;
-    }
-
-    .back-to-top {
-        transition: none;
-    }
-}
+/* No `scroll-behavior: smooth` anywhere (issue #198 item 3): it also governs
+   the scroll on every keyboard Tab, so focus trailed off-screen. The nav pill
+   and back-to-top clicks scroll smoothly from the script in _layouts/home.html. */
 
 /* Skip link (WCAG 2.4.1): the first tab stop, hidden until it has focus. */
 .skip-link {
@@ -84,9 +74,9 @@ html {
     top: 0;
     left: 0;
     padding: 0.75rem 1.25rem;
-    background: #1a3a5c;
+    background: var(--navy);
     color: #ffffff;
-    font-family: 'Raleway', sans-serif;
+    font-family: var(--heading-font);
     font-weight: 600;
     text-decoration: none;
     transform: translateY(-120%);
@@ -95,16 +85,14 @@ html {
 .skip-link:focus {
     transform: translateY(0);
     z-index: 10;
-    outline: 3px solid #5dd9e8;
+    outline: 3px solid var(--teal);
     outline-offset: 2px;
 }
 
-/* issue #198 item 3 (companion to the JS focus handoff in _layouts/home.html):
-   activating a nav pill moves focus to the target section so keyboard Tab
-   resumes from there. That section is focused programmatically, not tabbed to,
-   so it must not paint a focus ring around the whole box -- the visitor did not
-   navigate to it by keyboard. Scoped tightly to the roving tabindex="-1" targets
-   so it can never suppress a real, user-initiated focus indicator elsewhere. */
+/* A section focused by script after a nav pill click (issue #198 item 3), or
+   <main> after the skip link, was not reached by Tab: no ring around the box.
+   Only these tabindex="-1" targets; a11y_rules.rb rejects any other
+   `outline: none`. */
 main[tabindex="-1"]:focus,
 section[tabindex="-1"]:focus,
 body[tabindex="-1"]:focus {
@@ -120,17 +108,14 @@ body {
     min-height: 100vh;
 }
 
-/* These custom layouts load this stylesheet without the platform's main.css,
-   so keep its responsive embed and bare-table rules here, matching the
-   theme's (cms-platform#540). */
+/* The platform's main.css is not loaded here, so keep its responsive embed
+   and bare-table rules (cms-platform#540). A sized embed keeps 16:9 as it
+   shrinks; an author can set another aspect-ratio inline. */
 iframe {
     box-sizing: border-box;
     max-width: 100%;
 }
 
-/* A fixed-size embed (width and height attributes, e.g. a video) scales its
-   height with its width at 16:9 instead of keeping its authored height and
-   squashing. An author can set another aspect-ratio inline. */
 iframe[width][height] {
     height: auto;
     aspect-ratio: 16 / 9;
@@ -142,14 +127,9 @@ table:not([class]) {
     overflow-x: auto;
 }
 
-/* Gradient dither — break up Firefox/WebKit color banding on the page
-   background. Chromium dithers CSS gradients; Firefox/Safari don't, so the
-   135deg linear gradient above shows visible stair-step bands on those
-   engines (caught by the platform glow-banding e2e). A near-invisible
-   (3.5% opacity) fractal-noise overlay scatters the quantization so the
-   transition reads smooth. Fixed + pointer-events:none + z-index:-1 keeps
-   it behind all content (the white cards sit on top); only the exposed
-   gradient margins carry the dither. Same technique as the platform theme. */
+/* Gradient dither: Firefox and WebKit band the gradient above (Chromium
+   dithers it; the platform glow-banding e2e catches it). A 3.5% fractal-noise
+   overlay behind all content scatters the bands. Do not remove. */
 body::after {
     content: '';
     position: fixed;
@@ -160,7 +140,6 @@ body::after {
     z-index: -1;
 }
 
-/* Fade-in slide-up animation */
 @keyframes fadeSlideIn {
     from {
         opacity: 0;
@@ -187,30 +166,14 @@ body::after {
 .delay-8 { animation-delay: 1.4s; }
 .delay-9 { animation-delay: 1.6s; }
 
-/* WCAG 2.2 AA: the fade-in above starts every block at opacity 0 and reveals
-   it over up to ~2.2 s (0.8 s animation + the longest delay). A visitor who
-   asked for reduced motion gets the content at once, with no fade or slide.
-   After the rules it overrides, so the cascade order decides it. */
-@media (prefers-reduced-motion: reduce) {
-    .animate-in {
-        animation: none;
-        opacity: 1;
-        transform: none;
-    }
-}
-
 .site-wrapper {
     max-width: 74rem;
     margin: 0 auto;
     padding: 2rem;
 }
 
-/* Feedback item 2: this padding (plus .intro-nav's margin-top/padding-top
-   below, and the phone-only photo/gap shrink in the 767px media query) is
-   the "above the fold" spacing budget -- tuned against measure-fold.js
-   (docs/CONTENT-MODEL.md) at all six of its viewports, not eyeballed. The
-   header still needs to read as a header, so this trims it rather than
-   collapsing it to zero. */
+/* The header and .intro-nav spacing (and their phone overrides) is the
+   above-the-fold budget, tuned with measure-fold.js (docs/CONTENT-MODEL.md). */
 header {
     text-align: center;
     padding: 2rem 2rem 1.5rem;
@@ -223,11 +186,11 @@ header .site-name a {
     text-decoration: none;
 }
 
-/* `.site-name` is the site name on pages whose own h1 is the item title
-   (_layouts/media.html): a <p> that looks exactly like the header h1. */
+/* `.site-name` is the site name where the page's h1 is something else (media
+   item, 404): a <p> that looks exactly like the header h1. */
 header h1,
 header .site-name {
-    font-family: 'Raleway', sans-serif;
+    font-family: var(--heading-font);
     font-size: 3rem;
     font-weight: 700;
     letter-spacing: 0.15em;
@@ -235,13 +198,9 @@ header .site-name {
     margin-bottom: 0.5rem;
 }
 
-/* Weight 600 (the heaviest Source Sans Pro file the site ships) makes the
-   20px tagline WCAG "large text" (bold, at least 18.66px), so it needs 3:1
-   over the page gradient, not 4.5:1. At weight 300 it measured 3.6:1 where it
-   crosses the middle of the gradient. The 16px phone size below is not large
-   text and keeps weight 600 too; scripts/a11y_rules.rb asserts both. The
-   20px size holds down to 600px wide: at 16px, 600-767px wide on a short
-   page, it was 4.30:1, under the 4.5:1 normal text needs. */
+/* Weight 600 makes the 20px tagline WCAG large text (3:1 over the gradient);
+   the 16px phone size needs 4.5:1, so it only applies below 600px wide.
+   scripts/a11y_rules.rb scores both. */
 header .tagline {
     font-size: 1.25rem;
     font-weight: 600;
@@ -251,22 +210,22 @@ header .tagline {
 
 .container {
     background: #ffffff;
-    border-radius: 0.5rem;
+    border-radius: var(--radius);
     padding: 3rem;
     margin-bottom: 2rem;
     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
 }
 
 .section-title {
-    font-family: 'Raleway', sans-serif;
+    font-family: var(--heading-font);
     font-size: 0.85rem;
     font-weight: 700;
     letter-spacing: 0.15em;
     text-transform: uppercase;
-    color: #2d5a7b;
+    color: var(--blue);
     margin-bottom: 1.5rem;
     padding-bottom: 0.75rem;
-    border-bottom: 2px solid #5dd9e8;
+    border-bottom: 2px solid var(--teal);
     display: inline-block;
 }
 
@@ -279,14 +238,13 @@ header .tagline {
 
 .profile-placeholder {
     width: 180px;
-    flex-shrink: 0;
 }
 
 .profile-image {
     width: 100%;
     max-width: 180px;
     height: auto; /* the width/height attributes only reserve the box */
-    border-radius: 0.5rem;
+    border-radius: var(--radius);
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
@@ -297,76 +255,53 @@ header .tagline {
 }
 
 .intro-text h2 {
-    font-family: 'Raleway', sans-serif;
+    font-family: var(--heading-font);
     font-size: 1.6rem;
     font-weight: 600;
-    color: #1a3a5c;
+    color: var(--navy);
     margin-bottom: 1rem;
     line-height: 1.3;
 }
 
-/* Jodi's 2026-08-30 feedback item 2 moved the bio paragraphs out of
-   .intro-text into their own .intro-bio block below the nav (see
-   _layouts/home.html) — .intro-text now wraps only the heading and `lead`,
-   so this rule's only remaining audience is .intro-lead's single paragraph.
-   Left in place rather than renamed/merged into .intro-lead p below so the
-   override cascade (next rule, same specificity, later in the sheet wins)
-   stays legible as "body-copy baseline, then the lead's own treatment". */
-.intro-text p {
+/* Body-copy baseline for the About card; `.intro-lead p` below overrides it
+   for the one-sentence lede on source order, so it must stay after this. */
+.intro-text p,
+.intro-bio p {
     margin-bottom: 1rem;
     font-size: 1.05rem;
     line-height: 1.85;
 }
 
-/* The one-sentence hook above the nav pills (feedback item 2) — bigger and
-   lighter than body copy so it reads as a lede, not another paragraph, and
-   with no bottom margin because it's the last thing before the nav's own
-   `margin-top` takes over the spacing (double margins here is exactly the
-   "why is there a huge gap before the buttons" bug the fold measurement in
-   docs/CONTENT-MODEL.md exists to catch). Same specificity as `.intro-text
-   p` above; wins on source order, so it must stay below it in the sheet. */
+/* No bottom margin: the nav's own margin-top does the spacing (fold budget). */
 .intro-lead p {
     font-size: 1.2rem;
     font-weight: 300;
     line-height: 1.6;
-    color: #5a6a7a;
+    color: var(--muted);
     margin-bottom: 0;
 }
 
-/* issue #197: the bio's key phrases are marked up as **bold** in
-   _data/about.yml and rendered through markdownify, so the accent styling
-   the mockup calls `.highlight` now lands on the <strong> markdownify
-   produces. All three selectors share this one block rather than
-   duplicating it (or deleting `.highlight`, which would leave the mockup's
-   class name dead) — every markup path gets the same accent color/weight.
-   `.intro-bio strong` was added here (2026-08-30) when the bio moved out of
-   .intro-text into its own block — the bio's **bold** phrases still need
-   the same accent, just from a selector that now matches where they live. */
-.highlight,
+/* The bio's **bold** phrases (markdownify gives <strong>) take the accent. */
 .intro-text strong,
 .intro-bio strong {
-    color: #2d5a7b;
+    color: var(--blue);
     font-weight: 600;
 }
 
-/* Navigation inside the about box. margin-top/padding-top trimmed for
-   feedback item 2 -- see the header comment above; this is the other half
-   of the same fold budget, tuned the same way (measure-fold.js, not by
-   eye). */
 .intro-nav {
     display: flex;
     justify-content: center;
     gap: 1rem;
     margin-top: 1.25rem;
     padding-top: 1rem;
-    border-top: 1px solid #e8eef3;
+    border-top: 1px solid var(--hairline);
     flex-wrap: wrap;
 }
 
 .intro-nav a {
-    color: #2d5a7b;
+    color: var(--blue);
     text-decoration: none;
-    font-family: 'Raleway', sans-serif;
+    font-family: var(--heading-font);
     font-size: 0.8rem;
     font-weight: 600;
     letter-spacing: 0.08em;
@@ -378,44 +313,27 @@ header .tagline {
 }
 
 .intro-nav a:hover {
-    border-bottom-color: #5dd9e8;
-    color: #1a3a5c;
+    border-bottom-color: var(--teal);
+    color: var(--navy);
 }
 
-.intro-nav a:not(:last-child)::after {
-    content: '';
-    display: none;
-}
-
-/* The bio, moved below the nav by feedback item 2 (see the comment on
-   .intro-lead p above and _layouts/home.html). Reuses .intro-nav's own
-   `border-top: 1px solid #e8eef3` rule verbatim, so the same hairline that
-   separates the lead/heading from the nav also separates the nav from the
-   bio -- one visual language for "new group of content starts here" rather
-   than inventing a second divider style. `.intro-bio p` restates the exact
-   three declarations `.intro-text p` used to give these paragraphs when
-   they lived inside .intro-text, so the bio's type size/leading is
-   unchanged by the move. */
+/* The same hairline as .intro-nav separates the nav from the bio. */
 .intro-bio {
     margin-top: 2rem;
     padding-top: 2rem;
-    border-top: 1px solid #e8eef3;
+    border-top: 1px solid var(--hairline);
 }
 
-.intro-bio p {
-    margin-bottom: 1rem;
-    font-size: 1.05rem;
-    line-height: 1.85;
+/* Event and expertise cards share one panel. An event card does not lift on
+   hover: only its title is a link (#375). */
+.event-item,
+.expertise-card {
+    padding: 1.5rem;
+    background: var(--panel);
+    border-radius: var(--radius);
+    border-left: 4px solid var(--teal);
 }
 
-/* Upcoming Events (feedback item 3). Reuses the .expertise-card visual
-   language rather than inventing a new one: same #f8fafc panel, 0.5rem
-   radius and teal left accent border. Unlike .expertise-card it does NOT
-   lift on hover: the card is not a link (only the title is), and a lift
-   suggests the whole card is clickable (#375). Each item is a two-column
-   grid -- a fixed-width date column beside the body -- collapsing to one
-   column at the same 767px breakpoint the rest of the mobile layout uses
-   (see @media (max-width: 767px) below). */
 .events-list {
     display: flex;
     flex-direction: column;
@@ -427,65 +345,56 @@ header .tagline {
     display: grid;
     grid-template-columns: 9rem 1fr;
     gap: 1.5rem;
-    padding: 1.5rem;
-    background: #f8fafc;
-    border-radius: 0.5rem;
-    border-left: 4px solid #5dd9e8;
 }
 
 .event-date {
-    font-family: 'Raleway', sans-serif;
+    font-family: var(--heading-font);
     font-size: 0.85rem;
     font-weight: 600;
-    color: #2d5a7b;
+    color: var(--blue);
 }
 
 .event-body h3 {
-    font-family: 'Raleway', sans-serif;
+    font-family: var(--heading-font);
     font-size: 1.05rem;
     font-weight: 700;
-    color: #1a3a5c;
+    color: var(--navy);
     margin-bottom: 0.25rem;
 }
 
-/* A linked title must read as a link before anyone hovers (#375): there is
-   no hover on a phone. It takes the link color the media list uses and a
-   resting underline (not color alone), and darkens and thickens on hover. An
-   event without a URL stays a plain heading. */
+/* A linked title reads as a link at rest, not only on hover (#375). */
 .event-body h3 a {
-    color: #2d5a7b;
+    color: var(--blue);
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 0.2em;
 }
 
 .event-body h3 a:hover {
-    color: #1a3a5c;
+    color: var(--navy);
     text-decoration-thickness: 2px;
 }
 
-/* Colors lifted from .timeline-item .org / .timeline-item .period -- the
-   Experience section already uses this org/meta color pairing, so Events
-   (a sibling "where/when" section) reads as the same visual language. */
 .event-org {
     font-weight: 600;
-    color: #2d5a7b;
+    color: var(--blue);
     margin-bottom: 0.25rem;
 }
 
 .event-location {
     font-size: 0.85rem;
-    color: #5f6f7f;
+    color: var(--meta);
     margin-bottom: 0.25rem;
 }
 
 .event-session {
     font-size: 0.95rem;
-    color: #5a6a7a;
+    color: var(--muted);
     margin-top: 0.5rem;
 }
 
-.expertise-grid {
+.expertise-grid,
+.media-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 1.5rem;
@@ -493,10 +402,6 @@ header .tagline {
 }
 
 .expertise-card {
-    padding: 1.5rem;
-    background: #f8fafc;
-    border-radius: 0.5rem;
-    border-left: 4px solid #5dd9e8;
     transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
@@ -506,10 +411,10 @@ header .tagline {
 }
 
 .expertise-card h3 {
-    font-family: 'Raleway', sans-serif;
+    font-family: var(--heading-font);
     font-size: 1rem;
     font-weight: 700;
-    color: #1a3a5c;
+    color: var(--navy);
     margin-bottom: 0.75rem;
     text-transform: uppercase;
     letter-spacing: 0.05em;
@@ -517,7 +422,7 @@ header .tagline {
 
 .expertise-card p {
     font-size: 0.95rem;
-    color: #5a6a7a;
+    color: var(--muted);
 }
 
 .timeline {
@@ -533,7 +438,7 @@ header .tagline {
     top: 0;
     bottom: 0;
     width: 2px;
-    background: linear-gradient(to bottom, #5dd9e8, #2d5a7b);
+    background: linear-gradient(to bottom, var(--teal), var(--blue));
 }
 
 .timeline-item {
@@ -549,35 +454,35 @@ header .tagline {
     top: 0.5rem;
     width: 12px;
     height: 12px;
-    background: #5dd9e8;
+    background: var(--teal);
     border-radius: 50%;
     border: 3px solid #ffffff;
-    box-shadow: 0 0 0 2px #5dd9e8;
+    box-shadow: 0 0 0 2px var(--teal);
 }
 
 .timeline-item h3 {
-    font-family: 'Raleway', sans-serif;
+    font-family: var(--heading-font);
     font-size: 1.1rem;
     font-weight: 700;
-    color: #1a3a5c;
+    color: var(--navy);
     margin-bottom: 0.25rem;
 }
 
 .timeline-item .org {
     font-weight: 600;
-    color: #2d5a7b;
+    color: var(--blue);
     margin-bottom: 0.5rem;
 }
 
 .timeline-item .period {
     font-size: 0.85rem;
-    color: #5f6f7f;
+    color: var(--meta);
     margin-bottom: 0.5rem;
 }
 
 .timeline-item p {
     font-size: 0.95rem;
-    color: #5a6a7a;
+    color: var(--muted);
 }
 
 .education-grid {
@@ -590,27 +495,27 @@ header .tagline {
 .education-card {
     text-align: center;
     padding: 2rem;
-    background: #f8fafc;
-    border-radius: 0.5rem;
+    background: var(--panel);
+    border-radius: var(--radius);
 }
 
 .education-card .degree {
-    font-family: 'Raleway', sans-serif;
+    font-family: var(--heading-font);
     font-size: 1.5rem;
     font-weight: 700;
-    color: #2d5a7b;
+    color: var(--blue);
     margin-bottom: 0.5rem;
 }
 
 .education-card .field {
     font-weight: 600;
-    color: #1a3a5c;
+    color: var(--navy);
     margin-bottom: 0.25rem;
 }
 
 .education-card .school {
     font-size: 0.9rem;
-    color: #5a6a7a;
+    color: var(--muted);
 }
 
 .accomplishments-list {
@@ -632,34 +537,37 @@ header .tagline {
     top: 0.6rem;
     width: 8px;
     height: 8px;
-    background: #5dd9e8;
+    background: var(--teal);
     border-radius: 50%;
 }
 
-/* Media & Publications */
-.media-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.5rem;
-    margin-top: 1.5rem;
+/* Group label above each .media-grid (authored vs. coverage): one step below
+   .section-title, one above each category's h3. */
+.media-group-heading {
+    display: block;
+    font-family: var(--heading-font);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin: 1.75rem 0 0.75rem;
 }
 
 .media-category {
-    background: #f8fafc;
-    border-radius: 0.5rem;
+    background: var(--panel);
+    border-radius: var(--radius);
     padding: 1.5rem;
 }
 
 .media-category h3 {
-    font-family: 'Raleway', sans-serif;
+    font-family: var(--heading-font);
     font-size: 0.9rem;
     font-weight: 700;
-    color: #1a3a5c;
+    color: var(--navy);
     text-transform: uppercase;
     letter-spacing: 0.05em;
     margin-bottom: 1rem;
     padding-bottom: 0.5rem;
-    border-bottom: 2px solid #5dd9e8;
+    border-bottom: 2px solid var(--teal);
     display: flex;
     align-items: center;
     gap: 0.5rem;
@@ -668,30 +576,28 @@ header .tagline {
 .media-category h3 svg {
     width: 18px;
     height: 18px;
-    fill: #2d5a7b;
+    fill: var(--blue);
 }
 
 .media-list {
     list-style: none;
 }
 
+/* The item page's back link (/#media-<slug>) lands here: leave room above it
+   for the category heading (#376). */
 .media-list li {
     margin-bottom: 0.75rem;
-    /* Issue #376: the item page's back link (/#media-<slug>) scrolls the item
-       to the viewport's top edge. Leave room above it so the card's category
-       heading is usually still in view and the reader can tell where they are. */
     scroll-margin-top: 6rem;
 }
 
-/* Issue #359: arriving at a media item's anchor (the item page's back link,
-   /#media-<slug>) must show the item, not a section still fading in. */
+/* Arriving at a media item's anchor shows it at once, not mid-fade (#359). */
 body:has(.media-list li:target) .animate-in {
     opacity: 1;
     animation: none;
 }
 
 .media-list a {
-    color: #2d5a7b;
+    color: var(--blue);
     text-decoration: none;
     font-size: 0.95rem;
     line-height: 1.5;
@@ -703,45 +609,32 @@ body:has(.media-list li:target) .animate-in {
 
 .media-list a:hover {
     background: #e8f4f8;
-    color: #1a3a5c;
+    color: var(--navy);
 }
 
 .media-list .source {
     font-size: 0.8rem;
-    color: #5f6f7f;
+    color: var(--meta);
     display: block;
     margin-top: 0.15rem;
 }
 
-/* Group label ABOVE each .media-grid inside #media -- the owner's split of
-   authored work from appearances/coverage (see _layouts/home.html's
-   media_authored_cats/media_coverage_cats). One step below .section-title
-   (the section's own heading) and one step above each category's own h3, so
-   the hierarchy reads: section title, group label, category label. */
-.media-group-heading {
-    display: block;
-    font-family: 'Raleway', sans-serif;
-    font-size: 1.05rem;
-    font-weight: 600;
-    color: #1a3a5c;
-    margin: 1.75rem 0 0.75rem;
-}
-
-/* Per-item media page (/media/<slug>/) — the target of every entry in the
-   media list above. The item title is the page's h1 (the site name above it is
-   a <p class="site-name">, styled as the header h1). Reuses .container / .section-title / .contact-link so the
-   detail page reads as the same document as the home page. */
-.media-detail h1 {
-    font-family: 'Raleway', sans-serif;
+/* Media item page (/media/<slug>/) and the 404: the card's own heading. */
+.media-detail h1,
+.not-found h1 {
+    font-family: var(--heading-font);
     font-size: 1.75rem;
     font-weight: 600;
-    color: #1a3a5c;
+    color: var(--navy);
     line-height: 1.35;
+}
+
+.media-detail h1 {
     margin-top: 1.25rem;
 }
 
 .media-detail__source {
-    color: #5f6f7f;
+    color: var(--meta);
     font-size: 1rem;
     margin-top: 0.5rem;
 }
@@ -761,14 +654,27 @@ body:has(.media-list li:target) .animate-in {
 }
 
 .media-detail__back a {
-    color: #2d5a7b;
+    color: var(--blue);
     text-decoration: none;
     transition: color 0.25s ease;
 }
 
 .media-detail__back a:hover {
-    color: #1a3a5c;
+    color: var(--navy);
     text-decoration: underline;
+}
+
+.not-found {
+    text-align: center;
+}
+
+.not-found__message {
+    font-size: 1.1rem;
+    margin-top: 1rem;
+}
+
+.not-found__actions {
+    margin-top: 2rem;
 }
 
 .contact-section {
@@ -792,10 +698,10 @@ body:has(.media-list li:target) .animate-in {
     align-items: center;
     gap: 0.5rem;
     padding: 0.75rem 1.5rem;
-    background: #2d5a7b;
+    background: var(--blue);
     color: #ffffff;
     text-decoration: none;
-    font-family: 'Raleway', sans-serif;
+    font-family: var(--heading-font);
     font-size: 0.85rem;
     font-weight: 600;
     letter-spacing: 0.05em;
@@ -805,9 +711,9 @@ body:has(.media-list li:target) .animate-in {
 }
 
 .contact-link:hover {
-    background: #1a3a5c;
+    background: var(--navy);
     transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    box-shadow: var(--lift-shadow);
 }
 
 .contact-link svg {
@@ -816,15 +722,9 @@ body:has(.media-list li:target) .animate-in {
     fill: currentColor;
 }
 
-/* issue #198 item 1: floating back-to-top affordance for a long scroll (the
-   .intro-nav pills live only in the About card, so once a visitor is deep
-   in Media/Education there's otherwise no way back but manual scrolling).
-   Hidden by default — opacity/visibility/pointer-events all off, which also
-   removes it from the tab order — so a no-JS visitor never sees or tabs
-   into a dead control. The inline <script> in _layouts/home.html adds
-   `.is-visible` past a scroll threshold and reveals it into the tab order
-   at that point. Reuses the .contact-link color/hover/shadow idiom rather
-   than introducing a new visual language. */
+/* Back-to-top (issue #198 item 1). Hidden, and out of the tab order, until the
+   script in _layouts/home.html adds `.is-visible` past a scroll threshold, so
+   a no-JS visitor never meets a dead control. */
 .back-to-top {
     position: fixed;
     right: 1.5rem;
@@ -835,10 +735,10 @@ body:has(.media-list li:target) .animate-in {
     justify-content: center;
     width: 3rem;
     height: 3rem;
-    background: #2d5a7b;
+    background: var(--blue);
     color: #ffffff;
     border-radius: 50%;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    box-shadow: var(--lift-shadow);
     text-decoration: none;
     opacity: 0;
     visibility: hidden;
@@ -853,12 +753,12 @@ body:has(.media-list li:target) .animate-in {
 }
 
 .back-to-top:hover {
-    background: #1a3a5c;
+    background: var(--navy);
     transform: translateY(-2px);
 }
 
 .back-to-top:focus-visible {
-    outline: 3px solid #5dd9e8;
+    outline: 3px solid var(--teal);
     outline-offset: 2px;
 }
 
@@ -868,22 +768,18 @@ body:has(.media-list li:target) .animate-in {
     fill: currentColor;
 }
 
-/* Footer text sits on the page gradient, up to its lightest stop (#5ba0be).
-   White at 70% opacity was 2.2:1 there. A navy band (#1a3a5c, the gradient's
-   darkest stop, at 70%) under full-white text keeps every footer text at
-   4.5:1 or better over every stop; scripts/a11y_rules.rb computes it. The
-   band only backs the footer: the page gradient is unchanged. */
+/* Footer text sits on the gradient: a navy band (the darkest stop at 70%)
+   under white text keeps it at 4.5:1 or better over every stop
+   (scripts/a11y_rules.rb computes it). Its links are underlined at rest. */
 footer {
     text-align: center;
     padding: 2rem;
     color: #ffffff;
     background: rgba(26, 58, 92, 0.7);
-    border-radius: 0.5rem;
+    border-radius: var(--radius);
     font-size: 0.9rem;
 }
 
-/* White like the footer text, so the underline (always on, not only on
-   hover) is what marks a link. */
 footer a {
     color: #ffffff;
     text-decoration: underline;
@@ -906,19 +802,11 @@ footer a:hover {
     }
 }
 
-/* issue #198 item 2: 767px (not 768px) so a 768px-wide viewport (iPad
-   portrait) lands on the >=768 tablet layout above rather than this
-   single-column phone layout. The 900px breakpoint above is unrelated and
-   deliberately untouched — it only collapses the expertise/media grids and
-   still applies on top of this one at narrower widths. */
+/* Phones: 767px, so a 768px iPad portrait keeps the tablet layout (#198). */
 @media (max-width: 767px) {
-    /* issue #198 item 1: smaller + tucked further into the corner so it
-       stays clear of content on narrow viewports. Issue #360: it must sit
-       entirely in the gutter beside the card text, which ends 3.5rem from
-       the viewport edge (2rem .site-wrapper + 1.5rem .container padding
-       below), so right + width stays within that 3.5rem. 0.5rem + 2.5rem
-       leaves 0.5rem clear; scripts/test-back-to-top-clearance.rb holds
-       the line. */
+    /* The button sits in the gutter beside card text (#360): right + width
+       stays within .site-wrapper + .container padding (3.5rem);
+       scripts/test-back-to-top-clearance.rb holds it. */
     .back-to-top {
         right: 0.5rem;
         bottom: 1rem;
@@ -926,13 +814,6 @@ footer a:hover {
         height: 2.5rem;
     }
 
-    /* Feedback item 2, phone half: the header/photo/gap trims that only
-       apply once .intro-section stacks (grid-template-columns: 1fr below)
-       -- the photo sits ABOVE the text at these widths, so its height adds
-       directly to how far the nav sits from the top, in a way it doesn't
-       in the desktop side-by-side layout. Tuned against measure-fold.js's
-       two phone viewports, same as the base-level header/.intro-nav trims
-       above. */
     header {
         padding: 0.75rem 1rem 0.5rem;
     }
@@ -963,12 +844,8 @@ footer a:hover {
         font-size: 1.5rem;
     }
 
-    /* 7 pills (up from 6, pre-Events) wrap onto 3 rows at this width, so the
-       nav's own margin-top/padding-top -- fine as a single-row gap on wider
-       viewports -- gets multiplied against the fold budget here. Trimmed
-       further than the base rule for exactly the phone widths that wrap
-       hardest (measured on measure-fold.js's narrowest viewport,
-       phone-375x667, which has the least vertical room of the six). */
+    /* The pills wrap onto three rows here, so the nav's spacing is trimmed
+       hardest (measure-fold.js, phone-375x667). */
     .intro-nav {
         gap: 0.5rem;
         margin-top: 0.75rem;
@@ -994,9 +871,6 @@ footer a:hover {
         gap: 1rem;
     }
 
-    /* The fixed 9rem date column (base rule above) only makes sense beside
-       a wide body column; collapse to one, date-above-body, same as every
-       other two-column-to-one-column layout in this breakpoint. */
     .event-item {
         grid-template-columns: 1fr;
         gap: 0.5rem;
@@ -1016,5 +890,33 @@ footer a:hover {
 
     .media-detail__actions .contact-link {
         justify-content: center;
+    }
+}
+
+/* WCAG 2.2 AA (2.3.3): reduced motion shows content at once and stops the
+   hover lifts and transitions. Last in the sheet, so it wins the cascade over
+   every rule it overrides. */
+@media (prefers-reduced-motion: reduce) {
+    .animate-in {
+        animation: none;
+        opacity: 1;
+        transform: none;
+    }
+
+    .profile-image,
+    .intro-nav a,
+    .expertise-card,
+    .media-list a,
+    .media-detail__back a,
+    .contact-link,
+    .back-to-top {
+        transition: none;
+    }
+
+    .profile-image:hover,
+    .expertise-card:hover,
+    .contact-link:hover,
+    .back-to-top:hover {
+        transform: none;
     }
 }

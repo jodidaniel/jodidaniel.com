@@ -1,0 +1,15 @@
+{%- comment -%}
+  The copyright footer (the coming-soon one while `site_live` is false), or
+  nothing when it is blank. Needs `live` and `settings`; `include.class` is the
+  <footer>'s class list.
+{%- endcomment -%}
+{%- if live -%}
+{%- assign copyright = settings.footer.copyright -%}
+{%- else -%}
+{%- assign copyright = settings.coming_soon.copyright -%}
+{%- endif -%}
+{%- if copyright and copyright != "" -%}
+<footer class="{{ include.class }}">
+            <p>{{ copyright | escape }}</p>
+        </footer>
+{%- endif -%}

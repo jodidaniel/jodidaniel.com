@@ -142,6 +142,17 @@ class A11yRulesTest < Minitest::Test
     assert(problems.any? { |p| p.include?("footer link #5dd9e8") }, problems.inspect)
   end
 
+  # --- custom properties --------------------------------------------------------------
+
+  def test_a_low_contrast_palette_color_is_still_scored_through_var
+    offenders = A11yRules.low_contrast_text(":root { --faint: #8a9aaa; }\n.event-location { color: var(--faint); }")
+    assert(offenders.any? { |o| o.include?(".event-location #8a9aaa") }, offenders.inspect)
+  end
+
+  def test_an_unknown_custom_property_is_left_unresolved
+    assert_equal "a{color:var(--nope)}", A11yRules.resolve_custom_properties("a{color:var(--nope)}")
+  end
+
   # --- reduced motion ---------------------------------------------------------------------
 
   FADE = ".animate-in { opacity: 0; animation: fadeSlideIn 0.8s ease-out forwards; }\n"

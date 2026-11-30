@@ -60,12 +60,23 @@ module A11yRules
     (lighter + 0.05) / (darker + 0.05)
   end
 
+  # `var(--name)` replaced by that custom property's value from the stylesheet's `:root` blocks,
+  # so a color is scored wherever the palette is used. An unknown name is left as is (and then
+  # reads as "not a color"). Lexical tokens only: `:root { ... }` and `var(--name)`.
+  def resolve_custom_properties(text)
+    vars = {}
+    text.scan(/:root\s*\{([^}]*)\}/) do |(body)|
+      body.scan(/(--[\w-]+)\s*:\s*([^;]+);/) { |name, value| vars[name] = value.strip }
+    end
+    text.gsub(/var\(\s*(--[\w-]+)\s*\)/) { vars.fetch(Regexp.last_match(1), Regexp.last_match(0)) }
+  end
+
   # Lexical scan of a stylesheet into [[selector, { property => value }, at_rule], ...] for every
   # declaration block, in the order each block closes. `at_rule` is the header of the enclosing
-  # @media (nil at top level). Comments are dropped first.
+  # @media (nil at top level). Comments are dropped and custom properties resolved first.
   def css_rules(css)
     rules = []
-    text = css.gsub(%r{/\*.*?\*/}m, "")
+    text = resolve_custom_properties(css.gsub(%r{/\*.*?\*/}m, ""))
     header = +"" # text since the last "{", "}" or ";" at this level: a selector or a declaration
     stack = []   # [selector, declarations] of the blocks still open
     text.each_char do |ch|

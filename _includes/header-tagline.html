@@ -1,0 +1,9 @@
+{%- comment -%} The header tagline: the coming-soon one while `site_live` is false. Needs `live` and `settings`. {%- endcomment -%}
+{%- if live -%}
+{%- assign tagline = site.data.header.tagline -%}
+{%- else -%}
+{%- assign tagline = settings.coming_soon.tagline -%}
+{%- endif -%}
+{%- if tagline and tagline != "" -%}
+<p class="tagline">{{ tagline | escape }}</p>
+{%- endif -%}
