@@ -142,7 +142,7 @@ class A11yRulesTest < Minitest::Test
     assert(problems.any? { |p| p.include?("footer link #5dd9e8") }, problems.inspect)
   end
 
-  # --- custom properties --------------------------------------------------------------
+  # --- custom properties and focus outlines -----------------------------------------------
 
   def test_a_low_contrast_palette_color_is_still_scored_through_var
     offenders = A11yRules.low_contrast_text(":root { --faint: #8a9aaa; }\n.event-location { color: var(--faint); }")
@@ -151,6 +151,13 @@ class A11yRulesTest < Minitest::Test
 
   def test_an_unknown_custom_property_is_left_unresolved
     assert_equal "a{color:var(--nope)}", A11yRules.resolve_custom_properties("a{color:var(--nope)}")
+  end
+
+  def test_outline_none_is_allowed_only_on_programmatic_focus_targets
+    css = 'main[tabindex="-1"]:focus, section[tabindex="-1"]:focus { outline: none; } .x { outline: 3px solid #000; }'
+    assert_equal [], A11yRules.suppressed_focus_outlines(css)
+    assert_equal ["a:focus", ".card"],
+                 A11yRules.suppressed_focus_outlines(css + " a:focus { outline: none; } @media (x) { .card { outline: 0; } }")
   end
 
   # --- reduced motion ---------------------------------------------------------------------
@@ -179,6 +186,7 @@ class A11yRulesTest < Minitest::Test
     <main id="main" tabindex="-1">
     <section id="about"><img class="profile-image" src="/p.jpg" alt="Name" width="180" height="180"><h2>Headline</h2></section>
     <section id="expertise"><h2 class="section-title">Expertise</h2><div><h3>Card</h3></div></section>
+    <section id="contact"><a href="https://example.com/"><svg aria-hidden="true" focusable="false"><path d="M0 0"/></svg>Profile</a></section>
     </main></div></body></html>
   HTML
 
@@ -214,6 +222,12 @@ class A11yRulesTest < Minitest::Test
   def test_a_heading_outside_main_is_reported
     html = GOOD_HOME.sub("<header><h1>Name</h1></header>", "<header><h1>Name</h1></header><h2>Stray</h2>")
     assert(A11yRules.page_problems(html, home: true).any? { |p| p.include?("outside <main>") })
+  end
+
+  def test_an_svg_icon_not_hidden_from_assistive_technology_is_reported
+    html = GOOD_HOME.sub(' aria-hidden="true"', "")
+    problems = A11yRules.page_problems(html, home: true)
+    assert(problems.any? { |p| p.include?('<svg> beside "Profile"') }, problems.inspect)
   end
 
   def test_the_skip_link_must_be_first

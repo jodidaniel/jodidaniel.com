@@ -1377,6 +1377,11 @@ footer_problems.each { |problem| puts "       ^ #{problem}" }
 check(failures, "jodidaniel.css shows .animate-in content under prefers-reduced-motion (after the fade-in rule)") do
   A11yRules.reduced_motion_shows_content?(a11y_css)
 end
+suppressed_outlines = A11yRules.suppressed_focus_outlines(a11y_css)
+check(failures, "jodidaniel.css removes the focus outline only from the tabindex=\"-1\" script/skip-link targets") do
+  suppressed_outlines.empty?
+end
+suppressed_outlines.each { |selector| puts "       ^ #{selector}" }
 
 header_name = YAML.safe_load(read(File.join(ROOT, "_data", "header.yml")) || "")["name"].to_s
 a11y_pages = { "home page" => [File.join(SITE, "index.html"), true] }

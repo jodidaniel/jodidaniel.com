@@ -291,6 +291,25 @@ module A11yRules
     problems
   end
 
+  # ---- focus indicators (WCAG 2.4.7) ---------------------------------------------------------
+
+  # The only elements allowed to drop their focus outline: the tabindex="-1" targets that script
+  # or the skip link focuses, which the visitor did not reach with Tab.
+  OUTLINE_NONE_ALLOWED = /\A(?:main|section|body)\[tabindex="-1"\]:focus\z/
+
+  # Selectors that remove the focus outline (`outline: none` or `0`) and are not one of the
+  # allowed programmatic-focus targets. [] when clean.
+  def suppressed_focus_outlines(css)
+    css_rules(css).flat_map do |selector, decls, _at_rule|
+      next [] if selector.start_with?("@")
+
+      outline = decls["outline"] || decls["outline-style"]
+      next [] unless outline.to_s.match?(/\A(?:none|0)(?:\s|\z)/)
+
+      selector.split(",").map(&:strip).grep_v(OUTLINE_NONE_ALLOWED)
+    end
+  end
+
   # ---- built pages ------------------------------------------------------------------------
 
   def parse_html(html)
@@ -369,6 +388,15 @@ module A11yRules
       level = tag[1].to_i
       problems << "heading #{text_of(e[:node]).strip.inspect} jumps from h#{previous} to h#{level}" if level > previous + 1
       previous = level
+    end
+
+    # Every inline <svg> here is an icon beside its own text label, so it is hidden from assistive
+    # technology; otherwise a screen reader may announce an unnamed graphic (WCAG 1.1.1).
+    find_all(root, "svg").each do |e|
+      next if e[:node].attr["aria-hidden"] == "true"
+
+      label = e[:ancestors].reverse.map { |a| decoded_text_of(a).strip }.find { |t| !t.empty? }.to_s
+      problems << "<svg> beside #{label[0, 40].inspect} is not aria-hidden=\"true\""
     end
 
     if home
