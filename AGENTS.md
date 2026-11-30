@@ -138,8 +138,8 @@ no marketing claim ships. Do not flip the gate on your own initiative.
 discoverable only by opening the Settings collection. The gate's location is
 declared in `_config.yml` as `cms.site_gate` (path / field / Decap entry route
 / label); both cms-platform render paths inject it as `window.CMS_SITE_GATE`
-and `admin/site-gate-banner.js` renders the banner (cms-platform v0.1.95,
-`docs/PUBLISHING-UX.md` phase 5). Two things about it that will bite:
+and `admin/site-gate-banner.js` renders the banner (cms-platform's
+`docs/PUBLISHING-UX.md`, phase 5). Two things about it that will bite:
 
 - **`entry` is the Decap route of the `site_settings` file collection** in
   `admin/collections.site.yml`. Rename that collection or its `settings` file
