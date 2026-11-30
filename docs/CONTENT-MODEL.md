@@ -23,8 +23,9 @@ cms-platform's `e2e/not-found.spec.js` skips for it (that spec runs only when th
 404 uses the theme layout), so `scripts/verify-build-artifacts.rb` carries the
 header, footer, `h1`-in-`main`, skip-link and home-link checks instead. The icon set (`assets/favicon.svg`
 plus `favicon.ico`, `favicon-32x32.png`, `apple-touch-icon.png`) is rendered by
-`scripts/render-icons.mjs`; `_includes/favicon.html` shadows the theme's and
-links all of it (and still honors `cms.favicon_url`, verbatim, as the theme's does; `scripts/test-favicon-include.rb` covers that). `assets/images/uploads/e2e-preview-media-probe.png` looks like
+`scripts/render-icons.mjs`; the theme's own `favicon.html` include (cms-platform v0.1.197+) links the
+SVG, plus `favicon.ico` and `apple-touch-icon.png` because the site ships them at its root, and
+`scripts/verify-build-artifacts.rb` checks those links on the built home, 404 and a media page. `assets/images/uploads/e2e-preview-media-probe.png` looks like
 a stray test image but is a sentinel cms-platform's `preview-media` gate and
 pin-consistency check require: do not delete it.
 
