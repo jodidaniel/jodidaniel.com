@@ -43,6 +43,7 @@ class SiteMetaTest < Minitest::Test
   Site = Struct.new(:config, :data, :pages)
 
   SETTINGS = {
+    "site_live" => true,
     "seo" => {
       "site_title" => "Edited Name",
       "launch_title" => "Edited Role",
@@ -67,6 +68,14 @@ class SiteMetaTest < Minitest::Test
     assert_equal "Edited Name", site.config["title"]
     assert_equal "Edited description.", site.config["description"]
     assert_equal "Edited Role", site.pages[0].data["title"]
+  end
+
+  def test_gated_site_gets_no_description
+    [false, nil, "true"].each do |gate|
+      site = run_hook(site_with(SETTINGS.merge("site_live" => gate)))
+      refute site.config.key?("description"), "site_live=#{gate.inspect} must not publish the launch description (feed.xml subtitle)"
+      assert_equal "Edited Name", site.config["title"]
+    end
   end
 
   def test_only_the_home_page_gets_the_launch_title

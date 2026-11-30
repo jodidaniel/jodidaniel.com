@@ -898,8 +898,8 @@ inline_pages.each do |page|
   check(failures, "#{page} inlines the stylesheet in a <style> element") do
     !inline.empty? && inline.include?("body") && inline.include?("@media")
   end
-  check(failures, "#{page} inline CSS is minified: no comments, no newlines, under 80% of the source without comments (#{inline.bytesize} of #{css_source_code.bytesize} bytes)") do
-    !inline.empty? && !inline.include?("/*") && !inline.include?("\n") && inline.bytesize < css_source_code.bytesize * 0.8
+  check(failures, "#{page} inline CSS is minified: no comments, no newlines, under 78% of the source without comments (#{inline.bytesize} of #{css_source_code.bytesize} bytes)") do
+    !inline.empty? && !inline.include?("/*") && !inline.include?("\n") && inline.bytesize < css_source_code.bytesize * 0.78
   end
   check(failures, "#{page} inline CSS keeps every rule of the source (#{css_source_rules} braces)") do
     inline.count("{") == css_source_rules && inline.count("}") == css_source_rules

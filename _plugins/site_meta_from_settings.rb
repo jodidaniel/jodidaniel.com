@@ -39,7 +39,10 @@ module JodiSiteMeta
   def self.apply(config, home_pages, settings)
     found = overrides(settings)
     config["title"] = found["site_title"] if found.key?("site_title")
-    config["description"] = found["launch_description"] if found.key?("launch_description")
+    # Only once live: jekyll-feed copies `description` into feed.xml's
+    # <subtitle>, which would serve the launch claim while the site is gated.
+    live = settings.is_a?(Hash) && settings["site_live"] == true
+    config["description"] = found["launch_description"] if live && found.key?("launch_description")
     home_pages.each { |page| page.data["title"] = found["launch_title"] } if found.key?("launch_title")
     found
   end
