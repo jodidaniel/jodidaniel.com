@@ -10,7 +10,7 @@
 {%- assign copyright = settings.coming_soon.copyright -%}
 {%- endif -%}
 {%- if include.always or copyright and copyright != "" -%}
-<footer class="{{ include.class }}">
+<footer class="{{ include.class | escape }}">
             <p>{{ copyright | escape }}</p>
         </footer>
 {%- endif -%}
