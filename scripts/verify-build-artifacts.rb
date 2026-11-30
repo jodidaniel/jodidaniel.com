@@ -157,11 +157,6 @@ unless OPEN_PASS
   share_image_passed = system(RbConfig.ruby, File.join(__dir__, "test-share-image.rb"))
   check(failures, "scripts/test-share-image.rb passes (output above)") { share_image_passed == true }
 
-  puts "== unit tests: scripts/test-favicon-include.rb =="
-  $stdout.flush
-  favicon_include_passed = system(RbConfig.ruby, File.join(__dir__, "test-favicon-include.rb"))
-  check(failures, "scripts/test-favicon-include.rb passes (output above)") { favicon_include_passed == true }
-
   puts "== unit tests: scripts/test-back-to-top-clearance.rb =="
   $stdout.flush
   back_to_top_passed = system(RbConfig.ruby, File.join(__dir__, "test-back-to-top-clearance.rb"))
@@ -329,7 +324,14 @@ check(failures, "/assets/favicon.svg is Jodi's chosen JD monogram (navy-to-steel
     favicon_svg.include?('fill="url(#g8)"') &&
     favicon_svg.scan('stroke="#5dd9e8"').size == 2 && favicon_svg.include?('stroke-width="6.5"')
 end
-[["/", "index.html"], ["/404.html", "404.html"]].each do |label, rel|
+# The theme's favicon.html include (cms-platform v0.1.197+) emits the .ico and
+# Apple touch icon links only because the site ships /favicon.ico and
+# /apple-touch-icon.png at its root; these built pages are the only guard on that.
+media_page = Dir.glob(File.join(SITE, "media", "*", "index.html")).min
+check(failures, "_site has at least one /media/<slug>/ page to check the icon links on") { !media_page.nil? }
+icon_pages = [["/", "index.html"], ["/404.html", "404.html"]]
+icon_pages << ["/media/#{File.basename(File.dirname(media_page))}/", media_page.delete_prefix("#{SITE}/")] if media_page
+icon_pages.each do |label, rel|
   html = read(File.join(SITE, rel))
   check(failures, "#{label} <head> links favicon.ico, the SVG icon and the Apple touch icon") do
     html&.match?(%r{<link rel="icon" href="/favicon\.ico"}) &&
