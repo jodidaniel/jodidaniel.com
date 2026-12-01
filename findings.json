@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "searched_at": "2026-11-26T00:16:54Z",
+  "searched_at": "2026-12-01T03:46:41Z",
   "person": "Jodi Daniel",
   "findings": [
     {
@@ -20,7 +20,7 @@
         "path": "_media/1-health-policy-academy.md",
         "content": "---\ncategory: \"Talks & Panels\"\ntitle: \"Health Policy Academy\"\nsource: \"Alliance for Health Policy\"\ndate_display: \"March 2026\"\narticle_url: \"https://www.allhealthpolicy.org/events/panel-4-health-policy-academy-deep-dive-artificial-intelligence-in-health-care\"\nweight: 1\n---\n"
       },
-      "last_seen": "2026-11-26T00:16:54Z"
+      "last_seen": "2026-12-01T03:46:41Z"
     },
     {
       "id": "8c22bf569a5d32e3",
@@ -83,6 +83,13 @@
           "code": "http-status",
           "detail": "406",
           "text": "turned away the search's automatic check."
+        },
+        {
+          "url": "https://hipaasummit.com/",
+          "main": false,
+          "code": "http-status",
+          "detail": "406",
+          "text": "turned away the search's automatic check."
         }
       ],
       "entry": {
@@ -91,7 +98,13 @@
         "path": "_media/1-the-virtual-forty-third-national-hipaa-summit.md",
         "content": "---\ncategory: \"Talks & Panels\"\ntitle: \"The Virtual Forty-Third National HIPAA Summit\"\nsource: \"Global Health Care, LLC\"\ndate_display: \"April 2026\"\narticle_url: \"https://www.healthcareupdatenewsservice.com/archive/2026/HIPAASummit20260203.html\"\nweight: 1\n---\n"
       },
-      "last_seen": "2026-11-26T00:16:54Z"
+      "last_seen": "2026-12-01T03:46:41Z",
+      "sources": [
+        {
+          "url": "https://www.wsgr.com/en/events/the-virtual-forty-third-national-hipaa-summit.html",
+          "excerpt": "…Speaking Engagements Thursday, April 9, 2026 Virtual Register for event On April 9, 2026, Wilson Sonsini partner Jodi Daniel will moderate the panel \"Information Blocking: Updates on Policy, Practice and Enforcement\" as part of The…"
+        }
+      ]
     },
     {
       "id": "56aed48fcf0bd3ec",
@@ -138,6 +151,14 @@
           "text": "names Jodi Daniel, but nothing near the name (such as a current or past job) shows it's the same person."
         },
         {
+          "url": "https://www.cnn.com/2026/04/08/health/trump-federal-workers-medical-records-kff",
+          "main": false,
+          "code": "identity",
+          "detail": "no-identity-marker",
+          "text": "names Jodi Daniel, but nothing near the name (such as a current or past job) shows it's the same person.",
+          "title": "Trump’s personnel agency is asking for federal workers’ medical records | CNN"
+        },
+        {
           "url": "https://insurancenewsnet.com/oarticle/trumps-personnel-agency-is-asking-for-federal-workers-medical-records",
           "main": false,
           "code": "http-status",
@@ -149,9 +170,19 @@
         "collection": "media",
         "slug": "1-trump-s-personnel-agency-is-asking-for-federal-workers",
         "path": "_media/1-trump-s-personnel-agency-is-asking-for-federal-workers.md",
-        "content": "---\ncategory: \"Press Coverage\"\ntitle: \"Trump's Personnel Agency Is Asking for Federal Workers' Medical Records\"\nsource: \"KFF Health News\"\ndate_display: \"April 2026\"\narticle_url: \"https://kffhealthnews.org/health-industry/trump-opm-federal-workers-medical-records-privacy/\"\nweight: 1\n---\n"
+        "content": "---\ncategory: \"Press Coverage\"\ntitle: \"Trump’s Personnel Agency Is Asking for Federal Workers’ Medical Records\"\nsource: \"KFF Health News\"\ndate_display: \"April 2026\"\narticle_url: \"https://kffhealthnews.org/health-industry/trump-opm-federal-workers-medical-records-privacy/\"\nweight: 1\n---\n"
       },
-      "last_seen": "2026-11-26T00:16:54Z"
+      "last_seen": "2026-12-01T03:46:41Z",
+      "sources": [
+        {
+          "url": "https://kffhealthnews.org/health-industry/trump-opm-federal-workers-medical-records-privacy/",
+          "author": "Amanda Seitz, Maia Rosenfeld"
+        },
+        {
+          "url": "https://www.wsgr.com/en/insights/jodi-daniel-quoted-by-kff-health-news-and-cnn-on-healthcare-privacy-concerns.html",
+          "excerpt": "Jodi Daniel Quoted by KFF Health News and CNN on Healthcare Privacy Concerns | Wilson Sonsini menu Experience People Insights…"
+        }
+      ]
     },
     {
       "id": "6c68ea93c719a6f9",
@@ -174,7 +205,7 @@
         "content": "---\ncategory: \"Talks & Panels\"\ntitle: \"Privacy AI and the Future of HIPAA\"\nsource: \"Second Opinion Media\"\ndate_display: \"June 2026\"\narticle_url: \"https://www.secondopinion.media/privacy-ai-and-the-future-of-hipaa/\"\nweight: 1\n---\n"
       },
       "first_seen": "2026-11-26T00:16:54Z",
-      "last_seen": "2026-11-26T00:16:54Z"
+      "last_seen": "2026-12-01T03:46:41Z"
     },
     {
       "id": "e0ab8376ea9c6d10",
@@ -198,7 +229,7 @@
         "content": "---\ncategory: \"Talks & Panels\"\ntitle: \"IAPP AI Governance Global North America 2025\"\nsource: \"IAPP\"\ndate_display: \"September 2025\"\narticle_url: \"https://iapp.org/conference/iapp-aigg25/agenda/how-should-liability-be-distributed-in-the-ai-value-chain-\"\nweight: 1\n---\n"
       },
       "first_seen": "2026-11-26T00:16:54Z",
-      "last_seen": "2026-11-26T00:16:54Z"
+      "last_seen": "2026-12-01T03:46:41Z"
     },
     {
       "id": "3be489d57e1cf61f",
@@ -280,7 +311,7 @@
         "content": "---\ncategory: \"Talks & Panels\"\ntitle: \"HIMSS Northern California Presents: Patient Safety, Legal Risk, and Accountability Webinar\"\nsource: \"HIMSS Northern California\"\ndate_display: \"March 2026\"\narticle_url: \"https://www.wsgr.com/en/events/himss-northern-california-presents-patient-safety-legal-risk-and-accountability-webinar.html\"\nweight: 1\n---\n"
       },
       "first_seen": "2026-11-26T00:16:54Z",
-      "last_seen": "2026-11-26T00:16:54Z"
+      "last_seen": "2026-12-01T03:46:41Z"
     },
     {
       "id": "36f892a2ad0ceb2d",
@@ -303,6 +334,55 @@
       },
       "first_seen": "2026-11-26T00:16:54Z",
       "last_seen": "2026-11-26T00:16:54Z"
+    },
+    {
+      "id": "1b25fedd3fe117b9",
+      "status": "unconfirmed",
+      "kind": "past_talk",
+      "title": "American Urological Association Annual Meeting 2026",
+      "outlet": "Society of Academic Urologists",
+      "date": "2026-05-14",
+      "end_date": null,
+      "primary_url": "https://www.wsgr.com/en/events/american-urological-association-annual-meeting-2026.html",
+      "other_urls": [
+        "https://sauweb.org/wp-content/uploads/2026/07/0850_DANIEL_Jodi.pdf"
+      ],
+      "sources": [
+        {
+          "url": "https://www.wsgr.com/en/events/american-urological-association-annual-meeting-2026.html",
+          "excerpt": "…E. Washington Convention Center Washington, D.C. Add to calendarRegister for event Join Digital Health partner Jodi Daniel for her keynote, \"Artificial Intelligence in Medicine: Policy, Governance, and the Path from Innovation to…"
+        },
+        {
+          "url": "https://sauweb.org/wp-content/uploads/2026/07/0850_DANIEL_Jodi.pdf",
+          "author": "Kristin Dube"
+        }
+      ],
+      "reasons": [
+        {
+          "url": "https://sauweb.org/wp-content/uploads/2026/07/0850_DANIEL_Jodi.pdf",
+          "main": false,
+          "code": "identity",
+          "detail": "no-identity-marker",
+          "text": "names Jodi Daniel, but nothing near the name (such as a current or past job) shows it's the same person.",
+          "title": "Artificial Intelligence in Medicine: Policy, Governance, and the Path from Innovation to Implementation"
+        },
+        {
+          "url": "",
+          "main": false,
+          "code": "no-second-source",
+          "detail": "",
+          "text": "Only one website backed it up, and the search needs two separate ones.",
+          "whole": true
+        }
+      ],
+      "entry": {
+        "collection": "media",
+        "slug": "1-american-urological-association-annual-meeting-2026",
+        "path": "_media/1-american-urological-association-annual-meeting-2026.md",
+        "content": "---\ncategory: \"Talks & Panels\"\ntitle: \"American Urological Association Annual Meeting 2026\"\nsource: \"Society of Academic Urologists\"\ndate_display: \"May 2026\"\narticle_url: \"https://www.wsgr.com/en/events/american-urological-association-annual-meeting-2026.html\"\nweight: 1\n---\n"
+      },
+      "first_seen": "2026-12-01T03:46:41Z",
+      "last_seen": "2026-12-01T03:46:41Z"
     }
   ]
 }
