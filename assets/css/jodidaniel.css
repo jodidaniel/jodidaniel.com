@@ -324,6 +324,14 @@ header .tagline {
     border-top: 1px solid var(--hairline);
 }
 
+/* upcoming-events.js hides past events, and the section and its nav pill
+   once none are left; [hidden] must win over their display rules. */
+.event-item[hidden],
+#events[hidden],
+.intro-nav a[hidden] {
+    display: none;
+}
+
 /* Event and expertise cards share one panel. An event card does not lift on
    hover: only its title is a link (#375). */
 .event-item,

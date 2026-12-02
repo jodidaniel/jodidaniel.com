@@ -104,8 +104,10 @@
         {%- comment -%}
           Events sort on `start_date` (ISO, so string order is date order).
           The link is `event_url`, never `url` (Jekyll's DocumentDrop shadows
-          `url`). Past events are not auto-hidden: that would make the page
-          depend on the build time. The owner removes them in /admin.
+          `url`). The build lists every event, so the page never depends on
+          the build time; assets/js/upcoming-events.js hides one in the
+          visitor's browser once `data-event-end` (end_date, else start_date)
+          has passed, and the whole section once none are left.
         {%- endcomment -%}
         {%- assign events_sorted = site.events | sort: 'start_date' -%}
         {%- if events_sorted and events_sorted != empty -%}
@@ -115,7 +117,7 @@
             {%- endif -%}
             <div class="events-list">
                 {%- for ev in events_sorted -%}
-                <div class="event-item">
+                <div class="event-item" data-event-end="{{ ev.end_date | default: ev.start_date | escape }}">
                     {%- if ev.date_display and ev.date_display != "" -%}
                     <div class="event-date">{{ ev.date_display | escape }}</div>
                     {%- endif -%}
@@ -135,6 +137,7 @@
                 {%- endfor -%}
             </div>
         </section>
+        <script src="{{ '/assets/js/upcoming-events.js' | relative_url }}"></script>
         {%- endif -%}
 
         {%- assign expertise_sorted = site.expertise | sort: 'weight' -%}
