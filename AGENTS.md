@@ -64,18 +64,16 @@ published page.
 **The design language is "marked up": a screen being annotated by hand**
 (`_layouts/home.html`, `media.html`, `not-found.html` +
 `assets/css/jodidaniel.css`, whose header comment states it). Two tools make
-every mark: a yellow highlighter (headings, bold bio phrases, whatever the
+every mark: a green highlighter (headings, bold bio phrases, whatever the
 pointer or keyboard is on) and a red pen (the caret before the lead, the ring
-round the current role, the tally of years, the 404's strike). Surfaces are
-color fields, rounded cards, pills and a floating dock; the fonts are Fraunces
+round the current role, the 404's strike). Surfaces are
+color fields, rounded cards and a floating dock; the fonts are Fraunces
 and Public Sans, self-hosted (`assets/fonts/SOURCES.txt`). Three things to know
 before changing it:
 
-- **Every derived mark is computed, never typed**: the section links' counts
-  are collection sizes, the photo's name tag is the first Experience item whose
-  period says "present", and the Experience tally counts years from each
-  `period` (the rules are in the comment above the timeline in `home.html`;
-  nothing reads the build date).
+- **Every derived mark is computed, never typed**: the photo's name tag is the
+  first Experience item whose period says "present", and the same test rings
+  that role's dates in the timeline. Nothing reads the build date.
 - **The photo slot adapts to the uploaded file.** `_plugins/photo_shape.rb`
   reads `about.photo` at build time (`ruby scripts/test-photo-shape.rb`): a
   landscape photo gets a wide card, anything else an upright one, a PNG with

@@ -28,19 +28,18 @@ module A11yRules
   # assets/css/jodidaniel.css: the blush page ground and the white cards.
   LIGHT_SURFACES = %w[#fff4f2 #ffffff].freeze
   # The colored surfaces, matched on a rule's selector (first match wins): the navy panel
-  # (accomplishments) and the navy dock, the yellow a highlighted headline or a button under
+  # (accomplishments) and the navy dock, the marker green a highlighted headline or a button under
   # the pointer sits on, and the pink field (header, education cards).
   NAVY = "#151a3c"
-  YELLOW = "#ffdf4a"
+  MARKER = "#9be4d3"
   PINK = "#f7c5cc"
   BAND_SURFACES = [
-    [/\A\.rh-nav a\[aria-current\]/, [YELLOW]],
     [/\A\.(?:running-head|rh-nav|back-to-top)\b/, [NAVY]],
     # The headline accomplishment is white on navy until its highlighter stroke lands.
     [/\A\.js \[data-reveal\] \.accomplishments-list li:first-child h3/, [NAVY]],
-    [/\.accomplishments-list li:first-child h3/, [YELLOW]],
+    [/\.accomplishments-list li:first-child h3/, [MARKER]],
     [/\A\.(?:sec-ink|accomplishments-list)\b/, [NAVY]],
-    [/\A\.contact-link:(?:hover|focus-visible)/, [YELLOW]],
+    [/\A\.contact-link:(?:hover|focus-visible)/, [MARKER]],
     [/\A\.(?:tagline|school)\b/, [PINK]],
   ].freeze
   MIN_RATIO = 4.5
