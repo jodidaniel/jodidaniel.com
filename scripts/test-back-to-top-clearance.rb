@@ -1,63 +1,54 @@
 #!/usr/bin/env ruby
 # frozen_string_literal: true
 
-# Regression test for issue #360: on phones the floating back-to-top button
-# covered card text. No build, no browser, no network:
+# Regression test for issue #360: fixed page chrome must not cover text.
 #
 #   ruby scripts/test-back-to-top-clearance.rb
 #
-# Card text ends (.site-wrapper padding + phone .container padding) from the
-# viewport's right edge. The button is fixed at `right`, `width` wide, so it
-# stays clear of that text exactly when right + width fits inside that gutter.
-# Everything is in rem, so the relation holds at every phone width. Stdlib only.
+# The back-to-top link used to float over the cards, and on phones it covered
+# card text. It now sits inside the running head, a bar fixed to the top of
+# the viewport, so it can no longer overlap a card. The same bug has one way
+# left to come back: something scrolled to (a section from the contents list,
+# a media row from its item page's back link) landing UNDER that bar. So every
+# scroll target leaves at least the bar's height above itself, at the desktop
+# and the phone bar heights. Everything is in rem. No build, no browser, no
+# network. Stdlib only.
 
 require "minitest/autorun"
 
 class BackToTopClearanceTest < Minitest::Test
   CSS = File.expand_path("../assets/css/jodidaniel.css", __dir__)
+  LAYOUT = File.expand_path("../_layouts/home.html", __dir__)
 
   def css
     @css ||= File.read(CSS, encoding: "UTF-8").gsub(%r{/\*.*?\*/}m, "")
   end
 
-  # The body of the first `selector { ... }` in `source` (declarations only).
-  def rule_body(source, selector)
-    source[/(?:\A|\})\s*#{Regexp.escape(selector)}\s*\{([^}]*)\}/m, 1]
-  end
-
-  # Everything between the braces of the `@media (max-width: 767px)` block.
-  def phone_block
-    start = css.index(/@media \(max-width: 767px\)\s*\{/)
-    refute_nil start, "the 767px phone media query is gone"
-    from = css.index("{", start) + 1
-    depth = 1
-    i = from
-    while depth.positive? && i < css.length
-      depth += 1 if css[i] == "{"
-      depth -= 1 if css[i] == "}"
-      i += 1
+  # Every rem value `property` takes in a `selector { ... }` block, at any width.
+  def rems(selector, property)
+    css.scan(/(?:\A|[}{])\s*#{Regexp.escape(selector)}\s*\{([^}]*)\}/m).flatten.filter_map do |body|
+      value = body[/(?:\A|[\s;])#{property}\s*:\s*([0-9.]+)rem\s*;/, 1]
+      value && Float(value)
     end
-    css[from...(i - 1)]
   end
 
-  def rem(body, property)
-    value = body && body[/(?:\A|[\s;])#{property}\s*:\s*([0-9.]+)rem\s*;/, 1]
-    refute_nil value, "#{property} must be a plain rem value"
-    Float(value)
+  def test_back_to_top_lives_in_the_running_head
+    layout = File.read(LAYOUT, encoding: "UTF-8")
+    bar = layout[/<div class="running-head".*?<script>/m]
+    refute_nil bar, "the running head is gone from _layouts/home.html"
+    assert_includes bar, 'id="back-to-top"', "the back-to-top link must sit inside the running head, not float over the page (#360)"
+    assert_match(/\.running-head\s*\{[^}]*position:\s*fixed/m, css)
+    assert_empty css.scan(/\.back-to-top\s*\{[^}]*position:\s*fixed/m), ".back-to-top must not be fixed on its own (#360)"
   end
 
-  def test_phone_button_sits_in_the_gutter_beside_card_text
-    button = rule_body(phone_block, ".back-to-top")
-    refute_nil button, ".back-to-top has no rule in the phone media query"
-
-    wrapper = rem(rule_body(css, ".site-wrapper"), "padding")
-    container = rem(rule_body(phone_block, ".container"), "padding")
-    gutter = wrapper + container
-
-    footprint = rem(button, "right") + rem(button, "width")
-    assert_operator footprint, :<=, gutter,
-                    "phone back-to-top spans #{footprint}rem from the right edge but card text " \
-                    "ends #{gutter}rem from it, so the button covers text (#360)"
-    assert_equal rem(button, "width"), rem(button, "height"), "the button must stay round"
+  def test_scroll_targets_clear_the_running_head
+    bar_heights = rems(".running-row", "height")
+    refute_empty bar_heights, ".running-row needs a rem height"
+    tallest = bar_heights.max
+    { ".sec" => "a section", ".media-list li" => "a media row", ".media-category" => "a media category" }.each do |selector, what|
+      margin = rems(selector, "scroll-margin-top").min
+      refute_nil margin, "#{selector} needs a scroll-margin-top so #{what} does not land under the running head"
+      assert_operator margin, :>=, tallest, "#{what} scrolls to #{margin}rem from the top but the running head is #{tallest}rem tall (#360)"
+    end
   end
 end

@@ -172,6 +172,12 @@ unless OPEN_PASS
   event_media_polish_passed = system(RbConfig.ruby, File.join(__dir__, "test-event-media-polish.rb"))
   check(failures, "scripts/test-event-media-polish.rb passes (output above)") { event_media_polish_passed == true }
 
+  puts "== unit tests: scripts/test-photo-shape.rb =="
+  $stdout.flush
+  # The About photo's frame follows the uploaded file's shape (_plugins/photo_shape.rb).
+  photo_shape_passed = system(RbConfig.ruby, File.join(__dir__, "test-photo-shape.rb"))
+  check(failures, "scripts/test-photo-shape.rb passes (output above)") { photo_shape_passed == true }
+
   puts "== unit tests: scripts/test-inline-css.rb =="
   $stdout.flush
   inline_css_passed = system(RbConfig.ruby, File.join(__dir__, "test-inline-css.rb"))
@@ -840,8 +846,8 @@ google_font_refs.first(5).each { |f| puts "       Google Fonts reference: #{f.de
 
 site_css = read(File.join(SITE, "assets", "css", "jodidaniel.css"))
 font_faces = site_css.to_s.scan(/@font-face\s*\{[^}]*\}/m)
-check(failures, "jodidaniel.css declares @font-face rules for Raleway and Source Sans Pro") do
-  font_faces.any? { |b| b.include?("'Raleway'") } && font_faces.any? { |b| b.include?("'Source Sans Pro'") }
+check(failures, "jodidaniel.css declares @font-face rules for Fraunces and Public Sans") do
+  font_faces.any? { |b| b.include?("'Fraunces'") } && font_faces.any? { |b| b.include?("'Public Sans'") }
 end
 check(failures, "every @font-face sets font-display: swap (no invisible text while it loads)") do
   !font_faces.empty? && font_faces.all? { |b| b.match?(/font-display:\s*swap\b/) }
@@ -856,7 +862,7 @@ check(failures, "every @font-face url() is a same-site woff2 file that exists an
   end
 end
 check(failures, "assets/fonts/ ships an OFL license file for each family beside the fonts") do
-  %w[OFL-Raleway.txt OFL-SourceSansPro.txt SOURCES.txt].all? do |n|
+  %w[OFL-Fraunces.txt OFL-PublicSans.txt SOURCES.txt].all? do |n|
     File.file?(File.join(SITE, "assets", "fonts", n))
   end
 end
@@ -915,31 +921,17 @@ inline_pages.each do |page|
 end
 
 puts
-puts "== Raleway ships limited to the 600-700 weight axis =="
-# Raleway is a variable font (wght 100-900) and the site sets only 600 and 700;
-# limiting the axis cut 48 KB to 33 KB. fontTools' varLib.instancer did it
-# (scripts/subset-raleway.py, pinned in scripts/requirements-fonts.txt) and the
-# result is vendored. The unicode-range stays the Latin one. A .woff2 cannot be
-# opened here without a brotli codec, so the axis is checked from what the
-# build says about the file: its @font-face weight range, its name, its size, and
-# the sha256 SOURCES.txt records for it.
-RALEWAY_MAX_BYTES = 36_000
-raleway_files = Dir.glob(File.join(SITE, "assets", "fonts", "raleway-*.woff2")).map { |f| File.basename(f) }
-check(failures, "exactly one Raleway file ships, and it is the 600-700 axis build (#{raleway_files.join(", ")})") do
-  raleway_files == ["raleway-v37-latin-wght600-700.woff2"]
+puts "== The font files are the three variable ones, within the weight budget =="
+# Three variable files carry every weight the page sets: Fraunces roman (with
+# its optical-size axis), Fraunces italic and Public Sans. Sizes are checked on
+# the shipped bytes, and SOURCES.txt records each file's sha256.
+FONT_BUDGET_BYTES = 160_000
+font_file_names = Dir.glob(File.join(SITE, "assets", "fonts", "*.woff2")).map { |f| File.basename(f) }.sort
+check(failures, "exactly the three declared font files ship (#{font_file_names.join(", ")})") do
+  font_file_names == %w[fraunces-latin-opsz-normal.woff2 fraunces-latin-wght-italic.woff2 public-sans-latin-wght-normal.woff2]
 end
-check(failures, "the Raleway file is at most #{RALEWAY_MAX_BYTES} bytes (the full 100-900 variable font is 48,264)") do
-  raleway_files.all? { |f| File.size(File.join(SITE, "assets", "fonts", f)) <= RALEWAY_MAX_BYTES }
-end
-raleway_face = font_faces.find { |b| b.include?("'Raleway'") }.to_s
-check(failures, "jodidaniel.css declares the Raleway @font-face at font-weight 600 700 with the Latin-1 unicode-range") do
-  raleway_face.match?(/font-weight:\s*600\s+700\s*;/) && raleway_face.match?(/unicode-range:[^;]*U\+0000-00FF\b/)
-end
-check(failures, "the inline Raleway @font-face (home page) has the same weight range and unicode-range") do
-  inline_home = read(File.join(SITE, "index.html")).to_s.scan(%r{<style\b[^>]*>(.*?)</style>}m).flatten.join
-  face = inline_home.scan(/@font-face\{[^}]*\}/).find { |b| b.include?("Raleway") }.to_s
-  face.match?(/font-weight:600 700[;}]/) && face.match?(/unicode-range:[^;}]*U\+0000-00FF\b/)
-end
+font_bytes = font_file_names.sum { |f| File.size(File.join(SITE, "assets", "fonts", f)) }
+check(failures, "the font files total at most #{FONT_BUDGET_BYTES} bytes (#{font_bytes})") { font_bytes <= FONT_BUDGET_BYTES }
 sources_txt = read(File.join(SITE, "assets", "fonts", "SOURCES.txt")).to_s
 check(failures, "SOURCES.txt records the sha256 of every self-hosted font file, matching the shipped bytes") do
   font_files = Dir.glob(File.join(SITE, "assets", "fonts", "*.woff2"))
@@ -948,10 +940,6 @@ check(failures, "SOURCES.txt records the sha256 of every self-hosted font file, 
     block = sources_txt[/^#{Regexp.escape(File.basename(f))}\n(.*?)(?=^\S|\z)/m, 1].to_s
     block.match?(/^  sha256 #{Digest::SHA256.file(f).hexdigest}$/)
   end
-end
-check(failures, "SOURCES.txt names the subsetting tool, its version and the source font's sha256 for Raleway") do
-  sources_txt.include?("scripts/subset-raleway.py") && sources_txt.include?("fontTools 4.66.0") &&
-    sources_txt.include?("b1bef1f03a77a36fc257c5525e32a1dd621bb6f935b743a419da7ed0b18dc8f5")
 end
 
 puts
@@ -1280,8 +1268,10 @@ puts "== Above the fold: blurb + nav (Jodi 2026-08-30 feedback) =="
 # that moves .intro-bio back above the nav, say -- would silently undo with
 # no build error. This checks that ordering, not the pixels.
 about_yaml_for_lead = YAML.safe_load(read(File.join(ROOT, "_data", "about.yml")) || "") || {}
-check(failures, "_data/about.yml has a non-empty `lead`") do
-  about_yaml_for_lead["lead"].is_a?(String) && !about_yaml_for_lead["lead"].strip.empty?
+# The owner blanked `lead` and `intro_heading` on 2026-12-01; both stay editable, so the keys
+# must still be there as strings, and a lead that is set must still sit above the bio.
+check(failures, "_data/about.yml keeps `lead` and `intro_heading` as strings (blank is allowed)") do
+  about_yaml_for_lead["lead"].is_a?(String) && about_yaml_for_lead["intro_heading"].is_a?(String)
 end
 
 home_html_for_fold = read(File.join(SITE, "index.html"))
@@ -1289,9 +1279,9 @@ lead_idx = home_html_for_fold&.index('class="intro-lead"')
 nav_idx  = home_html_for_fold&.index('class="intro-nav"')
 bio_idx  = home_html_for_fold&.index('class="intro-bio"')
 
-if lead_idx && nav_idx && bio_idx
-  check(failures, "built page: .intro-lead precedes .intro-bio (blurb sits above the bio)") do
-    lead_idx < bio_idx
+if nav_idx && bio_idx
+  check(failures, "built page: .intro-lead, when there is a lead, precedes .intro-bio (blurb sits above the bio)") do
+    lead_idx.nil? ? about_yaml_for_lead["lead"].to_s.strip.empty? : lead_idx < bio_idx
   end
   check(failures, "built page: .intro-nav precedes .intro-bio (nav sits above the bio)") do
     nav_idx < bio_idx
@@ -1364,18 +1354,18 @@ check(failures, "every solid text color in jodidaniel.css reaches #{A11yRules::M
   low_contrast.empty?
 end
 low_contrast.each { |offender| puts "       ^ #{offender}" }
-# The tagline and footer sit on the page gradient, which axe cannot score (it reports them
-# "incomplete"), so their contrast is computed from the stylesheet over the gradient's stops.
-tagline_problems = A11yRules.tagline_problems(a11y_css)
-check(failures, "header .tagline reaches its WCAG ratio over the page gradient at every width (3:1 as bold 18.66px+ text, 4.5:1 where smaller)") do
-  tagline_problems.empty?
+# The page background is one solid paper color (no gradient), so the tagline and footer are
+# ordinary text on it: their colors are read from the stylesheet and scored like any other.
+page_bg = A11yRules.css_rules(a11y_css).find { |sel, _decls, at| sel == "body" && at.nil? }&.dig(1, "background").to_s
+check(failures, "the page background is one solid color (#{page_bg.inspect}), so no text sits on a gradient") do
+  !A11yRules.parse_hex(page_bg).nil? && A11yRules.gradient_stops(a11y_css).nil?
 end
-tagline_problems.each { |problem| puts "       ^ #{problem}" }
-footer_problems = A11yRules.footer_problems(a11y_css)
-check(failures, "footer text and links reach #{A11yRules::MIN_RATIO}:1 over the footer band on every page gradient stop") do
-  footer_problems.empty?
+{ ".tagline" => "the header tagline", "footer" => "the footer" }.each do |selector, label|
+  color = A11yRules.css_rules(a11y_css).find { |sel, _decls, at| sel == selector && at.nil? }&.dig(1, "color").to_s
+  check(failures, "#{label} (#{color}) reaches #{A11yRules::MIN_RATIO}:1 on the page background") do
+    A11yRules.parse_hex(color) && A11yRules.parse_hex(page_bg) && A11yRules.contrast_ratio(color, page_bg) >= A11yRules::MIN_RATIO
+  end
 end
-footer_problems.each { |problem| puts "       ^ #{problem}" }
 check(failures, "jodidaniel.css shows .animate-in content under prefers-reduced-motion (after the fade-in rule)") do
   A11yRules.reduced_motion_shows_content?(a11y_css)
 end

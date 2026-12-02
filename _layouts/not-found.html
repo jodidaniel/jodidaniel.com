@@ -20,9 +20,11 @@
 <body>
     <a class="skip-link" href="#main">{{ nf.skip_link_label | escape }}</a>
     <div class="site-wrapper">
-        <header class="site-header animate-in delay-1">
+        <header class="site-header masthead animate-in delay-1">
+            <div class="wrap masthead-row">
             <p class="site-name"><a href="{{ '/' | relative_url }}">{{ site.data.header.name | escape }}</a></p>
             {%- include header-tagline.html -%}
+            </div>
         </header>
 
         <main id="main" tabindex="-1">
@@ -35,7 +37,7 @@
             </div>
         </main>
 
-        {%- include site-footer.html class="site-footer animate-in delay-2" always=true -%}
+        {%- include site-footer.html class="site-footer" always=true -%}
     </div>
 </body>
 </html>

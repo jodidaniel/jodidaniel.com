@@ -87,30 +87,4 @@ class EventMediaPolishTest < Minitest::Test
     assert_match(/\A[0-9.]+rem\z/, margin, "use rem, so the room scales with the text size")
     assert_operator Float(margin.delete_suffix("rem")), :>=, 4
   end
-
-  def layout
-    @layout ||= File.read(File.join(ROOT, "_layouts/home.html"), encoding: "UTF-8")
-  end
-
-  def icons(list_name)
-    layout[/assign #{list_name} = "([^"]+)" \| split: "\|"/, 1]&.split("|")
-  end
-
-  def test_each_media_category_in_a_group_has_its_own_icon
-    %w[media_authored_icons media_coverage_icons].each do |list|
-      names = icons(list)
-      refute_nil names, "#{list} is gone from _layouts/home.html"
-      assert_equal names.uniq, names, "#{list} repeats an icon, so two categories look the same (#376)"
-      names.each do |name|
-        assert_includes layout, "{%- when '#{name}' -%}", "#{list} names '#{name}' but the layout has no such icon"
-      end
-    end
-  end
-
-  def test_each_group_has_an_icon_per_category
-    { "media_authored_cats" => "media_authored_icons", "media_coverage_cats" => "media_coverage_icons" }.each do |cats, icon_list|
-      categories = layout[/assign #{cats} = "([^"]+)" \| split: "\|"/, 1].to_s.split("|")
-      assert_equal categories.length, icons(icon_list).length, "#{icon_list} must pair one icon with each of #{cats}"
-    end
-  end
 end

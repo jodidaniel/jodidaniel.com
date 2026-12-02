@@ -77,7 +77,8 @@
     <a class="skip-link" href="#main">{{ settings.skip_link_label | default: 'Skip to main content' | escape }}</a>
     {%- endif -%}
     <div class="site-wrapper">
-        <header class="animate-in delay-1">
+        <header class="masthead animate-in delay-1">
+            <div class="wrap masthead-row">
             {%- comment -%} Live, the item title is the h1, so the site name is a banner link; gated, the name stays the h1. {%- endcomment -%}
             {%- if live -%}
             <p class="site-name"><a href="{{ '/' | relative_url }}">{{ site.data.header.name | escape }}</a></p>
@@ -85,6 +86,7 @@
             <h1><a href="{{ '/' | relative_url }}">{{ site.data.header.name | escape }}</a></h1>
             {%- endif -%}
             {%- include header-tagline.html -%}
+            </div>
         </header>
 
         {%- if live -%}
@@ -93,9 +95,9 @@
             {%- if page.category and page.category != "" -%}
             <span class="section-title">{{ page.category | escape }}</span>
             {%- endif -%}
-            <h1>{{ page.title | escape }}</h1>
+            <h1><span class="mark">{{ page.title | escape }}</span></h1>
             {%- if page.source and page.source != "" -%}
-            <p class="media-detail__source">{%- if page.date_display and page.date_display != "" %}{{ page.date_display | escape }} · {% endif %}{{ page.source | escape }}</p>
+            <p class="media-detail__source"><span class="md-source">{{ page.source | escape }}</span>{%- if page.date_display and page.date_display != "" %} <span class="md-date">{{ page.date_display | escape }}</span>{% endif %}</p>
             {%- endif -%}
 
             {%- comment -%}
@@ -167,13 +169,13 @@
             {%- endif -%}
 
             <p class="media-detail__back">
-                <a href="{{ '/#media-' | append: page.slug | relative_url | escape }}">&larr; Back to {{ settings.section_headings.media_heading | default: "Media" | escape }}</a>
+                <a href="{{ '/#media-' | append: page.slug | relative_url | escape }}"><span class="back-label">{{ settings.section_headings.media_heading | default: "Media" | escape }}</span></a>
             </p>
         </article>
         </main>
         {%- endif -%}
 
-        {%- include site-footer.html class="animate-in delay-2" -%}
+        {%- include site-footer.html class="site-footer" -%}
     </div>
 </body>
 </html>
