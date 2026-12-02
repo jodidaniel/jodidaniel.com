@@ -89,6 +89,39 @@ body {
     text-rendering: optimizeLegibility;
 }
 
+/* The platform's main.css is not loaded here, so keep its responsive embed
+   and bare-table rules (cms-platform#540). A sized embed keeps 16:9 as it
+   shrinks; an author can set another aspect-ratio inline. */
+iframe {
+    box-sizing: border-box;
+    max-width: 100%;
+}
+
+iframe[width][height] {
+    height: auto;
+    aspect-ratio: 16 / 9;
+}
+
+table:not([class]) {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+/* Grain: a 3.5% fractal-noise layer behind all content. The platform
+   glow-banding e2e samples the bare page ground and fails any flat run of
+   identical pixels, so the ground is never a perfectly flat fill. Do not
+   remove. */
+body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.035;
+    pointer-events: none;
+    z-index: -1;
+}
+
 h1,
 h2,
 h3,

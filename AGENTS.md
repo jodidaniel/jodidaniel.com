@@ -81,9 +81,10 @@ before changing it:
   landscape photo gets a wide card, anything else an upright one, a PNG with
   transparent top corners stands as a cutout, and no photo renders no figure.
   The image is never recolored. Detail in `docs/CONTENT-MODEL.md`.
-- **The page ground is one solid color, so there is no gradient and no dither
-  overlay.** If a large soft gradient ever returns, a noise overlay must come
-  with it (the platform `glow-banding` e2e catches banding on Firefox + WebKit).
+- **The page ground is one color under a 3.5% noise layer** (`body::after` in
+  `assets/css/jodidaniel.css`). There is no gradient, but the platform
+  `glow-banding` e2e samples the bare ground and fails any flat run of
+  identical pixels, so the layer stays.
 
 This site is **consumer #2** of `cms-platform` (after adamdaniel.ai). The
 platform release this repo is pinned to is recorded in `platform.lock`
