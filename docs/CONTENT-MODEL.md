@@ -23,7 +23,7 @@ built and `_layouts/home.html` picks the frame:
 |---|---|
 | Landscape (at least 15% wider than tall, as displayed) | a large 4:3 card; full width on a phone |
 | Upright or square | an upright 4:5 card |
-| PNG whose top corners are transparent (a figure cut out of its background) | the figure stands on the hero with no card, in front of the yellow disc |
+| PNG whose top corners are transparent (a figure cut out of its background) | the figure stands on the hero with no card, in front of the green disc |
 | Unknown: a format the plugin does not read (WebP, SVG) or a missing or damaged file | the upright 4:5 card |
 | Blank `photo` | no figure at all; the name, tagline and section links take the full width |
 

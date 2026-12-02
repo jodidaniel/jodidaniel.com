@@ -97,21 +97,12 @@
                     {%- if about.lead and about.lead != "" -%}
                     <div class="intro-lead">{{ about.lead | markdownify }}</div>
                     {%- endif -%}
-                    {%- comment -%} The section links; the figure on each is how many items that section holds. {%- endcomment -%}
+                    {%- comment -%} The section links. {%- endcomment -%}
                     {%- if about.nav and about.nav != empty -%}
                     <nav class="intro-nav">
                         <ol>
                         {%- for n in about.nav -%}
-                        {%- assign toc_count = "" -%}
-                        {%- case n.anchor -%}
-                          {%- when "events" -%}{%- assign toc_count = site.events.size -%}
-                          {%- when "expertise" -%}{%- assign toc_count = site.expertise.size -%}
-                          {%- when "experience" -%}{%- assign toc_count = site.experience.size -%}
-                          {%- when "accomplishments" -%}{%- assign toc_count = site.accomplishments.size -%}
-                          {%- when "media" -%}{%- assign toc_count = site.media.size -%}
-                          {%- when "education" -%}{%- assign toc_count = site.education.size -%}
-                        {%- endcase -%}
-                        <li><a href="#{{ n.anchor | escape }}"><span class="toc-label">{{ n.label | escape }}</span>{% if toc_count != "" %}<span class="toc-count" aria-hidden="true">{{ toc_count | escape }}</span>{% endif %}</a></li>
+                        <li><a href="#{{ n.anchor | escape }}">{{ n.label | escape }}</a></li>
                         {%- endfor -%}
                         </ol>
                     </nav>
@@ -237,63 +228,15 @@
         <section id="experience" class="sec" data-reveal>
             <div class="wrap sec-grid">
             {%- include section-head.html heading=settings.section_headings.experience_heading -%}
-            {%- comment -%}
-              Each role's years are tallied in pen under its dates, the way
-              a hand keeps count: one stroke a year, every fifth struck across.
-              Every stroke is derived from the period text (credit: opus-1's
-              career ruler, which derived its bars the same way):
-              - a period is "<start>–<end>" (en dash or hyphen); a part that
-                is a number is a year (Liquid's `plus: 0` turns anything else
-                into 0);
-              - years = end - start;
-              - an end that says "present" has no year, so the count runs to
-                the latest year the site's own data names (the largest year in
-                any period or event start date) and then trails off, open;
-              - a period with no start year ("Prior to 2000") cannot be
-                counted, so it gets a fading stroke and no tally.
-              Nothing reads the build date. The current role's dates are
-              ringed. The tally is decoration for sighted readers; the period
-              text beside it says the same thing.
-            {%- endcomment -%}
-            {%- assign latest_year = 0 -%}
-            {%- for x in experience_sorted -%}
-              {%- assign period_parts = x.period | replace: "-", "–" | split: "–" -%}
-              {%- for part in period_parts -%}
-                {%- assign part_year = part | strip | plus: 0 -%}
-                {%- if part_year > latest_year -%}{%- assign latest_year = part_year -%}{%- endif -%}
-              {%- endfor -%}
-            {%- endfor -%}
-            {%- for ev in site.events -%}
-              {%- assign part_year = ev.start_date | slice: 0, 4 | plus: 0 -%}
-              {%- if part_year > latest_year -%}{%- assign latest_year = part_year -%}{%- endif -%}
-            {%- endfor -%}
+            {%- comment -%} The current role (its period says "present") has its dates ringed in pen. {%- endcomment -%}
             <div class="sec-body timeline">
                 {%- for x in experience_sorted -%}
-                {%- assign period_parts = x.period | replace: "-", "–" | split: "–" -%}
                 {%- assign period_lc = x.period | downcase -%}
-                {%- assign tally_years = 0 -%}
-                {%- assign tally_open = false -%}
-                {%- assign tally_unknown = true -%}
-                {%- if period_parts.size == 2 -%}
-                  {%- assign year_from = period_parts[0] | strip | plus: 0 -%}
-                  {%- assign year_to = period_parts[1] | strip | plus: 0 -%}
-                  {%- if year_to == 0 and period_lc contains "present" -%}
-                    {%- assign year_to = latest_year -%}
-                    {%- assign tally_open = true -%}
-                  {%- endif -%}
-                  {%- if year_from > 0 and year_to >= year_from -%}
-                    {%- assign tally_years = year_to | minus: year_from -%}
-                    {%- assign tally_unknown = false -%}
-                  {%- endif -%}
-                {%- endif -%}
-                {%- if tally_years > 60 -%}{%- assign tally_years = 0 -%}{%- assign tally_unknown = true -%}{%- endif -%}
+                {%- assign is_current = false -%}
+                {%- if period_lc contains "present" -%}{%- assign is_current = true -%}{%- endif -%}
                 <div class="timeline-item">
                     <div class="period-col">
-                        <div class="period{% if tally_open %} is-current{% endif %}">{{ x.period | escape }}{% if tally_open %}{% include pen-ring.html %}{% endif %}</div>
-                        <span class="tally{% if tally_unknown %} tally-unknown{% endif %}" aria-hidden="true">
-                            {%- for stroke in (1..tally_years) -%}<i></i>{%- endfor -%}
-                            {%- if tally_open or tally_unknown -%}<b></b>{%- endif -%}
-                        </span>
+                        <div class="period{% if is_current %} is-current{% endif %}">{{ x.period | escape }}{% if is_current %}{% include pen-ring.html %}{% endif %}</div>
                     </div>
                     <div class="timeline-body">
                         <h3>{{ x.title | escape }}</h3>
