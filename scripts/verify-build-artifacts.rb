@@ -172,6 +172,11 @@ unless OPEN_PASS
   event_media_polish_passed = system(RbConfig.ruby, File.join(__dir__, "test-event-media-polish.rb"))
   check(failures, "scripts/test-event-media-polish.rb passes (output above)") { event_media_polish_passed == true }
 
+  puts "== unit tests: scripts/test-upcoming-events.mjs =="
+  $stdout.flush
+  upcoming_events_passed = system("node", "--test", File.join(__dir__, "test-upcoming-events.mjs"))
+  check(failures, "scripts/test-upcoming-events.mjs passes (output above)") { upcoming_events_passed == true }
+
   puts "== unit tests: scripts/test-photo-shape.rb =="
   $stdout.flush
   # The About photo's frame follows the uploaded file's shape (_plugins/photo_shape.rb).
@@ -1129,6 +1134,15 @@ events_src.each do |src|
     # entry drifts.
     fm["start_date"].is_a?(String) && fm["start_date"].match?(EVENT_DATE_RE)
   end
+  # end_date is optional; when set it must be the same quoted ISO shape (the
+  # browser compares it as a string to drop a finished event) and not before
+  # the start, or the event would vanish before it began.
+  if fm.key?("end_date") && !(fm["end_date"].nil? || fm["end_date"] == "")
+    check(failures, "_events/#{slug}.md end_date is a String \"YYYY-MM-DD\" on or after start_date") do
+      fm["end_date"].is_a?(String) && fm["end_date"].match?(EVENT_DATE_RE) &&
+        fm["start_date"].is_a?(String) && fm["end_date"] >= fm["start_date"]
+    end
+  end
   check(failures, "_events/#{slug}.md has a non-empty title") do
     fm["title"].is_a?(String) && !fm["title"].strip.empty?
   end
@@ -1153,12 +1167,20 @@ if home_html_for_events && home_html_for_events.include?('<section id="events"')
     check(failures, "built home page includes event title #{title.inspect}") do
       home_html_for_events.include?(title)
     end
+    event_end = fm["end_date"].to_s.empty? ? fm["start_date"].to_s : fm["end_date"].to_s
+    check(failures, "built home page marks #{title.inspect} with data-event-end=\"#{event_end}\" (drops off once it ends)") do
+      home_html_for_events.include?(%(data-event-end="#{event_end}"))
+    end
     date_display = fm["date_display"].to_s
     next if date_display.empty? # guarded {% if %} in the layout; nothing to find
 
     check(failures, "built home page includes event date_display #{date_display.inspect}") do
       home_html_for_events.include?(date_display)
     end
+  end
+
+  check(failures, "built home page loads assets/js/upcoming-events.js after the events section") do
+    home_html_for_events.include?('<script src="/assets/js/upcoming-events.js"></script>')
   end
 
   expected_order = events_by_slug.values.sort_by { |fm| fm["start_date"].to_s }.map { |fm| fm["title"].to_s }
@@ -1336,7 +1358,7 @@ end
 events_seam = seam_yaml.is_a?(Array) ? seam_yaml.find { |c| c.is_a?(Hash) && c["name"] == "events" } : nil
 check(failures, "admin seam has an `events` folder collection") { !events_seam.nil? }
 events_seam_field_names = (events_seam && events_seam["fields"]).to_a.filter_map { |f| f["name"] if f.is_a?(Hash) }.sort
-expected_event_fields = %w[date_display event_url location org session start_date title].sort
+expected_event_fields = %w[date_display end_date event_url location org session start_date title].sort
 check(
   failures,
   "admin seam's events fields == what the layout reads -- seam has #{events_seam_field_names.inspect}, " \
