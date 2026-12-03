@@ -12,7 +12,7 @@ data file:
 | `_data/header.yml`   | `name`, `tagline`                              | **Header / Hero** (`site_header`) |
 | `_data/about.yml`    | `photo`, `intro_heading`, `lead`, `bio[]`, `nav[]` | **About** (`site_about`) |
 | `_data/contact.yml`  | `heading`, `intro`, `links[]`                  | **Contact** (`site_contact`) |
-| `_data/settings.yml` | `site_live` GATE, `coming_soon`, `seo` (site name, launch title, Google description), `footer`, `back_to_top_label`, `skip_link_label`, `section_headings`, `share` (link-preview picture and search-engine-only facts) | **Site Settings** (`site_settings`) |
+| `_data/settings.yml` | `site_live` (coming-soon mode), `coming_soon`, `seo` (site name, launch title, Google description), `footer`, `back_to_top_label`, `skip_link_label`, `section_headings`, `share` (link-preview picture and search-engine-only facts) | **Site Settings** (`site_settings`) |
 | `_data/not_found.yml` | `heading`, `message`, `home_link_label`, `skip_link_label` — the 404 page (`404.html` → `_layouts/not-found.html`) | **Site Settings** → "Page-Not-Found Page" (`site_settings` file `not_found`) |
 
 **The About photo can be any shape.** `photo` is one image path; the owner
@@ -112,11 +112,11 @@ in `_data/about.yml`'s `nav`, the *built* home page must contain a real
 `<section id="...">` matching that entry's `anchor` — checked against
 `_site/index.html`, not the layout source — so a rename that silently drifts
 the two apart fails the build instead of shipping a dead pill. On the
-committed build that check is vacuous while `site_live: false` (the gate hides
+committed build that check is vacuous while `site_live: false` (coming-soon mode hides
 every section, so there is nothing built to check anchors against), and it
-prints a `note` saying so. The verifier's second, open-gate pass (issue #306,
+prints a `note` saying so. The verifier's second, coming-soon-off pass (issue #306,
 see "What the build verifies" further down) runs it for real against a
-disposable build with the gate forced open, where a skip is a failure.
+disposable build with coming-soon mode forced off, where a skip is a failure.
 
 ### Repeating sections → folder collections (one file per item, ordered by `weight`)
 
@@ -260,7 +260,7 @@ site every single media link:
   yield `/media/<slug>/`. There is no accessor that reaches past it.
 - With the collection at `output: false`, that address was never written, so
   **all 16 media links 404'd** — verified against preview-pr176 before the fix.
-  Nothing failed the build; the gate (`site_live: false`) had simply hidden the
+  Nothing failed the build; coming-soon mode (`site_live: false`) had simply hidden the
   section until go-live, so nobody had clicked one.
 
 So: **the outbound link lives in `article_url`.** `admin/collections.site.yml`
@@ -450,7 +450,7 @@ into a temporary directory outside the repo (without `.git`), forces
 `site_live: true` in that copy only, adds six synthetic `_media` entries (one
 withheld, one published, and `.PDF`, `.Pdf`, no suffix and `.pdf.txt` names,
 all ticked), builds it, and runs every assertion again. On that pass a group
-the gate would hide is a failure, and each PDF row above must run at least
+coming-soon mode would hide is a failure, and each PDF row above must run at least
 once. The temporary directory is deleted when the run ends, so that build is
 never deployed, and the verifier asserts the committed `_data/settings.yml` is
 byte-for-byte unchanged afterwards. Both passes print how many assertions they
@@ -459,7 +459,7 @@ executed.
 **Whether the object is in the archive is the deploy's check, not the PR's.**
 CI never reads the private archive; only the deploy's
 `publish-opted-in-pdfs.sh` does, and it exits non-zero, loudly, when an opted-in
-object is missing. So on the open-gate pass the verifier writes a stand-in file,
+object is missing. So on the coming-soon-off pass the verifier writes a stand-in file,
 where that script would put it, for **every** `pdf_public: true` entry in the
 copy's `_media`, real ones as well as the synthetic fixtures, whenever the
 deploy would accept the name. Ticking "Publish this PDF" on a real entry with a
@@ -473,7 +473,7 @@ the object first, then tick the box.
 
 These rows were proven able to fail: a real entry ticked with a name containing
 a space, a slash, `..` or an uppercase `.PDF` turns the name check red, and with
-a valid name it stays green; making the open-gate flip a no-op fails the pass
+a valid name it stays green; making the coming-soon-off flip a no-op fails the pass
 closed; removing the `pdf_public` test from the layout fails all eight withhold
 assertions; and putting the layout's `downcase` back fails the `.PDF` and `.Pdf`
 rows.
@@ -487,7 +487,7 @@ checkout) it walks the tree instead and refuses `infrastructure/`, `*.env` and
 the same local-only names. The verifier asserts the copy holds nothing outside
 that list, and removes the directory when the run ends. A run killed
 mid-build (a `SIGKILL`, or even a `SIGTERM` while Jekyll is still writing its
-cache) can leave a `/tmp/verify-open-gate-*` directory behind; because of the
+cache) can leave a `/tmp/verify-coming-soon-off-*` directory behind; because of the
 allowlist it holds only tracked source, never credentials. A file you have not
 yet `git add`ed is not in the copy.
 
@@ -545,11 +545,11 @@ bash scripts/media-archive.sh put /tmp/out/<slug>.pdf
 #    unless we may lawfully republish it
 ```
 
-**Gating.** `_layouts/media.html` honours `site_live` exactly as `home.html`
-does: while the gate is closed an item page renders only the coming-soon shell,
+**Coming-soon mode.** `_layouts/media.html` honours `site_live` exactly as `home.html`
+does: while coming-soon mode is on an item page renders only the coming-soon shell,
 skips `{% seo %}` (so no article title reaches `<title>`/`og:title`/JSON-LD) and
 is `noindex,nofollow`. `_config.yml` also sets `sitemap: false` for the whole
-collection — unconditionally, because front-matter defaults can't read the gate
+collection — unconditionally, because front-matter defaults can't read coming-soon mode
 and the slugs are title-derived. The pages stay crawlable through the home
 page's links once the site is live.
 
@@ -595,7 +595,7 @@ top-level route to this site:
 - **The media item pages are exactly this case.** Turning `media` to
   `output: true` added 16 brand-new routes under `/media/`, so the PR that did
   it needed a one-time human regression approval.
-- **New-section pages and the gate.** The regression page universe is a scan
+- **New-section pages and coming-soon mode.** The regression page universe is a scan
   of the built `_site/`, so a new site-owned collection is covered
   automatically — nothing to wire — and a brand-new page is confirmed by prod
   answering 404/410 at capture time, scored "new", and routed through the

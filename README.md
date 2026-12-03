@@ -38,7 +38,7 @@ Elements use the `animate-in` class with staggered delays (`delay-1` through `de
 The page is `index.html` (`layout: home` → `_layouts/home.html`). `mockup.html`
 is the design reference for the layout and `assets/css/jodidaniel.css`. All
 copy is editable via `/admin` (Decap CMS) — see [AGENTS.md](AGENTS.md) for the
-full content model, the `site_live` go-live gate, and OAuth details.
+full content model, coming-soon mode (`site_live`), and OAuth details.
 
 1. **Header** - Name and tagline (`_data/header.yml`)
 2. **About/Intro** - Profile photo, bio paragraphs, in-page nav (`_data/about.yml`)
@@ -49,6 +49,6 @@ full content model, the `site_live` go-live gate, and OAuth details.
 7. **Education** - J.D., M.P.H., and B.A. credentials (`_education/` collection)
 8. **Contact** - Links to WSGR profile and LinkedIn (`_data/contact.yml`)
 
-Site-wide settings — including the `site_live` gate (coming-soon vs. full bio),
+Site-wide settings — including coming-soon mode (`site_live`: coming-soon page vs. full bio),
 coming-soon/footer copyright, and section headings — live in
 `_data/settings.yml`.

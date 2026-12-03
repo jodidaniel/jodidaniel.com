@@ -115,7 +115,7 @@ jobs:
       # it has not established is safe only by accident, and only while the
       # ruleset holds.
       #
-      # It has never fired because this site is gated (`_data/settings.yml`
+      # It has never fired because this site is in coming-soon mode (`_data/settings.yml`
       # `site_live: false`), so there is no editorial traffic and no CMS canary
       # PR for the nudge to act on. That changes at go-live (#26). Fixed before
       # then rather than after.

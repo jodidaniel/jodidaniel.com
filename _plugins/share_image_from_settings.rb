@@ -9,9 +9,9 @@
 # _layouts/media.html reads it in its hand-written head.
 #
 # ONLY WHILE THE SITE IS LIVE. With `site_live` false nothing is set, so the
-# coming-soon page and the gated media pages carry no picture: the default
+# coming-soon page and the media pages in coming-soon mode carry no picture: the default
 # card holds her headshot, which is not cleared for the coming-soon page. The
-# layouts' gated arms print no image either; this is the second lock.
+# layouts' coming-soon arms print no image either; this is the second lock.
 #
 # A blank field, a path that is not site-relative, or a file that is not in the
 # site leaves the image unset, so a preview is never pointed at a missing file.

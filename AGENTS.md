@@ -51,7 +51,7 @@ This is the personal/professional website for **Jodi Daniel**, a digital
 health law and policy leader (partner at Wilson Sonsini; previously partner and
 managing director at Crowell & Moring; founding policy director at ONC/HHS).
 
-It is a **single-page gated bio** built on Jekyll and the
+It is a **single-page bio in coming-soon mode** built on Jekyll and the
 [`cms-platform`](https://github.com/Adam-S-Daniel/cms-platform) theme/CI. The
 page is `index.html` (`layout: home` → site-local `_layouts/home.html`); its
 copy comes from per-section data + collections (see below), all editable via
@@ -120,10 +120,10 @@ co-counsel with Crowell & Moring LLP. When evaluating whether a source relates
 to her, check for these variants (including in counsel/signature blocks, not
 just author bylines or named-party lists).
 
-## The go-live gate (read this before touching content)
+## Coming-soon mode (read this before touching content)
 
-The whole site is **gated**: it ships coming-soon and stays that way until the
-boss signs off on the copy. The gate is a single boolean,
+The whole site is in **coming-soon mode**: it ships the coming-soon page and stays that way until the
+boss signs off on the copy. The mode is a single boolean,
 **`site_live` in `_data/settings.yml`** (default `false`).
 
 `_layouts/home.html` assigns `live = settings.site_live` and wraps **every** bio
@@ -132,9 +132,9 @@ education, contact) in `{% if live %}`. When `site_live` is `false`, only the
 coming-soon shell renders: the name (`_data/header.yml`), `coming_soon.tagline`, and
 `coming_soon.copyright` (all from `_data/settings.yml`). The full bio copy is
 present in the data/collections but is **not rendered** — so there is zero bio
-leak on prod while gated.
+leak on prod while coming-soon mode is on.
 
-SEO is gated in parallel: while `site_live` is false `_layouts/home.html` skips
+SEO follows coming-soon mode too: while `site_live` is false `_layouts/home.html` skips
 `{% seo %}` and serves only the site name and `coming_soon.seo_description`, so
 no marketing claim is served until sign-off. The real (post-go-live) page title
 and Google description are held permanently in `_data/settings.yml` under `seo:`
@@ -147,10 +147,10 @@ do not re-add them, they would be a second, unedited source
 
 **Go-live = issue #26**: flip `site_live: true` (via `/admin`) and add the
 headshot — after the boss approves the copy. Until then, no bio content reaches prod and
-no marketing claim ships. Do not flip the gate on your own initiative.
+no marketing claim ships. Do not turn coming-soon mode off on your own initiative.
 
-**`/admin` SAYS the site is gated**, on every screen, instead of leaving it
-discoverable only by opening the Settings collection. The gate's location is
+**`/admin` SAYS the site is in coming-soon mode**, on every screen, instead of leaving it
+discoverable only by opening the Settings collection. The setting's location is
 declared in `_config.yml` as `cms.site_gate` (path / field / Decap entry route
 / label); both cms-platform render paths inject it as `window.CMS_SITE_GATE`
 and `admin/site-gate-banner.js` renders the banner (cms-platform v0.1.95,
@@ -163,7 +163,7 @@ and `admin/site-gate-banner.js` renders the banner (cms-platform v0.1.95,
 - **`field` is matched as a TOP-LEVEL boolean** in that YAML file. Nesting
   `site_live` under another key, or quoting its value, makes the banner show
   NOTHING rather than something wrong — deliberately, since claiming the site
-  is gated when it is not would be worse than silence.
+  is in coming-soon mode when it is not would be worse than silence.
 
 ## Content model (per-section, all `/admin`-editable)
 
@@ -244,7 +244,7 @@ platform script by hand: that is how the proxy stack got targeted.
 
 ## Quick orientation for a fresh session
 
-- Single-page gated bio. Gate = `_data/settings.yml` `site_live` (default
+- Single-page bio in coming-soon mode. The switch is `_data/settings.yml` `site_live` (default
   `false`); `_layouts/home.html` wraps bio sections in `{% if live %}`.
 - Content lives in `_data/{header,about,contact,settings}.yml` (singletons) +
   the `_expertise/_experience/_accomplishments/_media/_education/_events`
@@ -260,7 +260,7 @@ platform script by hand: that is how the proxy stack got targeted.
   Full detail → `docs/CONTENT-MODEL.md`.
 - `mockup.html` is the original copy mockup (excluded from the build); it does
   not describe the current look.
-- Go-live (flip the gate + restore SEO/title + headshot) is **issue #26**,
+- Go-live (turn coming-soon mode off + restore SEO/title + headshot) is **issue #26**,
   pending boss copy sign-off. Do not leak bio content to prod before then.
 - CI/platform behavior (e2e matrix, workflow triggers, scheduled runs) → `docs/CI-AND-PLATFORM.md`.
 - `/admin` labels never spell out "(optional)" (Decap adds it to every `required: false` field), and the About
