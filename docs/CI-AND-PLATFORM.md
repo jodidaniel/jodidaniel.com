@@ -110,7 +110,7 @@ Formerly tracked in AGENTS.md; all three are resolved.
   adamdaniel.ai) + a friendly `404.html`, so the admin's Live Preview button
   reaches the gem's preview shell instead of a raw S3 `NoSuchKey`. The preview
   layout (shipped by `cms-platform-theme`, confirmed in the v0.1.7 pin) renders
-  ONLY the empty preview chrome — no gated bio content; drafts stream in over
+  ONLY the empty preview chrome — no bio content coming-soon mode hides; drafts stream in over
   `postMessage`/`BroadcastChannel` at edit time. `404.html` links back to `/`
   only (no `/blog/` — single-page bio) and is `noindex,nofollow`. Build
   verification: `bundle exec jekyll build && ruby scripts/verify-build-artifacts.rb`

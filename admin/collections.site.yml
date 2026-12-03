@@ -38,7 +38,12 @@
     fields:
       - { name: title, label: "Label (bold lead-in)", widget: string }
       - { name: text,  label: "Text", widget: text }
-      - { name: weight, label: "Order", widget: number, hint: "1–7; controls sort order" }
+      # Draft switch (Jekyll's own `published` key): off keeps the item out of
+      # `site.accomplishments`, so it is saved here but never rendered. Every
+      # committed item carries the key explicitly, because Decap shows a MISSING
+      # boolean as off and a later save would then silently hide a live item.
+      - { name: published, label: "Show on site", widget: boolean, default: true, hint: "Leave on to show this item on the site. Turn off to keep it here as a draft that nobody else sees." }
+      - { name: weight, label: "Order", widget: number, hint: "A whole number; lower numbers are listed first." }
 
   - name: media
     label: "Writing, talks & press"
@@ -101,6 +106,10 @@
       # committing. Renaming is the fix at source; an allowlist entry is not,
       # for the reasons the top of `.gitleaks.toml` sets out.
       - $ref: "#/field_library/archived_pdf_fields"
+      # Draft switch: same key, same reasoning as on accomplishments above. A
+      # media item with it off gets no /media/<slug>/ page and no home-page
+      # listing (Jekyll drops `published: false` documents from the collection).
+      - { name: published, label: "Show on site", widget: boolean, default: true, hint: "Leave on to show this item on the site. Turn off to keep it here as a draft that nobody else sees." }
       - { name: weight,   label: "Order within category", widget: number, hint: "A whole number such as 1, 2 or 3; controls sort order. Within its category, the lowest number is listed first, so type 1 to put this item at the top. Give each item in a category its own number to keep the order fixed." }
 
   - name: education
@@ -144,6 +153,7 @@
       - { name: title,        label: "Event name", widget: string }
       - { name: org,          label: "Host organization", widget: string }
       - { name: start_date,   label: "Start date (sets the order)", widget: string, pattern: ['^[0-9]{4}-[0-9]{2}-[0-9]{2}$', 'Use YYYY-MM-DD, e.g. 2026-10-20'], hint: "Year-month-day, e.g. 2026-10-20. This is what orders the list -- earliest first. It is NOT what visitors see; that is the next field." }
+      - { name: end_date,     label: "End date", widget: string, required: false, pattern: ['^[0-9]{4}-[0-9]{2}-[0-9]{2}$', 'Use YYYY-MM-DD, e.g. 2026-10-21'], hint: "The last day, e.g. 2026-10-21. Leave blank for a one-day event. The event leaves the page on its own the day after this date (or after the start date when this is blank)." }
       - { name: date_display, label: "Dates (as shown on the page)", widget: string, hint: "Written however you want it to read, e.g. \"October 20 - 21, 2026\"." }
       - { name: location,     label: "Location", widget: string, hint: "City and state, e.g. \"Kansas City, MO\". The venue lives on the event's own site." }
       - { name: session,      label: "Your session", widget: text, required: false, hint: "Optional. The panel or talk you are on, with its own date and time, e.g. \"Panel - Federal and State AI Policies, October 1 at 4:00 PM\". Leave blank if you are attending rather than speaking." }
@@ -176,9 +186,9 @@
         label: "About Section"
         file: "_data/about.yml"
         fields:
-          - { name: photo,         label: "Profile Photo", widget: image, required: false, media_library: { config: { multiple: false } } }
-          - { name: intro_heading, label: "Intro Heading", widget: string }
-          - { name: lead, label: "Opening line (shown above the nav buttons)", widget: text, hint: "One sentence. This is the only body copy above the fold on a laptop -- everything you add here pushes the nav buttons down the page. The longer bio below the buttons is the next field. To make words bold on the site, put two asterisks on each side, like \\*\\*this\\*\\*. Those asterisks are formatting, so leave them in." }
+          - { name: photo,         label: "Profile Photo", hint: "Any photo works. A wide photo is shown large, an upright one in a tall frame, and a cut-out picture with a transparent background stands on its own.", widget: image, required: false, media_library: { config: { multiple: false } } }
+          - { name: intro_heading, label: "Intro Heading", hint: "Leave this empty to let your name and tagline open the page.", widget: string, required: false }
+          - { name: lead, label: "Opening line (shown above the nav buttons)", widget: text, required: false, hint: "One sentence. This is the only body copy above the fold on a laptop -- everything you add here pushes the nav buttons down the page. The longer bio below the buttons is the next field. To make words bold on the site, put two asterisks on each side, like \\*\\*this\\*\\*. Those asterisks are formatting, so leave them in." }
           - { name: bio,           label: "Bio Paragraphs", widget: list, hint: "To make words bold on the site, put two asterisks on each side, like \\*\\*this\\*\\*. Those asterisks are formatting, not stray marks, so leave them in unless you want the bold gone.", summary: "{{fields.paragraph | truncate(60)}}", field: { name: paragraph, label: "Paragraph", widget: text } }
           - name: nav
             label: "In-Page Nav Links"

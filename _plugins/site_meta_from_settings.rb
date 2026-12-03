@@ -12,7 +12,7 @@
 # share tags are composed), this changes only WHERE the three values come from:
 # it overwrites those config/page values right after the site is read and
 # before any generator or renderer runs, so the output of {% seo %}, the feed
-# and the gated <title> in _layouts/home.html / media.html are exactly what the
+# and the coming-soon <title> in _layouts/home.html / media.html are exactly what the
 # literal values produced.
 #
 # A blank or missing field leaves the value alone: `title:` in _config.yml stays
@@ -39,7 +39,10 @@ module JodiSiteMeta
   def self.apply(config, home_pages, settings)
     found = overrides(settings)
     config["title"] = found["site_title"] if found.key?("site_title")
-    config["description"] = found["launch_description"] if found.key?("launch_description")
+    # Only once live: jekyll-feed copies `description` into feed.xml's
+    # <subtitle>, which would serve the launch claim while the site is in coming-soon mode.
+    live = settings.is_a?(Hash) && settings["site_live"] == true
+    config["description"] = found["launch_description"] if live && found.key?("launch_description")
     home_pages.each { |page| page.data["title"] = found["launch_title"] } if found.key?("launch_title")
     found
   end

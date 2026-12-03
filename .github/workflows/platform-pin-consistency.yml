@@ -15,7 +15,7 @@
 #
 #   runs/day                ~1.8 lifetime (136 runs over 76 days); ~2-3.7 recent
 #   mean duration           17.2s  (median 17s), not 47s
-#   `cms/*` branches        ZERO in 90 sampled — the site is gated
+#   `cms/*` branches        ZERO in 90 sampled — the site is in coming-soon mode
 #                           (`_data/settings.yml` `site_live: false`), so there
 #                           is no editorial traffic yet
 #   `agents-md-sync/*`      21%
@@ -56,6 +56,6 @@ permissions:
 
 jobs:
   pin-consistency:
-    uses: Adam-S-Daniel/cms-platform/.github/workflows/platform-pin-consistency.yml@v0.1.189
+    uses: Adam-S-Daniel/cms-platform/.github/workflows/platform-pin-consistency.yml@v0.1.199
     with:
-      platform_ref: v0.1.189
+      platform_ref: v0.1.199

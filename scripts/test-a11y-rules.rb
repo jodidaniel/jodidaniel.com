@@ -37,9 +37,12 @@ class A11yRulesTest < Minitest::Test
     assert_operator A11yRules.contrast_ratio("#8a9aaa", "#f8fafc"), :<, 3.0
     # #6a7a8a was 4.4:1 on white, just under AA.
     assert_operator A11yRules.contrast_ratio("#6a7a8a", "#ffffff"), :<, 4.5
+    # The redesign's secondary text, on every light surface; its body text, on the pink field.
     A11yRules::LIGHT_SURFACES.each do |bg|
-      assert_operator A11yRules.contrast_ratio("#5f6f7f", bg), :>=, 4.5, "#5f6f7f on #{bg}"
+      assert_operator A11yRules.contrast_ratio("#5a5f7d", bg), :>=, 4.5, "#5a5f7d on #{bg}"
     end
+    assert_operator A11yRules.contrast_ratio("#343a5c", A11yRules::PINK), :>=, 4.5
+    assert_operator A11yRules.contrast_ratio("#5a5f7d", A11yRules::PINK), :<, 4.5, "the soft gray is not for the pink field"
   end
 
   # --- stylesheet scan --------------------------------------------------------------------
@@ -55,6 +58,20 @@ class A11yRulesTest < Minitest::Test
     offenders = A11yRules.low_contrast_text(".event-location { color: #8a9aaa; }")
     refute_empty offenders
     assert_match(/\.event-location #8a9aaa/, offenders.first)
+  end
+
+  def test_low_contrast_text_scores_a_band_rule_on_its_band
+    assert_empty A11yRules.low_contrast_text(".accomplishments-list p { color: #c3c7e0; }")
+    refute_empty A11yRules.low_contrast_text(".accomplishments-list p { color: #343a5c; }")
+    assert_empty A11yRules.low_contrast_text(".rh-nav a { color: #ffffff; }")
+    assert_empty A11yRules.low_contrast_text(".rh-nav a[aria-current] { color: #9be4d3; }")
+    refute_empty A11yRules.low_contrast_text(".rh-nav a[aria-current] { color: #343a5c; }")
+    assert_empty A11yRules.low_contrast_text(".contact-link:hover { color: #151a3c; }")
+    refute_empty A11yRules.low_contrast_text(".contact-link:hover { color: #ffffff; }")
+    assert_empty A11yRules.low_contrast_text(".tagline { color: #343a5c; }")
+    refute_empty A11yRules.low_contrast_text(".tagline { color: #5a5f7d; }")
+    refute_empty A11yRules.low_contrast_text(".js [data-reveal] .accomplishments-list li:first-child h3 { color: #151a3c; }")
+    assert_empty A11yRules.low_contrast_text(".js [data-reveal].is-in .accomplishments-list li:first-child h3 { color: #151a3c; }")
   end
 
   def test_low_contrast_text_uses_a_rules_own_background
@@ -142,6 +159,24 @@ class A11yRulesTest < Minitest::Test
     assert(problems.any? { |p| p.include?("footer link #5dd9e8") }, problems.inspect)
   end
 
+  # --- custom properties and focus outlines -----------------------------------------------
+
+  def test_a_low_contrast_palette_color_is_still_scored_through_var
+    offenders = A11yRules.low_contrast_text(":root { --faint: #8a9aaa; }\n.event-location { color: var(--faint); }")
+    assert(offenders.any? { |o| o.include?(".event-location #8a9aaa") }, offenders.inspect)
+  end
+
+  def test_an_unknown_custom_property_is_left_unresolved
+    assert_equal "a{color:var(--nope)}", A11yRules.resolve_custom_properties("a{color:var(--nope)}")
+  end
+
+  def test_outline_none_is_allowed_only_on_programmatic_focus_targets
+    css = 'main[tabindex="-1"]:focus, section[tabindex="-1"]:focus { outline: none; } .x { outline: 3px solid #000; }'
+    assert_equal [], A11yRules.suppressed_focus_outlines(css)
+    assert_equal ["a:focus", ".card"],
+                 A11yRules.suppressed_focus_outlines(css + " a:focus { outline: none; } @media (x) { .card { outline: 0; } }")
+  end
+
   # --- reduced motion ---------------------------------------------------------------------
 
   FADE = ".animate-in { opacity: 0; animation: fadeSlideIn 0.8s ease-out forwards; }\n"
@@ -168,6 +203,7 @@ class A11yRulesTest < Minitest::Test
     <main id="main" tabindex="-1">
     <section id="about"><img class="profile-image" src="/p.jpg" alt="Name" width="180" height="180"><h2>Headline</h2></section>
     <section id="expertise"><h2 class="section-title">Expertise</h2><div><h3>Card</h3></div></section>
+    <section id="contact"><a href="https://example.com/"><svg aria-hidden="true" focusable="false"><path d="M0 0"/></svg>Profile</a></section>
     </main></div></body></html>
   HTML
 
@@ -203,6 +239,12 @@ class A11yRulesTest < Minitest::Test
   def test_a_heading_outside_main_is_reported
     html = GOOD_HOME.sub("<header><h1>Name</h1></header>", "<header><h1>Name</h1></header><h2>Stray</h2>")
     assert(A11yRules.page_problems(html, home: true).any? { |p| p.include?("outside <main>") })
+  end
+
+  def test_an_svg_icon_not_hidden_from_assistive_technology_is_reported
+    html = GOOD_HOME.sub(' aria-hidden="true"', "")
+    problems = A11yRules.page_problems(html, home: true)
+    assert(problems.any? { |p| p.include?('<svg> beside "Profile"') }, problems.inspect)
   end
 
   def test_the_skip_link_must_be_first

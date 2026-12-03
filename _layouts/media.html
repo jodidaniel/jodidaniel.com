@@ -1,61 +1,30 @@
 {%- comment -%}
-  Per-item page for the `media` collection (/media/<slug>/).
-
-  This is the target of every link in the home page's "Publications & Media"
-  list. It exists because a Jekyll collection document's `url` is its OWN
-  address — Jekyll's DocumentDrop defines `url` and it shadows any front-matter
-  `url:` key — so {{ item.url }} in _layouts/home.html can only ever render
-  /media/<slug>/. The outbound article link lives in `article_url`, and this
-  page is where it surfaces, alongside the archived PDF -- but only when
-  that item's `pdf_public` gate has been ticked (see docs/CONTENT-MODEL.md,
-  "Archived PDFs"). The PDF bytes are NOT in this repo; they live in a
-  private S3 archive and `pdf_archive_file` names the object.
-
-  Gating: `site_live` gates this page exactly as it gates home.html. While the
-  gate is false only the coming-soon shell renders, {% seo %} is skipped (so no
-  article title reaches <title>/og:title/JSON-LD) and the page is noindex.
-  _config.yml keeps the whole collection out of sitemap.xml either way.
+  A media item's own page (/media/<slug>/), the target of every home-page
+  media link: Jekyll's DocumentDrop shadows a front-matter `url`, so the
+  outbound link is `article_url`, shown here with the archived PDF when
+  `pdf_public` allows it (docs/CONTENT-MODEL.md, "Archived PDFs").
+  `site_live` switches it like home.html: in coming-soon mode, only the coming-soon shell
+  renders, noindex, with no item title in the <head>.
 {%- endcomment -%}
 {%- assign settings = site.data.settings -%}
 {%- assign live = settings.site_live -%}
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    {%- comment -%}
-      Fonts are self-hosted (assets/fonts/, @font-face in jodidaniel.css), so
-      no visitor's IP goes to a third-party font CDN. Preload the two files the
-      first paint needs: Raleway (name/headings) and Source Sans Pro 300
-      (body). `crossorigin` is required even same-origin, or the preload is
-      fetched twice.
-    {%- endcomment -%}
-    <link rel="preload" href="{{ '/assets/fonts/raleway-v37-latin-wght600-700.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="{{ '/assets/fonts/source-sans-pro-v24-latin-300.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+{%- include head-start.html -%}
     {%- if live -%}
     {%- comment -%}
-      Hand-written head, NOT {% seo %}. The tag types any collection document
-      with a `date` as a BlogPosting by Jodi with datePublished = the build
-      time (a media item has no real date; `date_display` is free text), and
-      a third party's article ABOUT her is not her blog post. Here the page is
-      a plain WebPage that belongs to the site, with its own description
-      (the tag fell back to the site-wide one on all of them) and no
-      article:published_time. The link-preview picture is `page.image`, set from
-      Site Settings by _plugins/share_image_from_settings.rb (only while live).
-    {%- endcomment -%}
-    {%- comment -%}
-      Plain text, built with `append` rather than a capture: a capture is
-      markup, and this value is encoded where it prints (escape or jsonify).
+      Hand-written, not {% seo %}, which would call a third party's article a
+      BlogPosting by her dated at build time. This is a plain WebPage with its
+      own description; `page.image` comes from _plugins/share_image_from_settings.rb.
+      The description is built with `append` (plain text, encoded where printed).
     {%- endcomment -%}
     {%- assign media_desc = page.title -%}
     {%- if page.source and page.source != "" -%}{%- assign media_desc = media_desc | append: " — " | append: page.source -%}{%- endif -%}
     {%- if page.date_display and page.date_display != "" -%}{%- assign media_desc = media_desc | append: ", " | append: page.date_display -%}{%- endif -%}
     {%- comment -%}
-      Smart quotes, as {% seo %} gave these titles (it runs smartify). smartify
-      returns entity-escaped HTML text, so the HTML spots (<title>, og:title,
-      twitter:title) use `escape_once`, and the plain-text spots (meta description,
-      JSON-LD, which escape or JSON-encode themselves) get the entities decoded,
-      `&amp;` last so it cannot create a second decode.
+      smartify (smart quotes) returns entity-escaped text: HTML spots use
+      `escape_once`; plain-text spots decode the entities, `&amp;` last.
     {%- endcomment -%}
     {%- assign media_title_html = page.title | strip_html | normalize_whitespace | smartify -%}
     {%- assign media_title = media_title_html | replace: "&lt;", "<" | replace: "&gt;", ">" | replace: "&quot;", '"' | replace: "&amp;", "&" -%}
@@ -100,19 +69,7 @@
     <title>{{ site.title | escape }}</title>
     <meta name="robots" content="noindex,nofollow">
     {%- endif -%}
-    {%- comment -%}
-      cms-platform#325: the gem emits its favicon <link> from its own default
-      layout's <head>, which never runs here -- this site's layouts are
-      site-owned. The include is standalone by design for exactly this case, so
-      one line adopts it rather than the two consumers diverging on the
-      plumbing. Shadow assets/favicon.svg (or set cms.favicon_url) to brand it.
-    {%- endcomment -%}
     {% include favicon.html %}
-    {%- comment -%}
-      The only stylesheet, inlined and minified at build time so the first paint
-      does not wait on a second request (_plugins/inline_css.rb). The readable
-      source stays assets/css/jodidaniel.css: edit that, not this.
-    {%- endcomment -%}
     <style>{% inline_css '/assets/css/jodidaniel.css' %}</style>
 </head>
 <body>
@@ -120,26 +77,16 @@
     <a class="skip-link" href="#main">{{ settings.skip_link_label | default: 'Skip to main content' | escape }}</a>
     {%- endif -%}
     <div class="site-wrapper">
-        <header class="animate-in delay-1">
-            {%- comment -%}
-              Live: the item title below is the page's h1, so the site name is a
-              plain banner link (`.site-name` is styled like the header h1).
-              Gated: the coming-soon shell has no item title, so the name stays the h1.
-            {%- endcomment -%}
+        <header class="masthead animate-in delay-1">
+            <div class="wrap masthead-row">
+            {%- comment -%} Live, the item title is the h1, so the site name is a banner link; in coming-soon mode, the name stays the h1. {%- endcomment -%}
             {%- if live -%}
             <p class="site-name"><a href="{{ '/' | relative_url }}">{{ site.data.header.name | escape }}</a></p>
             {%- else -%}
             <h1><a href="{{ '/' | relative_url }}">{{ site.data.header.name | escape }}</a></h1>
             {%- endif -%}
-            {%- if live -%}
-            {%- if site.data.header.tagline and site.data.header.tagline != "" -%}
-            <p class="tagline">{{ site.data.header.tagline | escape }}</p>
-            {%- endif -%}
-            {%- else -%}
-            {%- if settings.coming_soon.tagline and settings.coming_soon.tagline != "" -%}
-            <p class="tagline">{{ settings.coming_soon.tagline | escape }}</p>
-            {%- endif -%}
-            {%- endif -%}
+            {%- include header-tagline.html -%}
+            </div>
         </header>
 
         {%- if live -%}
@@ -148,41 +95,21 @@
             {%- if page.category and page.category != "" -%}
             <span class="section-title">{{ page.category | escape }}</span>
             {%- endif -%}
-            <h1>{{ page.title | escape }}</h1>
+            <h1><span class="mark">{{ page.title | escape }}</span></h1>
             {%- if page.source and page.source != "" -%}
-            <p class="media-detail__source">{%- if page.date_display and page.date_display != "" %}{{ page.date_display | escape }} · {% endif %}{{ page.source | escape }}</p>
+            <p class="media-detail__source"><span class="md-source">{{ page.source | escape }}</span>{%- if page.date_display and page.date_display != "" %} <span class="md-date">{{ page.date_display | escape }}</span>{% endif %}</p>
             {%- endif -%}
 
             {%- comment -%}
-              PDF button: THREE conditions, and the first is a permission gate,
-              not a formatting one.
-
-              1. `pdf_public` must be literally true. Off by default (see the
-                 admin seam's `pdf_public` field). While it is off the deploy
-                 never copies the PDF out of the private archive into the
-                 public bucket, so the file is not on the website at all --
-                 rendering a link here would only produce a confident 404, and
-                 rendering one for a document we may not republish is the very
-                 thing the gate exists to prevent. Anything falsy (missing,
-                 `false`, `""`, `"false"`) keeps the button off; only a real
-                 boolean true opens it, which is what Decap's boolean widget
-                 writes.
-              2. There must be an archive key to point at.
-              3. That key must actually end in `.pdf` (issue #195), lowercase
-                 and compared case-sensitively (issue #305): `report.PDF` gets
-                 no button. That is the platform's rule end to end -- the
-                 shared field's `[.]pdf$` pattern rejects it at save time and
-                 the deploy's publish step refuses to copy it -- so accepting
-                 it here would link to a file that is never published. Decap's
-                 string `pattern:` guards NEW saves; this is the belt to that
-                 seam's braces, so a hand-edited front-matter file still can't
-                 render a lying "download PDF" button for a non-PDF file.
-
-              The href is derived, never authored: `pdf_archive_file` is an
-              object name in the PRIVATE archive (e.g. "1-fda-amicus.pdf"), and
-              /media-pdfs/ is where the deploy publishes an opted-in copy. An
-              editor never types a URL, so they cannot accidentally publish one
-              that bypasses the gate.
+              PDF button, three conditions; the first is a permission gate.
+              1. `pdf_public` is literally true (Decap's boolean). Otherwise the
+                 deploy never copies the PDF out of the private archive, and we
+                 may not republish it.
+              2. There is a `pdf_archive_file` key.
+              3. It ends in lowercase `.pdf` (#195, #305), the platform's rule
+                 end to end, so a hand-edited file cannot get a lying button.
+              The href is derived from the key, never authored, so an editor
+              cannot publish a URL that bypasses the gate.
             {%- endcomment -%}
             {%- assign has_pdf = false -%}
             {%- assign pdf_href = "" -%}
@@ -198,20 +125,9 @@
             {%- if page.article_url and page.article_url != "" -%}{%- assign has_article = true -%}{%- endif -%}
 
             {%- comment -%}
-              Outbound link label (issue #194): an editor's own `link_label`
-              wins when set; otherwise the label is derived from `category` so
-              a podcast episode doesn't say "Read the article". This category
-              -> label map is the THIRD leg of a three-way dual-maintenance
-              triangle with `_layouts/home.html`'s media_authored_cats /
-              media_coverage_cats and the `category` select `options:` in
-              admin/collections.site.yml — adding, renaming, or moving a
-              category between groups means editing all three.
-
-              `Podcasts & Interviews` now also holds print interviews (the
-              old `Featured Articles` items she was quoted, not writing, in) —
-              "Listen to the episode" is wrong for those, which is why they
-              each carry a per-item `link_label` override ("Read the
-              interview") in the data below rather than a second category.
+              Outbound link label (#194): the item's `link_label` wins, else one
+              per category. This map moves together with home.html's two
+              category lists and the seam's `category` options.
             {%- endcomment -%}
             {%- assign article_label = "Read the article" -%}
             {%- case page.category -%}
@@ -239,13 +155,13 @@
             <div class="media-detail__actions">
                 {%- if has_pdf -%}
                 <a class="contact-link" href="{{ pdf_href | escape }}" target="_blank" rel="noopener">
-                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
                     {{ pdf_button_label | escape }}
                 </a>
                 {%- endif -%}
                 {%- if has_article -%}
                 <a class="contact-link" href="{{ page.article_url | escape }}" target="_blank" rel="noopener">
-                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM18.92 8h-2.95c-.32-1.25-.78-2.45-1.38-3.56 1.84.63 3.37 1.91 4.33 3.56zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2H4.26zM5.08 16h2.95c.32 1.25.78 2.45 1.38 3.56-1.84-.63-3.37-1.91-4.33-3.56zm2.95-8H5.08c.96-1.65 2.49-2.93 4.33-3.56C8.81 5.55 8.35 6.75 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2s.07-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95c-.96 1.65-2.49 2.93-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z"/></svg>
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM18.92 8h-2.95c-.32-1.25-.78-2.45-1.38-3.56 1.84.63 3.37 1.91 4.33 3.56zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2H4.26zM5.08 16h2.95c.32 1.25.78 2.45 1.38 3.56-1.84-.63-3.37-1.91-4.33-3.56zm2.95-8H5.08c.96-1.65 2.49-2.93 4.33-3.56C8.81 5.55 8.35 6.75 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2s.07-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95c-.96 1.65-2.49 2.93-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z"/></svg>
                     {{ article_label | escape }}
                 </a>
                 {%- endif -%}
@@ -253,22 +169,13 @@
             {%- endif -%}
 
             <p class="media-detail__back">
-                <a href="{{ '/#media-' | append: page.slug | relative_url | escape }}">&larr; Back to {{ settings.section_headings.media_heading | default: "Media" | escape }}</a>
+                <a href="{{ '/#media-' | append: page.slug | relative_url | escape }}"><span class="back-label">{{ settings.section_headings.media_heading | default: "Media" | escape }}</span></a>
             </p>
         </article>
         </main>
         {%- endif -%}
 
-        {%- if live -%}
-        {%- assign copyright = settings.footer.copyright -%}
-        {%- else -%}
-        {%- assign copyright = settings.coming_soon.copyright -%}
-        {%- endif -%}
-        {%- if copyright and copyright != "" -%}
-        <footer class="animate-in delay-2">
-            <p>{{ copyright | escape }}</p>
-        </footer>
-        {%- endif -%}
+        {%- include site-footer.html class="site-footer" -%}
     </div>
 </body>
 </html>

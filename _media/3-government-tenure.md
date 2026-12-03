@@ -7,5 +7,6 @@ article_url: "https://www.hcinnovationgroup.com/policy-value-based-care/article/
 link_label: "Read the interview"
 pdf_archive_file: "3-government-tenure.pdf"
 pdf_public: false
-weight: 3
+published: true
+weight: 6
 ---

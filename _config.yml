@@ -37,19 +37,19 @@ cms:
   # Inert while /admin is still served from the apex: the admin scripts act on
   # it only when the page's own origin equals it.
   admin_origin: https://admin.jodidaniel.com
-  # The site-level publish gate, declared for /admin (cms-platform >= v0.1.95).
+  # Coming-soon mode, declared for /admin (cms-platform >= v0.1.95).
   #
   # This site ships coming-soon behind `site_live` in _data/settings.yml, and
   # while that is false an editor can write, save, publish, watch the deploy
   # succeed, open the site — and see none of it. Nothing has gone wrong; the
-  # gate is doing its job. The problem is disclosure: that boolean is
+  # coming-soon mode is doing its job. The problem is disclosure: that boolean is
   # discoverable only by opening one collection and reading one field, and
-  # this site has been gated for months.
+  # this site has been in coming-soon mode for months.
   #
   # Declaring it here makes both render paths inject `window.CMS_SITE_GATE`,
   # which admin/site-gate-banner.js reads to show a permanent banner on every
   # screen of /admin saying so, with a link to the one control that changes
-  # it. The platform hardcodes no site's identity, which is why the gate's
+  # it. The platform hardcodes no site's identity, which is why the setting's
   # location is named HERE rather than there. `entry` is the Decap route of
   # the `site_settings` file collection in admin/collections.site.yml — the
   # two move together.
@@ -78,7 +78,7 @@ collections:
   # address), so a front-matter `url:` is shadowed and {{ item.url }} always
   # renders /media/<slug>/. With output:false that address was never written and
   # every media link 404'd. The article link lives in `article_url` instead.
-  # sitemap:false below (not the gate) keeps these thin link-out pages out of
+  # sitemap:false below (not coming-soon mode) keeps these thin link-out pages out of
   # sitemap.xml — including their title-derived slugs while site_live is false.
   # They stay crawlable via the home page's links once the site is live.
   media: { output: true, permalink: /media/:slug/ }
@@ -107,7 +107,7 @@ plugins:
 # This single-page bio (index.html → site-local _layouts/home.html) reads its
 # copy from per-section sources, ALL editable via /admin:
 #   - singletons → _data/header.yml, _data/about.yml, _data/contact.yml,
-#     _data/settings.yml (the latter holds the site_live GATE + coming-soon copy)
+#     _data/settings.yml (the latter holds site_live, the coming-soon mode switch, + coming-soon copy)
 #   - repeating sections → the expertise/experience/accomplishments/media/
 #     education collections above (one file per item, ordered by `weight`)
 # admin/collections.site.yml splices the matching Decap file+folder collections

@@ -25,9 +25,23 @@ end
 
 module A11yRules
   # Body text must reach 4.5:1 (WCAG 1.4.3). These are the light surfaces text sits on in
-  # assets/css/jodidaniel.css: the white card, the #f8fafc item background and the #e8f4f8 hover
-  # background. The worst case is the darkest of them.
-  LIGHT_SURFACES = %w[#ffffff #f8fafc #e8f4f8].freeze
+  # assets/css/jodidaniel.css: the blush page ground and the white cards.
+  LIGHT_SURFACES = %w[#fff4f2 #ffffff].freeze
+  # The colored surfaces, matched on a rule's selector (first match wins): the navy panel
+  # (accomplishments) and the navy dock, the marker green a highlighted headline or a button under
+  # the pointer sits on, and the pink field (header, education cards).
+  NAVY = "#151a3c"
+  MARKER = "#9be4d3"
+  PINK = "#f7c5cc"
+  BAND_SURFACES = [
+    [/\A\.(?:running-head|rh-nav|back-to-top)\b/, [NAVY]],
+    # The headline accomplishment is white on navy until its highlighter stroke lands.
+    [/\A\.js \[data-reveal\] \.accomplishments-list li:first-child h3/, [NAVY]],
+    [/\.accomplishments-list li:first-child h3/, [MARKER]],
+    [/\A\.(?:sec-ink|accomplishments-list)\b/, [NAVY]],
+    [/\A\.contact-link:(?:hover|focus-visible)/, [MARKER]],
+    [/\A\.(?:tagline|school)\b/, [PINK]],
+  ].freeze
   MIN_RATIO = 4.5
 
   # Rules whose text sits on the page's gradient, not on a card. axe cannot compute a contrast
@@ -60,12 +74,23 @@ module A11yRules
     (lighter + 0.05) / (darker + 0.05)
   end
 
+  # `var(--name)` replaced by that custom property's value from the stylesheet's `:root` blocks,
+  # so a color is scored wherever the palette is used. An unknown name is left as is (and then
+  # reads as "not a color"). Lexical tokens only: `:root { ... }` and `var(--name)`.
+  def resolve_custom_properties(text)
+    vars = {}
+    text.scan(/:root\s*\{([^}]*)\}/) do |(body)|
+      body.scan(/(--[\w-]+)\s*:\s*([^;]+);/) { |name, value| vars[name] = value.strip }
+    end
+    text.gsub(/var\(\s*(--[\w-]+)\s*\)/) { vars.fetch(Regexp.last_match(1), Regexp.last_match(0)) }
+  end
+
   # Lexical scan of a stylesheet into [[selector, { property => value }, at_rule], ...] for every
   # declaration block, in the order each block closes. `at_rule` is the header of the enclosing
-  # @media (nil at top level). Comments are dropped first.
+  # @media (nil at top level). Comments are dropped and custom properties resolved first.
   def css_rules(css)
     rules = []
-    text = css.gsub(%r{/\*.*?\*/}m, "")
+    text = resolve_custom_properties(css.gsub(%r{/\*.*?\*/}m, ""))
     header = +"" # text since the last "{", "}" or ";" at this level: a selector or a declaration
     stack = []   # [selector, declarations] of the blocks still open
     text.each_char do |ch|
@@ -97,7 +122,8 @@ module A11yRules
 
   # Every solid text color in the stylesheet that is below MIN_RATIO on the surface it sits on:
   # the rule's own solid `background`, else the worst of LIGHT_SURFACES. Returns
-  # ["selector color on surface = ratio", ...]; empty when all pass.
+  # ["selector color on surface = ratio", ...]; empty when all pass. A rule inside a full-bleed
+  # band (BAND_SURFACES) is scored on that band.
   def low_contrast_text(css)
     css_rules(css).flat_map do |selector, decls, _at_rule|
       next [] if selector.start_with?("@")
@@ -107,7 +133,8 @@ module A11yRules
       next [] unless parse_hex(color)
 
       own_bg = decls["background"] || decls["background-color"]
-      surfaces = parse_hex(own_bg) ? [own_bg] : LIGHT_SURFACES
+      band = BAND_SURFACES.find { |pattern, _bg| selector.match?(pattern) }
+      surfaces = parse_hex(own_bg) ? [own_bg] : (band ? band[1] : LIGHT_SURFACES)
       surfaces.filter_map do |bg|
         ratio = contrast_ratio(color, bg)
         format("%s %s on %s = %.2f:1", selector, color, bg, ratio) if ratio < MIN_RATIO
@@ -280,6 +307,25 @@ module A11yRules
     problems
   end
 
+  # ---- focus indicators (WCAG 2.4.7) ---------------------------------------------------------
+
+  # The only elements allowed to drop their focus outline: the tabindex="-1" targets that script
+  # or the skip link focuses, which the visitor did not reach with Tab.
+  OUTLINE_NONE_ALLOWED = /\A(?:main|section|body)\[tabindex="-1"\]:focus\z/
+
+  # Selectors that remove the focus outline (`outline: none` or `0`) and are not one of the
+  # allowed programmatic-focus targets. [] when clean.
+  def suppressed_focus_outlines(css)
+    css_rules(css).flat_map do |selector, decls, _at_rule|
+      next [] if selector.start_with?("@")
+
+      outline = decls["outline"] || decls["outline-style"]
+      next [] unless outline.to_s.match?(/\A(?:none|0)(?:\s|\z)/)
+
+      selector.split(",").map(&:strip).grep_v(OUTLINE_NONE_ALLOWED)
+    end
+  end
+
   # ---- built pages ------------------------------------------------------------------------
 
   def parse_html(html)
@@ -316,7 +362,7 @@ module A11yRules
     node.type == :text ? node.value.to_s : node.children.map { |c| text_of(c) }.join
   end
 
-  # Problems with a built, open-gate page (the home page or a media item page). [] when clean.
+  # Problems with a built, coming-soon-off page (the home page or a media item page). [] when clean.
   # `require_h2_sections` is true for the home page, whose sections carry `.section-title`.
   def page_problems(html, home: false)
     root = parse_html(html)
@@ -358,6 +404,15 @@ module A11yRules
       level = tag[1].to_i
       problems << "heading #{text_of(e[:node]).strip.inspect} jumps from h#{previous} to h#{level}" if level > previous + 1
       previous = level
+    end
+
+    # Every inline <svg> here is an icon beside its own text label, so it is hidden from assistive
+    # technology; otherwise a screen reader may announce an unnamed graphic (WCAG 1.1.1).
+    find_all(root, "svg").each do |e|
+      next if e[:node].attr["aria-hidden"] == "true"
+
+      label = e[:ancestors].reverse.map { |a| decoded_text_of(a).strip }.find { |t| !t.empty? }.to_s
+      problems << "<svg> beside #{label[0, 40].inspect} is not aria-hidden=\"true\""
     end
 
     if home
