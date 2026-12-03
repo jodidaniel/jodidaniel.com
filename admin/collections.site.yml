@@ -176,9 +176,9 @@
         label: "About Section"
         file: "_data/about.yml"
         fields:
-          - { name: photo,         label: "Profile Photo", widget: image, required: false, media_library: { config: { multiple: false } } }
-          - { name: intro_heading, label: "Intro Heading", widget: string }
-          - { name: lead, label: "Opening line (shown above the nav buttons)", widget: text, hint: "One sentence. This is the only body copy above the fold on a laptop -- everything you add here pushes the nav buttons down the page. The longer bio below the buttons is the next field. To make words bold on the site, put two asterisks on each side, like \\*\\*this\\*\\*. Those asterisks are formatting, so leave them in." }
+          - { name: photo,         label: "Profile Photo", hint: "Any photo works. A wide photo is shown large, an upright one in a tall frame, and a cut-out picture with a transparent background stands on its own.", widget: image, required: false, media_library: { config: { multiple: false } } }
+          - { name: intro_heading, label: "Intro Heading", hint: "Leave this empty to let your name and tagline open the page.", widget: string, required: false }
+          - { name: lead, label: "Opening line (shown above the nav buttons)", widget: text, required: false, hint: "One sentence. This is the only body copy above the fold on a laptop -- everything you add here pushes the nav buttons down the page. The longer bio below the buttons is the next field. To make words bold on the site, put two asterisks on each side, like \\*\\*this\\*\\*. Those asterisks are formatting, so leave them in." }
           - { name: bio,           label: "Bio Paragraphs", widget: list, hint: "To make words bold on the site, put two asterisks on each side, like \\*\\*this\\*\\*. Those asterisks are formatting, not stray marks, so leave them in unless you want the bold gone.", summary: "{{fields.paragraph | truncate(60)}}", field: { name: paragraph, label: "Paragraph", widget: text } }
           - name: nav
             label: "In-Page Nav Links"

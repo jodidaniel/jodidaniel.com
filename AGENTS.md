@@ -55,19 +55,34 @@ It is a **single-page bio in coming-soon mode** built on Jekyll and the
 [`cms-platform`](https://github.com/Adam-S-Daniel/cms-platform) theme/CI. The
 page is `index.html` (`layout: home` → site-local `_layouts/home.html`); its
 copy comes from per-section data + collections (see below), all editable via
-`/admin`. `mockup.html` is the **design reference** (the source-of-truth for
-the home layout and `assets/css/jodidaniel.css`) — it is excluded from the
-Jekyll build (`exclude:` in `_config.yml`), not a published page. All bio copy
-on the live site is verbatim from `mockup.html`.
+`/admin`. `mockup.html` is the **original copy mockup**: the bio copy on the
+live site started verbatim from it; it does not describe the look (the
+layouts and `assets/css/jodidaniel.css` are the source of truth for that). It
+is excluded from the Jekyll build (`exclude:` in `_config.yml`), not a
+published page.
 
-**Page-background gradient carries a noise DITHER overlay — do not remove it.**
-`assets/css/jodidaniel.css` paints a 135° linear gradient on `body`; that
-gradient BANDS on Firefox + WebKit (Chromium dithers CSS gradients, those
-engines don't), which the platform `glow-banding` e2e catches. A near-invisible
-(3.5% opacity) `feTurbulence` noise overlay on `body::after` (z-index:-1,
-pointer-events:none — strictly behind content) scatters the banding so it reads
-smooth on all engines. Same technique the platform theme uses. Removing it
-re-reds `glow-banding` on firefox-desktop + webkit-tablet.
+**The design language is "marked up": a screen being annotated by hand**
+(`_layouts/home.html`, `media.html`, `not-found.html` +
+`assets/css/jodidaniel.css`, whose header comment states it). Two tools make
+every mark: a green highlighter (headings, bold bio phrases, whatever the
+pointer or keyboard is on) and a red pen (the caret before the lead, the ring
+round the current role, the 404's strike). Surfaces are
+color fields, rounded cards and a floating dock; the fonts are Fraunces
+and Public Sans, self-hosted (`assets/fonts/SOURCES.txt`). Three things to know
+before changing it:
+
+- **Every derived mark is computed, never typed**: the photo's name tag is the
+  first Experience item whose period says "present", and the same test rings
+  that role's dates in the timeline. Nothing reads the build date.
+- **The photo slot adapts to the uploaded file.** `_plugins/photo_shape.rb`
+  reads `about.photo` at build time (`ruby scripts/test-photo-shape.rb`): a
+  landscape photo gets a wide card, anything else an upright one, a PNG with
+  transparent top corners stands as a cutout, and no photo renders no figure.
+  The image is never recolored. Detail in `docs/CONTENT-MODEL.md`.
+- **The page ground is one color under a 3.5% noise layer** (`body::after` in
+  `assets/css/jodidaniel.css`). There is no gradient, but the platform
+  `glow-banding` e2e samples the bare ground and fails any flat run of
+  identical pixels, so the layer stays.
 
 This site is **consumer #2** of `cms-platform` (after adamdaniel.ai). The
 platform release this repo is pinned to is recorded in `platform.lock`
@@ -243,8 +258,8 @@ platform script by hand: that is how the proxy stack got targeted.
   admin UI shipped by the `cms-platform-theme` gem; seam =
   `admin/collections.site.yml`.
   Full detail → `docs/CONTENT-MODEL.md`.
-- `mockup.html` is the design reference (excluded from the build); live copy is
-  verbatim from it.
+- `mockup.html` is the original copy mockup (excluded from the build); it does
+  not describe the current look.
 - Go-live (turn coming-soon mode off + restore SEO/title + headshot) is **issue #26**,
   pending boss copy sign-off. Do not leak bio content to prod before then.
 - CI/platform behavior (e2e matrix, workflow triggers, scheduled runs) → `docs/CI-AND-PLATFORM.md`.

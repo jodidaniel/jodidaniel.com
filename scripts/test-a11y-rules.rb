@@ -37,9 +37,12 @@ class A11yRulesTest < Minitest::Test
     assert_operator A11yRules.contrast_ratio("#8a9aaa", "#f8fafc"), :<, 3.0
     # #6a7a8a was 4.4:1 on white, just under AA.
     assert_operator A11yRules.contrast_ratio("#6a7a8a", "#ffffff"), :<, 4.5
+    # The redesign's secondary text, on every light surface; its body text, on the pink field.
     A11yRules::LIGHT_SURFACES.each do |bg|
-      assert_operator A11yRules.contrast_ratio("#5f6f7f", bg), :>=, 4.5, "#5f6f7f on #{bg}"
+      assert_operator A11yRules.contrast_ratio("#5a5f7d", bg), :>=, 4.5, "#5a5f7d on #{bg}"
     end
+    assert_operator A11yRules.contrast_ratio("#343a5c", A11yRules::PINK), :>=, 4.5
+    assert_operator A11yRules.contrast_ratio("#5a5f7d", A11yRules::PINK), :<, 4.5, "the soft gray is not for the pink field"
   end
 
   # --- stylesheet scan --------------------------------------------------------------------
@@ -55,6 +58,20 @@ class A11yRulesTest < Minitest::Test
     offenders = A11yRules.low_contrast_text(".event-location { color: #8a9aaa; }")
     refute_empty offenders
     assert_match(/\.event-location #8a9aaa/, offenders.first)
+  end
+
+  def test_low_contrast_text_scores_a_band_rule_on_its_band
+    assert_empty A11yRules.low_contrast_text(".accomplishments-list p { color: #c3c7e0; }")
+    refute_empty A11yRules.low_contrast_text(".accomplishments-list p { color: #343a5c; }")
+    assert_empty A11yRules.low_contrast_text(".rh-nav a { color: #ffffff; }")
+    assert_empty A11yRules.low_contrast_text(".rh-nav a[aria-current] { color: #9be4d3; }")
+    refute_empty A11yRules.low_contrast_text(".rh-nav a[aria-current] { color: #343a5c; }")
+    assert_empty A11yRules.low_contrast_text(".contact-link:hover { color: #151a3c; }")
+    refute_empty A11yRules.low_contrast_text(".contact-link:hover { color: #ffffff; }")
+    assert_empty A11yRules.low_contrast_text(".tagline { color: #343a5c; }")
+    refute_empty A11yRules.low_contrast_text(".tagline { color: #5a5f7d; }")
+    refute_empty A11yRules.low_contrast_text(".js [data-reveal] .accomplishments-list li:first-child h3 { color: #151a3c; }")
+    assert_empty A11yRules.low_contrast_text(".js [data-reveal].is-in .accomplishments-list li:first-child h3 { color: #151a3c; }")
   end
 
   def test_low_contrast_text_uses_a_rules_own_background

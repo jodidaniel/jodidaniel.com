@@ -15,6 +15,24 @@ data file:
 | `_data/settings.yml` | `site_live` (coming-soon mode), `coming_soon`, `seo` (site name, launch title, Google description), `footer`, `back_to_top_label`, `skip_link_label`, `section_headings`, `share` (link-preview picture and search-engine-only facts) | **Site Settings** (`site_settings`) |
 | `_data/not_found.yml` | `heading`, `message`, `home_link_label`, `skip_link_label` — the 404 page (`404.html` → `_layouts/not-found.html`) | **Site Settings** → "Page-Not-Found Page" (`site_settings` file `not_found`) |
 
+**The About photo can be any shape.** `photo` is one image path; the owner
+chooses no layout. `_plugins/photo_shape.rb` reads the file when the site is
+built and `_layouts/home.html` picks the frame:
+
+| The uploaded file | What the page does |
+|---|---|
+| Landscape (at least 15% wider than tall, as displayed) | a large 4:3 card; full width on a phone |
+| Upright or square | an upright 4:5 card |
+| PNG whose top corners are transparent (a figure cut out of its background) | the figure stands on the hero with no card, in front of the green disc |
+| Unknown: a format the plugin does not read (WebP, SVG) or a missing or damaged file | the upright 4:5 card |
+| Blank `photo` | no figure at all; the name, tagline and section links take the full width |
+
+"As displayed" matters for phone photos: a JPEG stored sideways with an EXIF
+Orientation tag of 5 to 8 is measured turned upright, the way browsers show
+it. The image always covers its frame, weighted toward the top so a face is
+kept, in its own colors. Tests:
+`ruby scripts/test-photo-shape.rb`.
+
 The layout reads these as `site.data.header` / `.about` / `.contact` /
 `.settings`. The 404 page reads `site.data.not_found`. It is a site-owned layout
 (the theme's dark `default` layout and its "RSS" link are gone from it); it
@@ -559,8 +577,9 @@ admin's `logo_url` (`CMS_LOGO_URL`) to `<url>/assets/images/logo.svg` when
 `cms.logo_url` is unset. The gem ships a placeholder `assets/images/logo.svg`
 that is an **"AD" (Adam Daniel)** monogram — so a consuming site that ships no
 logo leaks Adam's mark into its `/admin`. This repo therefore owns
-`assets/images/logo.svg` — Jodi's own **"JD"** mark in her palette (teal accent
-`#5dd9e8`, Raleway, matching `assets/css/jodidaniel.css`). The **site file
+`assets/images/logo.svg` — Jodi's own **"JD"** mark (teal accent `#5dd9e8`,
+Raleway; it predates the current stylesheet's palette and fonts and is used
+only as the `/admin` logo). The **site file
 shadows the gem's** copy (Jekyll site files override theme-gem files), so
 `/admin` and the rendered `_site/assets/images/logo.svg` resolve to Jodi's
 mark, not "AD". Verify: `bundle exec jekyll build && ruby scripts/verify-build-artifacts.rb`
