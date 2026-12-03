@@ -44,6 +44,9 @@ sources:
     - contactout.com
   seed_urls:
     - https://www.wsgr.com/en/people/jodi-daniel.html
+    # Her author feed on the firm's Data Advisor blog: every post she writes
+    # there, newest first. Checked every run (Adam, 2026-12-03).
+    - https://www.wsgrdataadvisor.com/author/jodi-daniel/feed/
 search_hints:
   - Jodi Daniel Wilson Sonsini digital health
   - Jodi Daniel speaker panel health data
