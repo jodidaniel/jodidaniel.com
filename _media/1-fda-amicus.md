@@ -7,5 +7,6 @@ article_url: "https://www.supremecourt.gov/DocketPDF/23/23-235/299258/2024013015
 link_label: "Read the brief"
 pdf_archive_file: "1-fda-amicus.pdf"
 pdf_public: false
+published: true
 weight: 1
 ---
