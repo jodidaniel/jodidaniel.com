@@ -131,10 +131,20 @@ below.
 |------------|-----------|-----------------|
 | `expertise`       | `_expertise/`       | `title`, `description`, `weight` |
 | `experience`      | `_experience/`      | `title`, `org`, `period`, `description`, `weight` |
-| `accomplishments` | `_accomplishments/` | `title`, `text`, `weight` |
-| `media`           | `_media/`           | `category`, `title`, `source`, `date_display` (optional), `article_url`, `link_label` (optional), `pdf_archive_file` (optional), `pdf_public` (default `false`), `pdf_label` (optional), `weight` |
+| `accomplishments` | `_accomplishments/` | `title`, `text`, `published` ("Show on site"), `weight` |
+| `media`           | `_media/`           | `category`, `title`, `source`, `date_display` (optional), `article_url`, `link_label` (optional), `pdf_archive_file` (optional), `pdf_public` (default `false`), `pdf_label` (optional), `published` ("Show on site"), `weight` |
 | `education`       | `_education/`       | `degree`, `field`, `school`, `weight` |
 | `events`          | `_events/`          | `title`, `org`, `start_date`, `end_date` (optional), `date_display`, `location`, `session` (optional), `event_url` (optional) |
+
+**Drafts: `published` ("Show on site").** `accomplishments` and `media` carry
+Jekyll's own `published` key as a boolean in `/admin`. Off (`published: false`)
+keeps the item in the repo and in `/admin` but out of `site.<collection>`, so it
+renders nowhere and a media draft gets no `/media/<slug>/` page. Every committed
+item states the key explicitly: Decap shows a **missing** boolean as off, so an
+item without it would be hidden the first time someone saves it.
+`scripts/verify-build-artifacts.rb` runs its built-output media checks over the
+published items only, and checks drafts separately (source rules hold, no built
+page, title absent from the home page).
 
 Each item is a front-matter-only `.md` file slugged `{{weight}}-{{slug}}`
 (e.g. `_expertise/1-digital-health-ai.md`). `weight` controls render order.
