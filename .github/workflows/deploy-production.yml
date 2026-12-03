@@ -51,6 +51,12 @@ jobs:
       # platform-bump rewrites both, and platform-pin-consistency fails the
       # build if they disagree or if this key is missing.
       platform_ref: v0.1.198
+      # Fixed launch preview for Jodi's copy sign-off: every production deploy
+      # also publishes a coming-soon-OFF build to
+      # https://preview-cms-launch.jodidaniel.com/ (noindex, AI crawlers turned
+      # away in robots.txt, no /admin). Production itself stays coming-soon.
+      launch_preview_slug: launch
+      preview_bucket: jodidaniel-com-previews
     secrets:
       AWS_ROLE_ARN: ${{ secrets.AWS_ROLE_ARN }}
       PRODUCTION_CLOUDFRONT_ID: ${{ secrets.PRODUCTION_CLOUDFRONT_ID }}
