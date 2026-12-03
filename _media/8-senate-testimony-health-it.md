@@ -7,5 +7,6 @@ article_url: "https://www.govinfo.gov/content/pkg/CHRG-109shrg29506/pdf/CHRG-109
 link_label: "Read the hearing record"
 pdf_archive_file: "8-senate-testimony-health-it.pdf"
 pdf_public: false
+published: true
 weight: 2
 ---

@@ -6,5 +6,6 @@ date_display: "2018"
 article_url: "https://news.bloomberglaw.com/health-law-and-business/insight-former-hhs-official-says-health-data-must-be-portable-but-dont-forget-the-consumer"
 pdf_archive_file: "6-data-portable.pdf"
 pdf_public: false
-weight: 2
+published: true
+weight: 6
 ---
