@@ -154,7 +154,7 @@ outside the sandbox proxy. What it taught, in the order it bit:
   up from outside (`gh pr close <n> --delete-branch`), say that you did, close
   the stuck tab, and verify with `git ls-remote origin 'refs/heads/cms/*'`.
 - **Do not judge an entry you reached from another entry.** Entry → entry
-  navigation (the address bar, or the gate banner's "Change this setting" link
+  navigation (the address bar, or the coming-soon banner's "Change this setting" link
   clicked inside an entry) renders an empty form under "CHANGES SAVED"
   (cms-platform#624). Reload before reading anything off it, and never Save
   from it.
@@ -175,7 +175,7 @@ outside the sandbox proxy. What it taught, in the order it bit:
 
 The protocol below is handed to every tester verbatim; the five missions
 cover a first-time desktop visitor, a phone + keyboard-only visitor, the
-pre-launch (gated) state, and two non-technical-owner /admin sessions.
+pre-launch (coming-soon mode) state, and two non-technical-owner /admin sessions.
 
 ---
 
@@ -447,13 +447,13 @@ Then: **free exploration** on either device; Emergent observations required.
 
 <!-- ══════════════════ MISSION V3 ══════════════════ -->
 
-# Mission V3 — Visitor while the site is still gated ("coming soon" state)
+# Mission V3 — Visitor while the site is still in coming-soon mode
 
 **Persona**: Two hats. (1) A colleague who heard the site exists and checks
 it before it launches. (2) A journalist who was emailed a link to one of the
 media pages ahead of launch.
 
-**Instance**: site at `http://127.0.0.1:4003/` — built with the launch gate
+**Instance**: site at `http://127.0.0.1:4003/` — built with coming-soon mode
 CLOSED (this is what the public sees before go-live). Your ONLY entry URL,
 plus the specific URLs in the checklist.
 
@@ -467,12 +467,12 @@ plus the specific URLs in the checklist.
    clickable at all? Does the page invite you to come back or contact
    anyone? (Judge whether that's a problem or fine for a coming-soon page.)
 3. **Home, phone 390×844**: same judgments.
-4. **Deep link while gated**: "type" `http://127.0.0.1:4003/media/1-fda-amicus/`
+4. **Deep link in coming-soon mode**: "type" `http://127.0.0.1:4003/media/1-fda-amicus/`
    (the journalist's emailed link, hypothetically). What renders? As the
    journalist: do you understand what happened, or does it feel broken (an
    empty page with just a name)? Is any article content visible? Tab title?
 5. **Wrong URL**: `http://127.0.0.1:4003/does-not-exist/` — same graceful-
-   failure judgment as V1 item 10, but in the gated context: does the error
+   failure judgment as V1 item 10, but in coming-soon mode: does the error
    page leak anything, and does its design match the coming-soon page?
 6. **Copy/paste**: select and copy the visible text — is the entirety of
    what's public just the name/tagline/copyright?

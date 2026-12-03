@@ -19,7 +19,7 @@ require "date"
 # `scripts/` is excluded from the Jekyll build (_config.yml), so this file is
 # never published.
 #
-# TWO PASSES (issue #306). While `site_live` is false the coming-soon gate
+# TWO PASSES (issue #306). While `site_live` is false coming-soon mode
 # hides every section and every media page, so most content groups below have
 # nothing to read on the committed build: a green run there said nothing about
 # what launch would ship. So, after checking the committed build in `_site`,
@@ -28,7 +28,7 @@ require "date"
 # nothing run there can push), forces `site_live: true` in that copy only,
 # adds the synthetic PDF entries in PDF_FIXTURES, builds it, and re-runs every
 # assertion against that build with `--open-pass`. On that pass a group the
-# gate would hide is a FAILURE, not a note. The copy and its build are deleted
+# mode would hide is a FAILURE, not a note. The copy and its build are deleted
 # when the run ends, so nothing in them can be deployed, and the committed
 # `_data/settings.yml` is never written (asserted below).
 #
@@ -85,7 +85,7 @@ rescue Psych::SyntaxError, Psych::DisallowedClass
   nil
 end
 
-# Synthetic `_media` entries the open-gate pass adds to its disposable copy, so
+# Synthetic `_media` entries the coming-soon-off pass adds to its disposable copy, so
 # the withhold path, the publish path and the suffix rule all run even though
 # no real entry is `pdf_public: true` today. [slug, pdf_archive_file,
 # pdf_public]. Never written into the repo.
@@ -108,24 +108,24 @@ def check(failures, desc)
   failures << desc unless ok
 end
 
-# A group whose content the coming-soon gate hides. On the committed build
+# A group whose content coming-soon mode hides. On the committed build
 # that is expected while `site_live` is false, so it is announced, not failed.
-# On the open-gate pass the gate is forced open, so the same skip means the
+# On the coming-soon-off pass coming-soon mode is forced off, so the same skip means the
 # build does not render what launch would render: a failure.
 def gate_hidden(failures, group)
   if OPEN_PASS
-    check(failures, "#{group} ran against the open-gate build") { false }
+    check(failures, "#{group} ran against the coming-soon-off build") { false }
   else
     puts "  note #{group} did NOT run on this build (site_live is false, so the"
-    puts "       content is hidden); the open-gate pass below runs it."
+    puts "       content is hidden); the coming-soon-off pass below runs it."
   end
 end
 
-puts(OPEN_PASS ? "#### open-gate pass: site_live forced on in a disposable copy" : "#### committed-gate pass: _site")
+puts(OPEN_PASS ? "#### coming-soon-off pass: site_live forced on in a disposable copy" : "#### committed pass: _site")
 
 # The site-verify reusable (platform-owned) runs only `jekyll build` and this script, so
 # the unit tests for the rules this script applies run from here (issues #338, #339, #358, #360, and the copy-consistency checks).
-# Committed pass only: the open-gate re-entry would repeat them.
+# Committed pass only: the coming-soon-off re-entry would repeat them.
 unless OPEN_PASS
   puts "== unit tests: scripts/test-media-rules.rb =="
   $stdout.flush
@@ -177,6 +177,12 @@ unless OPEN_PASS
   upcoming_events_passed = system("node", "--test", File.join(__dir__, "test-upcoming-events.mjs"))
   check(failures, "scripts/test-upcoming-events.mjs passes (output above)") { upcoming_events_passed == true }
 
+  puts "== unit tests: scripts/test-photo-shape.rb =="
+  $stdout.flush
+  # The About photo's frame follows the uploaded file's shape (_plugins/photo_shape.rb).
+  photo_shape_passed = system(RbConfig.ruby, File.join(__dir__, "test-photo-shape.rb"))
+  check(failures, "scripts/test-photo-shape.rb passes (output above)") { photo_shape_passed == true }
+
   puts "== unit tests: scripts/test-inline-css.rb =="
   $stdout.flush
   inline_css_passed = system(RbConfig.ruby, File.join(__dir__, "test-inline-css.rb"))
@@ -210,7 +216,7 @@ end
 check(failures, "/preview/ is noindex,nofollow") do
   preview_html&.match?(/name="robots"\s+content="noindex,\s*nofollow"/)
 end
-# Guardrail: the preview surface must render NO gated bio content. The home
+# Guardrail: the preview surface must render NO bio content that coming-soon mode hides. The home
 # layout's bio copy arrives at edit time via postMessage, never baked into
 # the shell. Assert a few bio markers from mockup.html are absent.
 %w[
@@ -219,7 +225,7 @@ end
   nationally\ recognized\ leader
   digital\ health\ law
 ].each do |marker|
-  check(failures, "/preview/ does NOT leak gated bio text: #{marker.inspect}") do
+  check(failures, "/preview/ does NOT leak bio text coming-soon mode hides: #{marker.inspect}") do
     # Both spellings: the layouts print copy HTML-escaped (`&` as `&amp;`).
     preview_html && !preview_html.include?(marker) && !preview_html.include?(CGI.escapeHTML(marker))
   end
@@ -275,8 +281,8 @@ check(failures, "404.html copy comes from _data/not_found.yml (heading, message,
     !value.strip.empty? && notfound_html&.include?(CGI.escapeHTML(value))
   end
 end
-# The page is served for EVERY missing address, gated or not, so it must carry no
-# bio copy, and its header must follow the gate like every other page's.
+# The page is served for EVERY missing address, in coming-soon mode or not, so it must carry no
+# bio copy, and its header must follow coming-soon mode like every other page's.
 %w[Wilson\ Sonsini Crowell\ &\ Moring nationally\ recognized\ leader digital\ health\ law].each do |marker|
   check(failures, "404.html does NOT leak bio text: #{marker.inspect}") do
     notfound_html && !notfound_html.include?(marker) && !notfound_html.include?(CGI.escapeHTML(marker))
@@ -288,7 +294,7 @@ gate_tagline = if gate_settings["site_live"] == true
                else
                  gate_settings.dig("coming_soon", "tagline").to_s
                end
-check(failures, "404.html header tagline follows the gate (#{gate_tagline.inspect})") do
+check(failures, "404.html header tagline follows coming-soon mode (#{gate_tagline.inspect})") do
   gate_tagline.empty? ? !notfound_html.to_s.include?('class="tagline"') : notfound_html.to_s.include?(">#{CGI.escapeHTML(gate_tagline)}<")
 end
 
@@ -453,7 +459,7 @@ home_html_for_nav = read(File.join(SITE, "index.html"))
 built_section_ids = home_html_for_nav.to_s.scan(/<section\s+id="([a-z-]+)"/).flatten
 
 if built_section_ids.empty?
-  # Vacuous while site_live is false: the gate (_layouts/home.html) hides
+  # Vacuous while site_live is false: coming-soon mode (_layouts/home.html) hides
   # every section, so the built page has nothing to check anchors against.
   # Same posture as the PDF-checks note below -- say so rather than let a
   # pass here imply coverage it doesn't have.
@@ -573,15 +579,15 @@ check(failures, "admin seam offers `date_display` on media entries, and it's opt
 end
 
 # Issue #359: the fade-in is skipped when a media item anchor is the target, so the
-# item you return to is not washed out. Runs on both gate states (the CSS ships either way).
+# item you return to is not washed out. Runs in both coming-soon states (the CSS ships either way).
 check(failures, "jodidaniel.css skips the fade-in when a media item is the :target (issue #359)") do
   css = read(File.join(SITE, "assets", "css", "jodidaniel.css")).to_s
   css.match?(/body:has\(\.media-list li:target\)\s+\.animate-in\s*\{[^}]*animation:\s*none/)
 end
 
 # Every media link the home page actually renders must resolve to a built file.
-# Vacuous while site_live is false (the gate hides the section) — the per-item
-# page assertions above cover both gate states.
+# Vacuous while site_live is false (coming-soon mode hides the section) — the per-item
+# page assertions above cover both coming-soon states.
 home_html = read(File.join(SITE, "index.html"))
 home_media_links = home_html.to_s.scan(%r{href="(/media/[^"]*)"}).flatten.uniq
 if OPEN_PASS
@@ -608,18 +614,18 @@ PDF_HREF_RE = /href="([^"]+)"[^>]*>\s*<svg[^>]*><path d="M19 3H5c-1\.1/m
 pdf_public_checks = 0
 pdf_gated_checks = 0
 pdf_refused_checks = 0
-article_labels = {} # slug => rendered label text, ungated pages only
+article_labels = {} # slug => rendered label text, pages with coming-soon mode off only
 media_src.each do |src|
   slug = File.basename(src, ".md")
   src_fm = read(src)
   article = src_fm[/^article_url:\s*"?([^"\n]+)"?/, 1].to_s.strip
   pdf_key = src_fm[/^pdf_archive_file:\s*"?([^"\n]+?)"?\s*$/, 1].to_s.strip
-  # Only a literal `true` opens the gate; anything else (absent, false,
+  # Only a literal `true` turns coming-soon mode off; anything else (absent, false,
   # "false", empty) keeps it shut — mirrors the layout's `== true` test.
   pdf_public = src_fm[/^pdf_public:\s*(\S+)\s*$/, 1].to_s.strip == "true"
   # Issue #305: every real entry's archive name obeys the field's own rule.
   # Decap applies it only to saves made in /admin; this catches a hand edit.
-  # Committed pass only: the open-gate copy adds fixtures that break the rule
+  # Committed pass only: the coming-soon-off copy adds fixtures that break the rule
   # on purpose, and its real entries are the same files checked here.
   if !OPEN_PASS && !pdf_key.empty?
     check(failures, "_media/#{slug}.md pdf_archive_file #{pdf_key.inspect} ends in a lowercase .pdf (the field's rule)") do
@@ -631,8 +637,8 @@ media_src.each do |src|
   # (it fails loudly). What CI can verify is the name: the deploy refuses any
   # opted-in name outside `[A-Za-z0-9._-]+.pdf`, and the admin field is looser,
   # so a ticked box over such a name would pass the editor and fail the deploy.
-  # Committed pass only (the open-gate copy's fixtures break the rule on
-  # purpose); it runs whatever the gate state, since it reads the source.
+  # Committed pass only (the coming-soon-off copy's fixtures break the rule on
+  # purpose); it runs whatever the coming-soon state, since it reads the source.
   if !OPEN_PASS && (front = media_front_matter(src)) && front["pdf_public"] == true
     opted_key = front["pdf_archive_file"].to_s.strip
     check(failures, "_media/#{slug}.md publishes its PDF under a name the deploy accepts (#{opted_key.inspect})") do
@@ -653,8 +659,8 @@ media_src.each do |src|
     check(failures, "/media/#{slug}/ renders its full page, not the coming-soon shell") { !gated }
   end
   if gated
-    # Gate closed: the item page must be the coming-soon shell only.
-    check(failures, "/media/#{slug}/ leaks no bio content while gated") do
+    # Coming-soon mode on: the item page must be the coming-soon shell only.
+    check(failures, "/media/#{slug}/ leaks no bio content in coming-soon mode") do
       # The stylesheet is inlined (_plugins/inline_css.rb), and it names `.section-title`
       # as a selector, so look at the page without its <style> elements.
       markup = page.gsub(%r{<style\b[^>]*>.*?</style>}m, "")
@@ -683,7 +689,7 @@ media_src.each do |src|
         check(failures, "/media/#{slug}/ links to its published PDF (#{href})") do
           page.include?(href)
         end
-        # Issue #195, belt half: the gate is open, so the layout's has_pdf
+        # Issue #195, belt half: coming-soon mode is off, so the layout's has_pdf
         # guard let the button through — and the href it RENDERED (not just the
         # front-matter string) must still end in `.pdf`. This catches the guard
         # regressing even if the seam pattern still blocks new saves.
@@ -739,13 +745,13 @@ end
 # least one non-default label must appear, and (since the catalogue carries
 # at least one `Podcasts & Interviews` and one `Briefs, Testimony & Reports`
 # entry — see _media/1-ai-health-care-hipaa.md and _media/1-fda-amicus.md) at
-# least two DISTINCT labels must appear across the built, ungated pages.
+# least two DISTINCT labels must appear across the built pages with coming-soon mode off.
 distinct_labels = article_labels.values.compact.uniq
-# ...and "ungated" in that sentence is load-bearing, which is why these two are
+# ...and "with coming-soon mode off" in that sentence is load-bearing, which is why these two are
 # guarded rather than asserted flat. A media item's whole <article> -- the
-# outbound-link button included -- sits inside `{% if live %}`, so a GATED build
+# outbound-link button included -- sits inside `{% if live %}`, so a build in COMING-SOON MODE
 # renders zero labels and both checks below fail for a reason that is not a
-# defect. Gated is the normal state of this site until the copy sign-off (issue
+# defect. Coming-soon mode is the normal state of this site until the copy sign-off (issue
 # #26), so left unguarded they made a clean tree report failure on every run,
 # which is the fastest way to teach someone to stop reading this script's
 # output. Announce the vacuity instead -- the same contract the PDF and
@@ -769,27 +775,27 @@ end
 # both legitimate content states — but the coverage claim has to be honest.
 # Two DIFFERENT reasons these can be zero, and saying the wrong one is worse
 # than saying nothing: "no entry carries a key" is a content statement, and
-# while the site gate is shut it is simply false — every media page is a
+# while coming-soon mode is on it is simply false — every media page is a
 # coming-soon shell, so there is no rendered page for either assertion to read.
-# Count the keys in the SOURCE, independently of the gate, so the note names the
+# Count the keys in the SOURCE, independently of coming-soon mode, so the note names the
 # real reason.
 keys_in_content = media_src.count { |f| read(f).to_s =~ /^pdf_archive_file:\s*\S/ }
 if OPEN_PASS
-  # The open-gate copy carries PDF_FIXTURES, so all three paths must run here;
-  # a zero means the fixtures or the gate did not reach the built pages.
+  # The coming-soon-off copy carries PDF_FIXTURES, so all three paths must run here;
+  # a zero means the fixtures or the forced-off mode did not reach the built pages.
   check(failures, "PDF withhold assertion ran (#{pdf_gated_checks} entries)") { pdf_gated_checks.positive? }
   check(failures, "PDF publish assertion ran (#{pdf_public_checks} entries)") { pdf_public_checks.positive? }
   check(failures, "PDF suffix-rule assertion ran (#{pdf_refused_checks} entries)") { pdf_refused_checks.positive? }
 elsif pdf_gated_checks.zero? && pdf_public_checks.zero? && pdf_refused_checks.zero?
   if keys_in_content.zero?
     puts "  note no media entry carries a `pdf_archive_file`, so NEITHER the withhold"
-    puts "       assertion nor the publish assertion ran on this build. The open-gate"
+    puts "       assertion nor the publish assertion ran on this build. The coming-soon-off"
     puts "       pass below runs both on synthetic entries."
   else
     puts "  note #{keys_in_content} media entr#{keys_in_content == 1 ? 'y carries' : 'ies carry'} a " \
          "`pdf_archive_file`, but site_live is false, so"
     puts "       every media page is a coming-soon shell and NEITHER the withhold nor"
-    puts "       the publish assertion could run on this build. The open-gate pass"
+    puts "       the publish assertion could run on this build. The coming-soon-off pass"
     puts "       below runs both, adding synthetic entries for the publish half."
   end
 else
@@ -798,7 +804,7 @@ else
   if pdf_public_checks.zero?
     puts "  note no entry has `pdf_public: true`, so the PUBLISH half did not run on this"
     puts "       build. The withhold half (the default, and the security-relevant one) did;"
-    puts "       the open-gate pass below runs the publish half on a synthetic entry."
+    puts "       the coming-soon-off pass below runs the publish half on a synthetic entry."
   end
 end
 
@@ -809,7 +815,7 @@ end
 # committed (.gitignore).
 # The skip list is matched against the path RELATIVE to the tree being scanned
 # and as whole path segments: an absolute path would let a TMPDIR containing
-# `/vendor/` or `/_site/` quietly skip the whole open-gate copy, and a bare
+# `/vendor/` or `/_site/` quietly skip the whole coming-soon-off copy, and a bare
 # substring would let `xgit` stand in for `.git`.
 pdf_scan_skip = %w[_site .git .cms-platform node_modules vendor e2e].freeze
 pdf_bytes_in_repo = Dir.glob(File.join(ROOT, "**", "*.pdf"), File::FNM_CASEFOLD)
@@ -845,8 +851,8 @@ google_font_refs.first(5).each { |f| puts "       Google Fonts reference: #{f.de
 
 site_css = read(File.join(SITE, "assets", "css", "jodidaniel.css"))
 font_faces = site_css.to_s.scan(/@font-face\s*\{[^}]*\}/m)
-check(failures, "jodidaniel.css declares @font-face rules for Raleway and Source Sans Pro") do
-  font_faces.any? { |b| b.include?("'Raleway'") } && font_faces.any? { |b| b.include?("'Source Sans Pro'") }
+check(failures, "jodidaniel.css declares @font-face rules for Fraunces and Public Sans") do
+  font_faces.any? { |b| b.include?("'Fraunces'") } && font_faces.any? { |b| b.include?("'Public Sans'") }
 end
 check(failures, "every @font-face sets font-display: swap (no invisible text while it loads)") do
   !font_faces.empty? && font_faces.all? { |b| b.match?(/font-display:\s*swap\b/) }
@@ -861,7 +867,7 @@ check(failures, "every @font-face url() is a same-site woff2 file that exists an
   end
 end
 check(failures, "assets/fonts/ ships an OFL license file for each family beside the fonts") do
-  %w[OFL-Raleway.txt OFL-SourceSansPro.txt SOURCES.txt].all? do |n|
+  %w[OFL-Fraunces.txt OFL-PublicSans.txt SOURCES.txt].all? do |n|
     File.file?(File.join(SITE, "assets", "fonts", n))
   end
 end
@@ -920,31 +926,17 @@ inline_pages.each do |page|
 end
 
 puts
-puts "== Raleway ships limited to the 600-700 weight axis =="
-# Raleway is a variable font (wght 100-900) and the site sets only 600 and 700;
-# limiting the axis cut 48 KB to 33 KB. fontTools' varLib.instancer did it
-# (scripts/subset-raleway.py, pinned in scripts/requirements-fonts.txt) and the
-# result is vendored. The unicode-range stays the Latin one. A .woff2 cannot be
-# opened here without a brotli codec, so the axis is checked from what the
-# build says about the file: its @font-face weight range, its name, its size, and
-# the sha256 SOURCES.txt records for it.
-RALEWAY_MAX_BYTES = 36_000
-raleway_files = Dir.glob(File.join(SITE, "assets", "fonts", "raleway-*.woff2")).map { |f| File.basename(f) }
-check(failures, "exactly one Raleway file ships, and it is the 600-700 axis build (#{raleway_files.join(", ")})") do
-  raleway_files == ["raleway-v37-latin-wght600-700.woff2"]
+puts "== The font files are the three variable ones, within the weight budget =="
+# Three variable files carry every weight the page sets: Fraunces roman (with
+# its optical-size axis), Fraunces italic and Public Sans. Sizes are checked on
+# the shipped bytes, and SOURCES.txt records each file's sha256.
+FONT_BUDGET_BYTES = 160_000
+font_file_names = Dir.glob(File.join(SITE, "assets", "fonts", "*.woff2")).map { |f| File.basename(f) }.sort
+check(failures, "exactly the three declared font files ship (#{font_file_names.join(", ")})") do
+  font_file_names == %w[fraunces-latin-opsz-normal.woff2 fraunces-latin-wght-italic.woff2 public-sans-latin-wght-normal.woff2]
 end
-check(failures, "the Raleway file is at most #{RALEWAY_MAX_BYTES} bytes (the full 100-900 variable font is 48,264)") do
-  raleway_files.all? { |f| File.size(File.join(SITE, "assets", "fonts", f)) <= RALEWAY_MAX_BYTES }
-end
-raleway_face = font_faces.find { |b| b.include?("'Raleway'") }.to_s
-check(failures, "jodidaniel.css declares the Raleway @font-face at font-weight 600 700 with the Latin-1 unicode-range") do
-  raleway_face.match?(/font-weight:\s*600\s+700\s*;/) && raleway_face.match?(/unicode-range:[^;]*U\+0000-00FF\b/)
-end
-check(failures, "the inline Raleway @font-face (home page) has the same weight range and unicode-range") do
-  inline_home = read(File.join(SITE, "index.html")).to_s.scan(%r{<style\b[^>]*>(.*?)</style>}m).flatten.join
-  face = inline_home.scan(/@font-face\{[^}]*\}/).find { |b| b.include?("Raleway") }.to_s
-  face.match?(/font-weight:600 700[;}]/) && face.match?(/unicode-range:[^;}]*U\+0000-00FF\b/)
-end
+font_bytes = font_file_names.sum { |f| File.size(File.join(SITE, "assets", "fonts", f)) }
+check(failures, "the font files total at most #{FONT_BUDGET_BYTES} bytes (#{font_bytes})") { font_bytes <= FONT_BUDGET_BYTES }
 sources_txt = read(File.join(SITE, "assets", "fonts", "SOURCES.txt")).to_s
 check(failures, "SOURCES.txt records the sha256 of every self-hosted font file, matching the shipped bytes") do
   font_files = Dir.glob(File.join(SITE, "assets", "fonts", "*.woff2"))
@@ -953,10 +945,6 @@ check(failures, "SOURCES.txt records the sha256 of every self-hosted font file, 
     block = sources_txt[/^#{Regexp.escape(File.basename(f))}\n(.*?)(?=^\S|\z)/m, 1].to_s
     block.match?(/^  sha256 #{Digest::SHA256.file(f).hexdigest}$/)
   end
-end
-check(failures, "SOURCES.txt names the subsetting tool, its version and the source font's sha256 for Raleway") do
-  sources_txt.include?("scripts/subset-raleway.py") && sources_txt.include?("fontTools 4.66.0") &&
-    sources_txt.include?("b1bef1f03a77a36fc257c5525e32a1dd621bb6f935b743a419da7ed0b18dc8f5")
 end
 
 puts
@@ -1058,8 +1046,8 @@ end
 # The actual invariant the owner asked for: on the built home page, both
 # group headings render, and every authored-group item's title appears
 # BEFORE every coverage-group item's title. Vacuous while site_live is
-# false (the gate hides the whole Media section) — same conditional posture
-# as the other gated checks in this file (note, not a failure).
+# false (coming-soon mode hides the whole Media section) — same conditional posture
+# as the other checks coming-soon mode hides in this file (note, not a failure).
 if home_html.to_s.include?('<section id="media"')
   settings_yaml_for_media = YAML.safe_load(read(File.join(ROOT, "_data", "settings.yml")) || "") || {}
   authored_heading = settings_yaml_for_media.dig("section_headings", "media_authored_heading").to_s
@@ -1207,7 +1195,7 @@ if home_html_for_events && home_html_for_events.include?('<section id="events"')
 else
   # Same conditional posture as the #196 nav-anchor check and the PDF checks
   # above: say out loud that this didn't run, rather than let an unrelated
-  # pass (or an empty failures array) imply coverage the gate is hiding.
+  # pass (or an empty failures array) imply coverage coming-soon mode is hiding.
   gate_hidden(failures, "the built-page event title/date_display/order checks")
 end
 
@@ -1302,8 +1290,10 @@ puts "== Above the fold: blurb + nav (Jodi 2026-08-30 feedback) =="
 # that moves .intro-bio back above the nav, say -- would silently undo with
 # no build error. This checks that ordering, not the pixels.
 about_yaml_for_lead = YAML.safe_load(read(File.join(ROOT, "_data", "about.yml")) || "") || {}
-check(failures, "_data/about.yml has a non-empty `lead`") do
-  about_yaml_for_lead["lead"].is_a?(String) && !about_yaml_for_lead["lead"].strip.empty?
+# The owner blanked `lead` and `intro_heading` on 2026-12-01; both stay editable, so the keys
+# must still be there as strings, and a lead that is set must still sit above the bio.
+check(failures, "_data/about.yml keeps `lead` and `intro_heading` as strings (blank is allowed)") do
+  about_yaml_for_lead["lead"].is_a?(String) && about_yaml_for_lead["intro_heading"].is_a?(String)
 end
 
 home_html_for_fold = read(File.join(SITE, "index.html"))
@@ -1311,9 +1301,9 @@ lead_idx = home_html_for_fold&.index('class="intro-lead"')
 nav_idx  = home_html_for_fold&.index('class="intro-nav"')
 bio_idx  = home_html_for_fold&.index('class="intro-bio"')
 
-if lead_idx && nav_idx && bio_idx
-  check(failures, "built page: .intro-lead precedes .intro-bio (blurb sits above the bio)") do
-    lead_idx < bio_idx
+if nav_idx && bio_idx
+  check(failures, "built page: .intro-lead, when there is a lead, precedes .intro-bio (blurb sits above the bio)") do
+    lead_idx.nil? ? about_yaml_for_lead["lead"].to_s.strip.empty? : lead_idx < bio_idx
   end
   check(failures, "built page: .intro-nav precedes .intro-bio (nav sits above the bio)") do
     nav_idx < bio_idx
@@ -1386,18 +1376,18 @@ check(failures, "every solid text color in jodidaniel.css reaches #{A11yRules::M
   low_contrast.empty?
 end
 low_contrast.each { |offender| puts "       ^ #{offender}" }
-# The tagline and footer sit on the page gradient, which axe cannot score (it reports them
-# "incomplete"), so their contrast is computed from the stylesheet over the gradient's stops.
-tagline_problems = A11yRules.tagline_problems(a11y_css)
-check(failures, "header .tagline reaches its WCAG ratio over the page gradient at every width (3:1 as bold 18.66px+ text, 4.5:1 where smaller)") do
-  tagline_problems.empty?
+# The page background is one solid paper color (no gradient), so the tagline and footer are
+# ordinary text on it: their colors are read from the stylesheet and scored like any other.
+page_bg = A11yRules.css_rules(a11y_css).find { |sel, _decls, at| sel == "body" && at.nil? }&.dig(1, "background").to_s
+check(failures, "the page background is one solid color (#{page_bg.inspect}), so no text sits on a gradient") do
+  !A11yRules.parse_hex(page_bg).nil? && A11yRules.gradient_stops(a11y_css).nil?
 end
-tagline_problems.each { |problem| puts "       ^ #{problem}" }
-footer_problems = A11yRules.footer_problems(a11y_css)
-check(failures, "footer text and links reach #{A11yRules::MIN_RATIO}:1 over the footer band on every page gradient stop") do
-  footer_problems.empty?
+{ ".tagline" => "the header tagline", "footer" => "the footer" }.each do |selector, label|
+  color = A11yRules.css_rules(a11y_css).find { |sel, _decls, at| sel == selector && at.nil? }&.dig(1, "color").to_s
+  check(failures, "#{label} (#{color}) reaches #{A11yRules::MIN_RATIO}:1 on the page background") do
+    A11yRules.parse_hex(color) && A11yRules.parse_hex(page_bg) && A11yRules.contrast_ratio(color, page_bg) >= A11yRules::MIN_RATIO
+  end
 end
-footer_problems.each { |problem| puts "       ^ #{problem}" }
 check(failures, "jodidaniel.css shows .animate-in content under prefers-reduced-motion (after the fade-in rule)") do
   A11yRules.reduced_motion_shows_content?(a11y_css)
 end
@@ -1427,7 +1417,7 @@ end
 puts "== headings: each media page's h1 is its item title; the home page keeps the site name =="
 # F4 (UX r5): the media layout's only h1 used to be the site name, so a screen-reader heading list
 # gave every item page the same h1. Now the item title is the h1 and the site name is a banner link.
-# The built home page keeps the site name as its h1 (and the gated coming-soon shell too).
+# The built home page keeps the site name as its h1 (and the coming-soon shell too).
 check(failures, "built home page has exactly one h1, the site name (#{header_name.inspect})") do
   h1s = A11yRules.find_all(A11yRules.parse_html(home_html.to_s), "h1")
   h1s.size == 1 && A11yRules.decoded_text_of(h1s.first[:node]).strip == header_name
@@ -1506,8 +1496,8 @@ jargon_offenders.each { |(kind, text)| puts "       ^ #{kind}: #{text}" }
 
 # ---------------------------------------------------------------------------
 # Share titles + Person data (audit #4/#5). The Person facts, the share titles
-# and the media pages' schema only exist once the gate is open (open-gate pass);
-# the gated pass checks that none of it leaks.
+# and the media pages' schema only exist once coming-soon mode is off (coming-soon-off pass);
+# the committed pass, while coming-soon mode is on, checks that none of it leaks.
 # ---------------------------------------------------------------------------
 puts "== share titles + structured data =="
 site_url = (YAML.safe_load(read(File.join(ROOT, "_config.yml"))) || {})["url"].to_s
@@ -1533,7 +1523,7 @@ home_metas = head_metas(home_share_html)
 settings_src = YAML.safe_load(read(File.join(ROOT, "_data", "settings.yml"))) || {}
 # The link-preview picture (Site Settings `share.image`): on the open site every
 # home and media page carries it, as a large card with its description; while
-# gated, none does (the default card holds her headshot, not cleared for the
+# in coming-soon mode, none does (the default card holds her headshot, not cleared for the
 # coming-soon page). Expected values come from the data file, so an /admin
 # change of picture or description moves the expectation with it.
 share_src = settings_src["share"].is_a?(Hash) ? settings_src["share"] : {}
@@ -1562,18 +1552,18 @@ if settings_src["site_live"] == true
     end
   end
 else
-  check(failures, "gated home page sets no og:image or twitter:image (no headshot before sign-off)") do
+  check(failures, "coming-soon home page sets no og:image or twitter:image (no headshot before sign-off)") do
     !home_metas.key?("og:image") && !home_metas.key?("twitter:image") &&
       (share_path.empty? || !home_share_html.to_s.include?(share_path))
   end
   media_share_pages.each do |f|
     slug = File.basename(File.dirname(f))
     metas = head_metas(read(f))
-    check(failures, "gated media/#{slug}: sets no og:image or twitter:image") { !metas.key?("og:image") && !metas.key?("twitter:image") }
+    check(failures, "coming-soon media/#{slug}: sets no og:image or twitter:image") { !metas.key?("og:image") && !metas.key?("twitter:image") }
   end
 end
 if settings_src["site_live"] == true
-  # --- open gate: Person on the home page ---------------------------------
+  # --- coming-soon mode off: Person on the home page ---------------------------------
   # The share title leads with her name (a bare role title read as a slogan with
   # no one attached). Exactly one of each: a failed prefix replace would leave the
   # bare title, a double insert would repeat the name.
@@ -1606,9 +1596,9 @@ if settings_src["site_live"] == true
     home_share_html.scan(%r{<script type="application/ld\+json">(.*?)</script>}m).flatten.none? { |raw| raw.include?("<") }
   end
 
-  # --- open gate: media pages are WebPages, not her blog posts ---------------
+  # --- coming-soon mode off: media pages are WebPages, not her blog posts ---------------
   media_pages = Dir[File.join(SITE, "media", "*", "index.html")].sort
-  check(failures, "open-gate build has media pages to check (#{media_pages.size})") { media_pages.size > 0 }
+  check(failures, "coming-soon-off build has media pages to check (#{media_pages.size})") { media_pages.size > 0 }
   descs = []
   media_pages.each do |f|
     slug = File.basename(File.dirname(f))
@@ -1646,8 +1636,8 @@ if settings_src["site_live"] == true
     descs.size == descs.uniq.size && descs.none? { |d| d.to_s.empty? }
   end
 else
-  # --- gated: no bio fact ----------------------------------------------------
-  check(failures, "gated home page serves NO Person data and no job title (no claim before sign-off)") do
+  # --- coming-soon mode on: no bio fact ----------------------------------------------------
+  check(failures, "coming-soon home page serves NO Person data and no job title (no claim before sign-off)") do
     html = home_share_html.to_s
     ld_json_blocks(html).empty? && !html.include?("jobTitle") && !html.include?("Wilson Sonsini")
   end
@@ -1655,7 +1645,7 @@ end
 
 # The tab title and meta description on the built home page come from
 # _data/settings.yml `seo:` (applied by _plugins/site_meta_from_settings.rb), so
-# an /admin edit reaches the page. Gated: the site name plus the coming-soon
+# an /admin edit reaches the page. In coming-soon mode: the site name plus the coming-soon
 # description. Open: "<launch title> | <site name>" plus the launch description.
 # Compared against the data file itself, so editing the copy never breaks this --
 # only a wiring break (a hardcoded literal, a dead plugin) does. A BLANK field
@@ -1670,7 +1660,7 @@ seo_title = seo_home[%r{<title>(.*?)</title>}m, 1]
 seo_desc = seo_home[/<meta name="description" content="([^"]*)"/, 1]
 filled = ->(value) { value.is_a?(String) && !value.strip.empty? }
 site_name = filled.call(seo_data.dig("seo", "site_title")) ? seo_data.dig("seo", "site_title") : seo_config["title"].to_s
-# The gate is open on the committed build too once `site_live: true` is committed
+# Coming-soon mode is off on the committed build too once `site_live: true` is committed
 # (go-live), so the open expectation applies there as well as on the open pass.
 if OPEN_PASS || seo_data["site_live"] == true
   launch_title = seo_data.dig("seo", "launch_title")
@@ -1693,22 +1683,22 @@ end
 
 if OPEN_PASS
   puts
-  puts "#{STATS[:executed]} assertion(s) executed on the open-gate build."
+  puts "#{STATS[:executed]} assertion(s) executed on the coming-soon-off build."
   if failures.empty?
-    puts "All open-gate assertions passed."
+    puts "All coming-soon-off assertions passed."
     exit 0
   end
-  puts "#{failures.size} open-gate assertion(s) FAILED:"
+  puts "#{failures.size} coming-soon-off assertion(s) FAILED:"
   failures.each { |f| puts "  - #{f}" }
   exit 1
 end
 
 committed_executed = STATS[:executed]
 puts
-puts "#{committed_executed} assertion(s) executed on the committed-gate build."
+puts "#{committed_executed} assertion(s) executed on the committed build."
 
 # ---------------------------------------------------------------------------
-# The open-gate pass (issue #306). See the header comment for the design.
+# The coming-soon-off pass (issue #306). See the header comment for the design.
 # ---------------------------------------------------------------------------
 
 # What goes into the disposable copy is an ALLOWLIST, never "everything except":
@@ -1811,7 +1801,7 @@ def stage_published_pdfs(media_dir, site)
 end
 
 puts
-puts "== open-gate pass: the same assertions on a disposable build with site_live forced on =="
+puts "== coming-soon-off pass: the same assertions on a disposable build with site_live forced on =="
 settings_path = File.join(REPO_ROOT, "_data", "settings.yml")
 settings_before = File.binread(settings_path)
 open_built = false
@@ -1819,7 +1809,7 @@ open_passed = false
 copied_paths = []
 copy_mode = nil
 stray_in_copy = []
-Dir.mktmpdir("verify-open-gate-") do |tmp|
+Dir.mktmpdir("verify-coming-soon-off-") do |tmp|
   copied_paths, copy_mode = copy_source_tree(tmp)
   # Prove the allowlist held, from what is actually on disk: every file in the
   # copy must be one that was meant to go in (before the fixtures, settings edit
@@ -1841,7 +1831,7 @@ Dir.mktmpdir("verify-open-gate-") do |tmp|
 
   site = File.join(tmp, "_site")
   $stdout.flush
-  # JEKYLL_ENV=production, as the deploy builds it: the open-gate build stands
+  # JEKYLL_ENV=production, as the deploy builds it: the coming-soon-off build stands
   # in for what launch would ship.
   open_built = system({ "JEKYLL_ENV" => "production" },
                       "bundle", "exec", "jekyll", "build", "--quiet", "--source", tmp, "--destination", site,
@@ -1853,20 +1843,20 @@ Dir.mktmpdir("verify-open-gate-") do |tmp|
   end
 end
 puts
-puts "#### back in the committed-gate pass"
-check(failures, "open-gate copy holds only tracked source files (#{copy_mode == :git ? 'git ls-files' : 'no git metadata, so a walk without infrastructure/ or *.env'}; #{copied_paths.size} paths), no local-only content") do
+puts "#### back in the committed pass"
+check(failures, "coming-soon-off copy holds only tracked source files (#{copy_mode == :git ? 'git ls-files' : 'no git metadata, so a walk without infrastructure/ or *.env'}; #{copied_paths.size} paths), no local-only content") do
   stray_in_copy.empty?
 end
 stray_in_copy.first(5).each { |f| puts "       unexpected in the copy: #{f}" }
-check(failures, "open-gate build succeeds (bundle exec jekyll build on the disposable copy)") { open_built }
-check(failures, "open-gate pass: every assertion passed (its output is above)") { open_passed } if open_built
-check(failures, "_data/settings.yml is unchanged by the open-gate pass (the committed site_live stays as is)") do
+check(failures, "coming-soon-off build succeeds (bundle exec jekyll build on the disposable copy)") { open_built }
+check(failures, "coming-soon-off pass: every assertion passed (its output is above)") { open_passed } if open_built
+check(failures, "_data/settings.yml is unchanged by the coming-soon-off pass (the committed site_live stays as is)") do
   File.binread(settings_path) == settings_before
 end
 
 puts
 if failures.empty?
-  puts "All build-artifact assertions passed (committed-gate build and open-gate build)."
+  puts "All build-artifact assertions passed (committed build and coming-soon-off build)."
   exit 0
 else
   puts "#{failures.size} assertion(s) FAILED:"

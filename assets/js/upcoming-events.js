@@ -32,8 +32,13 @@
     }
     if (items.length > 0 && left === 0) {
       section.hidden = true;
-      var pills = doc.querySelectorAll('.intro-nav a[href="#events"]');
-      for (var j = 0; j < pills.length; j++) { pills[j].hidden = true; }
+      // Both section navs: the intro's list (hide the <li>, so no empty
+      // bullet is left) and the reading bar's row of links.
+      var pills = doc.querySelectorAll('.intro-nav a[href="#events"], .rh-nav a[href="#events"]');
+      for (var j = 0; j < pills.length; j++) {
+        var li = pills[j].parentNode;
+        (li && li.tagName === 'LI' ? li : pills[j]).hidden = true;
+      }
     }
     return left;
   }

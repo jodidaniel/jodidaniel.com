@@ -1,7 +1,7 @@
 #!/usr/bin/env ruby
 # frozen_string_literal: true
 
-# Builds the site with the gate open over FIXED fixture content (invented
+# Builds the site with coming-soon mode off over FIXED fixture content (invented
 # placeholder names and example.com / example.net links, never her real
 # profile) and checks the home page's Person JSON-LD (_includes/home-seo.html)
 # against EXPLICIT values and against scripts/person_rules.rb, which

@@ -1,0 +1,10 @@
+{%- comment -%}
+  A section's heading. Its text sits in a span so the highlighter stroke
+  behind it can be drawn as the section scrolls in.
+  Params: `heading` (may be blank; then nothing renders).
+{%- endcomment -%}
+{%- if include.heading and include.heading != "" -%}
+<header class="sec-head">
+                <h2 class="section-title"><span class="mark">{{ include.heading | escape }}</span></h2>
+            </header>
+{%- endif -%}

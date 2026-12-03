@@ -46,7 +46,7 @@ class ShareImageTest < Minitest::Test
 
   def test_coming_soon_site_gets_no_image
     assert_nil image_for(settings(live: false))
-    assert_nil image_for(settings(live: "true")), "only a real boolean true opens the gate"
+    assert_nil image_for(settings(live: "true")), "only a real boolean true turns coming-soon mode off"
   end
 
   def test_blank_missing_or_unsafe_path_sets_nothing
@@ -99,7 +99,7 @@ class ShareImageTest < Minitest::Test
   def test_hook_sets_nothing_on_the_coming_soon_site
     home = Doc.new({ "layout" => "home" })
     item = Doc.new({ "layout" => "media" })
-    # The committed default card exists, so only the gate keeps it off.
+    # The committed default card exists, so only coming-soon mode keeps it off.
     gated = settings(live: false, image: "/assets/images/uploads/share-card.png")
     run_hook(Site.new(ROOT, { "settings" => gated }, [home], { "media" => Collection.new([item]) }))
     refute home.data.key?("image")

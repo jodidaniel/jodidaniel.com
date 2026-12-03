@@ -10,9 +10,9 @@
 <head>
 {%- include head-start.html -%}
     {%- comment -%}
-      SEO is gated with the body: no launch title or description is served
+      SEO follows coming-soon mode with the body: no launch title or description is served
       until sign-off, so going live stays a one-line flip of `site_live` (the
-      launch values wait in _data/settings.yml `seo:`). The gated arm escapes
+      launch values wait in _data/settings.yml `seo:`). The coming-soon arm escapes
       the editable site name itself and deliberately adds no `noindex`: the
       apex is already indexed with this neutral copy.
     {%- endcomment -%}
@@ -29,14 +29,26 @@
     {% include favicon.html %}
     <style>{% inline_css '/assets/css/jodidaniel.css' %}</style>
 </head>
-<body id="top">
+{%- comment -%}
+  With no About heading, her name is the headline and the header tagline its
+  one line of positioning: `name-leads` sets the header large, highlights the
+  tagline and lifts the photo up beside them. A heading typed in /admin turns that off again.
+{%- endcomment -%}
+{%- assign name_leads = false -%}
+{%- assign about_heading = site.data.about.intro_heading | default: "" | strip -%}
+{%- if live and about_heading == "" -%}{%- assign name_leads = true -%}{%- endif -%}
+<body id="top" class="{% if live %}is-live{% else %}is-gated{% endif %}{% if name_leads %} name-leads{% endif %}">
     {%- if live -%}
     <a class="skip-link" href="#main">{{ settings.skip_link_label | default: 'Skip to main content' | escape }}</a>
+    {%- comment -%} Marks the page as scripted before first paint, so scroll reveals never hide content from a no-JS visitor. {%- endcomment -%}
+    <script>document.documentElement.classList.add('js');</script>
     {%- endif -%}
     <div class="site-wrapper">
-        <header class="animate-in delay-1">
-            <h1>{{ site.data.header.name | escape }}</h1>
-            {%- include header-tagline.html -%}
+        <header class="masthead animate-in delay-1">
+            <div class="wrap masthead-row">
+                <h1>{{ site.data.header.name | escape }}</h1>
+                {%- include header-tagline.html -%}
+            </div>
         </header>
 
         {%- if live -%}
@@ -52,52 +64,109 @@
             {%- if about.nav and about.nav != empty -%}{%- assign has_about = true -%}{%- endif -%}
         {%- endif -%}
         {%- if has_about -%}
-        <section id="about" class="container animate-in delay-2">
-            <div class="intro-section">
-                <div class="profile-placeholder">
-                    {%- if about.photo and about.photo != "" -%}
-                    <img class="profile-image" src="{{ about.photo | relative_url | escape }}" alt="{{ site.data.header.name | escape }}" width="180" height="180" fetchpriority="high">
-                    {%- else -%}
-                    <svg class="profile-image" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-                        <rect width="300" height="300" fill="#e8f4f8"/>
-                        <circle cx="150" cy="120" r="50" fill="#2d5a7b"/>
-                        <ellipse cx="150" cy="280" rx="80" ry="60" fill="#2d5a7b"/>
-                    </svg>
-                    {%- endif -%}
-                </div>
+        <section id="about" class="hero">
+            {%- comment -%}
+              The photo slot suits whatever the owner uploads, with no layout
+              for her to choose: _plugins/photo_shape.rb reads the file at
+              build time. A landscape photo gets a wide 4:3 card; anything
+              else an upright 4:5 one; a cutout (a PNG with transparent
+              corners) stands on the field with no card at all. An unreadable
+              file gets the upright card, and no photo, no figure. The image
+              always covers its frame, favoring the top, where a face is.
+            {%- endcomment -%}
+            {%- assign has_photo = false -%}
+            {%- if about.photo and about.photo != "" -%}{%- assign has_photo = true -%}{%- endif -%}
+            {%- assign photo_kind = "tall" -%}
+            {%- if has_photo -%}
+              {%- assign shape = about.photo | photo_shape -%}
+              {%- if shape.cutout -%}{%- assign photo_kind = "cutout" -%}{%- elsif shape.wide -%}{%- assign photo_kind = "wide" -%}{%- endif -%}
+            {%- endif -%}
+            <div class="hero-field">
+            <div class="wrap">
+            <div class="intro-section{% if has_photo %} has-photo photo-{{ photo_kind | escape }}{% endif %}">
                 <div class="intro-text">
                     {%- if about.intro_heading and about.intro_heading != "" -%}
-                    <h2>{{ about.intro_heading | escape }}</h2>
+                    <h2 class="claim animate-in delay-2">{{ about.intro_heading | escape }}</h2>
                     {%- endif -%}
                     {%- comment -%}
-                      Only the heading and the one-sentence lead sit above the
-                      nav, so both land in the first viewport; the bio follows
-                      the nav. markdownify brings its own <p>: add no outer one.
+                      Only the heading, the one-sentence lead and the section
+                      links sit in the first viewport; the bio follows.
+                      markdownify brings its own <p>: add no outer one. The
+                      lead is set as an insertion: a pen caret, then the words.
                     {%- endcomment -%}
                     {%- if about.lead and about.lead != "" -%}
                     <div class="intro-lead">{{ about.lead | markdownify }}</div>
                     {%- endif -%}
+                    {%- comment -%} The section links. {%- endcomment -%}
+                    {%- if about.nav and about.nav != empty -%}
+                    <nav class="intro-nav">
+                        <ol>
+                        {%- for n in about.nav -%}
+                        <li><a href="#{{ n.anchor | escape }}">{{ n.label | escape }}</a></li>
+                        {%- endfor -%}
+                        </ol>
+                    </nav>
+                    {%- endif -%}
                 </div>
-            </div>
-            {%- if about.nav and about.nav != empty -%}
-            <nav class="intro-nav">
-                {%- for n in about.nav -%}
-                <a href="#{{ n.anchor | escape }}">{{ n.label | escape }}</a>
+                {%- comment -%}
+                  The caption is a name tag stuck on the photo. It is derived,
+                  not typed: the current role is the first Experience item
+                  whose period says "present" (the rule home-seo.html uses).
+                {%- endcomment -%}
+                {%- if has_photo -%}
+                {%- assign plate_job = nil -%}
+                {%- assign plate_jobs = site.experience | sort: "weight" -%}
+                {%- for job in plate_jobs -%}
+                  {%- assign plate_period = job.period | downcase -%}
+                  {%- if plate_job == nil and plate_period contains "present" -%}{%- assign plate_job = job -%}{%- endif -%}
                 {%- endfor -%}
-            </nav>
-            {%- endif -%}
+                <figure class="portrait animate-in delay-3">
+                    <span class="disc" aria-hidden="true"></span>
+                    <div class="plate">
+                        <img class="profile-image" src="{{ about.photo | relative_url | escape }}" alt="{{ site.data.header.name | escape }}" width="{{ shape.width | default: 400 | escape }}" height="{{ shape.height | default: 500 | escape }}" fetchpriority="high">
+                    </div>
+                    {%- if plate_job and plate_job.title and plate_job.title != "" -%}
+                    <figcaption>
+                        <span class="plate-role">{{ plate_job.title | escape }}</span>
+                        {%- if plate_job.org and plate_job.org != "" %} <span class="plate-org">{{ plate_job.org | escape }}</span>{%- endif -%}
+                    </figcaption>
+                    {%- endif -%}
+                </figure>
+                {%- endif -%}
+            </div>
+            </div>
+            </div>
+            <div class="wrap">
             {%- comment -%}
-              Its own guard, so a bio-less card draws no empty bordered box.
-              markdownify (#197) renders **bold** as <strong> and brings its
-              own <p>: add no outer one.
+              Its own guard, so a bio-less page draws nothing here.
+              markdownify (#197) renders **bold** as <strong> (drawn as a
+              highlighter stroke) and brings its own <p>: add no outer one.
             {%- endcomment -%}
             {%- if about.bio and about.bio != empty -%}
-            <div class="intro-bio">
+            <div class="intro-bio" data-reveal>
                 {%- for p in about.bio -%}
-                {{ p | markdownify }}
+                {%- comment -%}
+                  How much of this paragraph is bold? Split on the Markdown
+                  bold marker: the odd pieces are the bold ones. Past half, a
+                  highlighter would cover the paragraph and mean nothing, so
+                  the paragraph is bracketed in the margin instead (is-dense),
+                  the way a reader marks a whole passage.
+                {%- endcomment -%}
+                {%- assign bio_parts = p | split: "**" -%}
+                {%- assign bio_bold = 0 -%}
+                {%- assign bio_all = 0 -%}
+                {%- for part in bio_parts -%}
+                  {%- assign bio_all = bio_all | plus: part.size -%}
+                  {%- assign odd = forloop.index0 | modulo: 2 -%}
+                  {%- if odd == 1 -%}{%- assign bio_bold = bio_bold | plus: part.size -%}{%- endif -%}
+                {%- endfor -%}
+                {%- assign bio_share = 0 -%}
+                {%- if bio_all > 0 -%}{%- assign bio_share = bio_bold | times: 100 | divided_by: bio_all -%}{%- endif -%}
+                <div class="bio-para{% if bio_share > 50 %} is-dense{% endif %}">{{ p | markdownify }}</div>
                 {%- endfor -%}
             </div>
             {%- endif -%}
+            </div>
         </section>
         {%- endif -%}
 
@@ -111,11 +180,10 @@
         {%- endcomment -%}
         {%- assign events_sorted = site.events | sort: 'start_date' -%}
         {%- if events_sorted and events_sorted != empty -%}
-        <section id="events" class="container animate-in delay-3">
-            {%- if settings.section_headings.events_heading and settings.section_headings.events_heading != "" -%}
-            <h2 class="section-title">{{ settings.section_headings.events_heading | escape }}</h2>
-            {%- endif -%}
-            <div class="events-list">
+        <section id="events" class="sec sec-notice" data-reveal>
+            <div class="wrap sec-grid">
+            {%- include section-head.html heading=settings.section_headings.events_heading -%}
+            <div class="sec-body events-list">
                 {%- for ev in events_sorted -%}
                 <div class="event-item" data-event-end="{{ ev.end_date | default: ev.start_date | escape }}">
                     {%- if ev.date_display and ev.date_display != "" -%}
@@ -136,17 +204,17 @@
                 </div>
                 {%- endfor -%}
             </div>
+            </div>
         </section>
         <script src="{{ '/assets/js/upcoming-events.js' | relative_url }}"></script>
         {%- endif -%}
 
         {%- assign expertise_sorted = site.expertise | sort: 'weight' -%}
         {%- if expertise_sorted and expertise_sorted != empty -%}
-        <section id="expertise" class="container animate-in delay-4">
-            {%- if settings.section_headings.expertise_heading and settings.section_headings.expertise_heading != "" -%}
-            <h2 class="section-title">{{ settings.section_headings.expertise_heading | escape }}</h2>
-            {%- endif -%}
-            <div class="expertise-grid">
+        <section id="expertise" class="sec" data-reveal>
+            <div class="wrap sec-grid">
+            {%- include section-head.html heading=settings.section_headings.expertise_heading -%}
+            <div class="sec-body expertise-grid">
                 {%- for e in expertise_sorted -%}
                 <div class="expertise-card">
                     <h3>{{ e.title | escape }}</h3>
@@ -154,126 +222,136 @@
                 </div>
                 {%- endfor -%}
             </div>
+            </div>
         </section>
         {%- endif -%}
 
         {%- assign experience_sorted = site.experience | sort: 'weight' -%}
         {%- if experience_sorted and experience_sorted != empty -%}
-        <section id="experience" class="container animate-in delay-5">
-            {%- if settings.section_headings.experience_heading and settings.section_headings.experience_heading != "" -%}
-            <h2 class="section-title">{{ settings.section_headings.experience_heading | escape }}</h2>
-            {%- endif -%}
-            <div class="timeline">
+        <section id="experience" class="sec" data-reveal>
+            <div class="wrap sec-grid">
+            {%- include section-head.html heading=settings.section_headings.experience_heading -%}
+            {%- comment -%} The current role (its period says "present") has its dates ringed in pen. {%- endcomment -%}
+            <div class="sec-body timeline">
                 {%- for x in experience_sorted -%}
+                {%- assign period_lc = x.period | downcase -%}
+                {%- assign is_current = false -%}
+                {%- if period_lc contains "present" -%}{%- assign is_current = true -%}{%- endif -%}
                 <div class="timeline-item">
-                    <h3>{{ x.title | escape }}</h3>
-                    <div class="org">{{ x.org | escape }}</div>
-                    <div class="period">{{ x.period | escape }}</div>
-                    <p>{{ x.description | escape }}</p>
+                    <div class="period-col">
+                        <div class="period{% if is_current %} is-current{% endif %}">{{ x.period | escape }}{% if is_current %}{% include pen-ring.html %}{% endif %}</div>
+                    </div>
+                    <div class="timeline-body">
+                        <h3>{{ x.title | escape }}</h3>
+                        <div class="org">{{ x.org | escape }}</div>
+                        <p>{{ x.description | escape }}</p>
+                    </div>
                 </div>
                 {%- endfor -%}
+            </div>
             </div>
         </section>
         {%- endif -%}
 
         {%- assign accomplishments_sorted = site.accomplishments | sort: 'weight' -%}
         {%- if accomplishments_sorted and accomplishments_sorted != empty -%}
-        <section id="accomplishments" class="container animate-in delay-6">
-            {%- if settings.section_headings.accomplishments_heading and settings.section_headings.accomplishments_heading != "" -%}
-            <h2 class="section-title">{{ settings.section_headings.accomplishments_heading | escape }}</h2>
-            {%- endif -%}
-            <ul class="accomplishments-list">
+        <section id="accomplishments" class="sec sec-ink" data-reveal>
+            <div class="wrap sec-grid">
+            {%- include section-head.html heading=settings.section_headings.accomplishments_heading -%}
+            {%- comment -%} Each one is ticked off (CSS) as the list scrolls in. {%- endcomment -%}
+            <ol class="sec-body accomplishments-list">
                 {%- for a in accomplishments_sorted -%}
-                <li><strong>{{ a.title | escape }}:</strong> {{ a.text | escape }}</li>
+                <li>
+                    <h3>{{ a.title | escape }}</h3>
+                    <p>{{ a.text | escape }}</p>
+                </li>
                 {%- endfor -%}
-            </ul>
+            </ol>
+            </div>
         </section>
         {%- endif -%}
 
         {%- comment -%}
           Media comes in two GROUPS of categories: what she wrote (authored)
-          and appearances/coverage. These lists (and their icon lists, one icon
-          per category) move together with the `case page.category`
-          labels in _layouts/media.html and the `category` select options in
-          admin/collections.site.yml; scripts/verify-build-artifacts.rb
-          cross-checks all three.
+          and appearances/coverage. These lists move together with the
+          `case page.category` labels in _layouts/media.html and the
+          `category` select options in admin/collections.site.yml;
+          scripts/verify-build-artifacts.rb cross-checks all three.
         {%- endcomment -%}
         {%- assign media_authored_cats = "Articles & Commentary|Briefs, Testimony & Reports" | split: "|" -%}
-        {%- assign media_authored_icons = "article|folder" | split: "|" -%}
         {%- assign media_coverage_cats = "Talks & Panels|Podcasts & Interviews|Press Coverage" | split: "|" -%}
-        {%- assign media_coverage_icons = "globe|microphone|article" | split: "|" -%}
         {%- assign all_media_sorted = site.media | sort: 'weight' -%}
         {%- if all_media_sorted and all_media_sorted != empty -%}
-        <section id="media" class="container animate-in delay-7">
-            {%- if settings.section_headings.media_heading and settings.section_headings.media_heading != "" -%}
-            <h2 class="section-title">{{ settings.section_headings.media_heading | escape }}</h2>
-            {%- endif -%}
+        <section id="media" class="sec sec-index" data-reveal>
+            <div class="wrap sec-grid">
+            {%- include section-head.html heading=settings.section_headings.media_heading -%}
+            {%- comment -%}
+              Grouped by kind, one compact row each, a card per category, so
+              the whole list is about one screen on a desktop however long it
+              grows. Each category is a <details>, open in the markup, so everything is
+              there without script; on a phone the script below folds all but
+              the first, which turns five long lists into five tappable
+              headings with counts.
+            {%- endcomment -%}
+            <div class="sec-body">
+            <div class="index-grid">
             {%- for media_group in (1..2) -%}
             {%- if media_group == 1 -%}
               {%- assign group_cats = media_authored_cats -%}
-              {%- assign group_icons = media_authored_icons -%}
               {%- assign group_heading = settings.section_headings.media_authored_heading -%}
             {%- else -%}
               {%- assign group_cats = media_coverage_cats -%}
-              {%- assign group_icons = media_coverage_icons -%}
               {%- assign group_heading = settings.section_headings.media_coverage_heading -%}
             {%- endif -%}
             {%- comment -%} A group with no items renders nothing, not even its heading. {%- endcomment -%}
-            {%- assign group_has_items = false -%}
+            {%- assign group_count = 0 -%}
             {%- for cat in group_cats -%}
               {%- assign media_group_check = all_media_sorted | where: "category", cat -%}
-              {%- if media_group_check and media_group_check != empty -%}{%- assign group_has_items = true -%}{%- endif -%}
+              {%- assign group_count = group_count | plus: media_group_check.size -%}
             {%- endfor -%}
-            {%- if group_has_items -%}
+            {%- if group_count > 0 -%}
+            <div class="media-group media-group-{{ media_group | escape }}">
             {%- if group_heading and group_heading != "" -%}
             <span class="media-group-heading">{{ group_heading | escape }}</span>
             {%- endif -%}
             <div class="media-grid">
                 {%- for category in group_cats -%}
-                  {%- assign cat_icon = group_icons[forloop.index0] -%}
                   {%- assign category_items = all_media_sorted | where: "category", category -%}
                   {%- if category_items and category_items != empty -%}
-                  <div class="media-category">
-                      <h3>
-                          {%- case cat_icon -%}
-                          {%- when 'article' -%}
-                          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
-                          {%- when 'microphone' -%}
-                          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.91-3c-.49 0-.9.36-.98.85C16.52 14.2 14.47 16 12 16s-4.52-1.8-4.93-4.15c-.08-.49-.49-.85-.98-.85-.61 0-1.09.54-1 1.14.49 3 2.89 5.35 5.91 5.78V20c0 .55.45 1 1 1s1-.45 1-1v-2.08c3.02-.43 5.42-2.78 5.91-5.78.1-.6-.39-1.14-1-1.14z"/></svg>
-                          {%- when 'folder' -%}
-                          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M20 6h-8l-2-2H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-6 10H6v-2h8v2zm4-4H6v-2h12v2z"/></svg>
-                          {%- when 'globe' -%}
-                          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM18.92 8h-2.95c-.32-1.25-.78-2.45-1.38-3.56 1.84.63 3.37 1.91 4.33 3.56zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2H4.26zM5.08 16h2.95c.32 1.25.78 2.45 1.38 3.56-1.84-.63-3.37-1.91-4.33-3.56zm2.95-8H5.08c.96-1.65 2.49-2.93 4.33-3.56C8.81 5.55 8.35 6.75 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2s.07-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95c-.96 1.65-2.49 2.93-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z"/></svg>
-                          {%- endcase -%}
-                          {{ category | escape }}
-                      </h3>
+                  <details class="media-category" open>
+                      <summary><h3><span class="cat-name">{{ category | escape }}</span><span class="cat-count">{{ category_items.size | escape }}</span></h3></summary>
                       <ul class="media-list">
                           {%- for item in category_items -%}
                           <li id="media-{{ item.slug | escape }}">
                               {%- comment -%} item.url is the item's own page (/media/<slug>/), which carries the outbound article_url and any PDF. {%- endcomment -%}
                               <a href="{{ item.url | relative_url | escape }}">
-                                  {{ item.title | escape }}
-                                  <span class="source">{%- if item.date_display and item.date_display != "" %}{{ item.date_display | escape }} · {% endif %}{{ item.source | escape }}</span>
+                                  <span class="m-title">{{ item.title | escape }}</span>
+                                  <span class="m-meta"><span class="source">{{ item.source | escape }}</span>
+                                  {%- if item.date_display and item.date_display != "" %} <span class="m-date">{{ item.date_display | escape }}</span>{%- endif -%}
+                                  </span>
                               </a>
                           </li>
                           {%- endfor -%}
                       </ul>
-                  </div>
+                  </details>
                   {%- endif -%}
                 {%- endfor -%}
             </div>
+            </div>
             {%- endif -%}
             {%- endfor -%}
+            </div>
+            </div>
+            </div>
         </section>
         {%- endif -%}
 
         {%- assign education_sorted = site.education | sort: 'weight' -%}
         {%- if education_sorted and education_sorted != empty -%}
-        <section id="education" class="container animate-in delay-8">
-            {%- if settings.section_headings.education_heading and settings.section_headings.education_heading != "" -%}
-            <h2 class="section-title">{{ settings.section_headings.education_heading | escape }}</h2>
-            {%- endif -%}
-            <div class="education-grid">
+        <section id="education" class="sec" data-reveal>
+            <div class="wrap sec-grid">
+            {%- include section-head.html heading=settings.section_headings.education_heading -%}
+            <div class="sec-body education-grid">
                 {%- for ed in education_sorted -%}
                 <div class="education-card">
                     <div class="degree">{{ ed.degree | escape }}</div>
@@ -282,17 +360,18 @@
                 </div>
                 {%- endfor -%}
             </div>
+            </div>
         </section>
         {%- endif -%}
 
         {%- assign contact = site.data.contact -%}
         {%- if contact and contact.links and contact.links != empty -%}
-        <section id="contact" class="container contact-section animate-in delay-9">
-            {%- if contact.heading and contact.heading != "" -%}
-            <h2 class="section-title">{{ contact.heading | escape }}</h2>
-            {%- endif -%}
+        <section id="contact" class="sec sec-contact contact-section" data-reveal>
+            <div class="wrap sec-grid">
+            {%- include section-head.html heading=contact.heading -%}
+            <div class="sec-body">
             {%- if contact.intro and contact.intro != "" -%}
-            <p>{{ contact.intro | escape }}</p>
+            <p class="contact-intro">{{ contact.intro | escape }}</p>
             {%- endif -%}
             <div class="contact-links">
                 {%- for l in contact.links -%}
@@ -305,30 +384,121 @@
                     {%- when 'email' -%}
                     <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
                     {%- endcase -%}
-                    {{ l.label | escape }}
+                    <span>{{ l.label | escape }}</span>
                 </a>
                 {%- endfor -%}
+            </div>
+            </div>
             </div>
         </section>
         {%- endif -%}
 
         {%- comment -%}
-          Back-to-top (#198 item 1): hidden until the script below reveals it,
-          so a no-JS visitor never meets it; `#top` still works as a plain jump.
+          The dock: a floating bar the script below reveals once the header
+          has scrolled away. It carries the section links (the current one
+          highlighted; on a phone the row scrolls sideways inside the bar and
+          keeps the current link in view), reading progress, and the
+          back-to-top link (#198 item 1). `hidden` until scripted, so a no-JS
+          visitor never meets it; the hero's links and `#top` still work.
         {%- endcomment -%}
-        <a href="#top" id="back-to-top" class="back-to-top" aria-label="{{ settings.back_to_top_label | default: 'Back to top' | escape }}">
-            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M4 12l1.41 1.41L11 7.83V20h2V7.83l5.59 5.58L20 12l-8-8-8 8z"/></svg>
-        </a>
+        <div class="running-head" id="running-head" hidden>
+            <div class="running-row">
+                {%- if about.nav and about.nav != empty -%}
+                <nav class="rh-nav" id="rh-nav">
+                    {%- for n in about.nav -%}
+                    <a href="#{{ n.anchor | escape }}">{{ n.label | escape }}</a>
+                    {%- endfor -%}
+                </nav>
+                {%- endif -%}
+                <a href="#top" id="back-to-top" class="back-to-top" aria-label="{{ settings.back_to_top_label | default: 'Back to top' | escape }}">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M4 12l1.41 1.41L11 7.83V20h2V7.83l5.59 5.58L20 12l-8-8-8 8z"/></svg>
+                </a>
+                <span class="rh-progress" id="rh-progress" aria-hidden="true"></span>
+            </div>
+        </div>
         <script>
         (function () {
             {%- comment -%}
-              #198 items 1 + 3: reveal #back-to-top past a scroll threshold, and
-              smooth-scroll it and the nav pills from script (CSS smooth scroll
-              would also slow every keyboard Tab). Both respect reduced motion.
+              Enhancements only; every word is readable without this script.
+              1. Scroll reveals ([data-reveal] gains .is-in once), which is
+                 what sets the pen and highlighter marks drawing.
+              2. The dock: shown past the header, highlights the current
+                 section's link and keeps it in view, draws reading progress.
+                 The photo's color disc drifts a little as the hero scrolls.
+              3. On a phone, folds every media category but the first, and
+                 reopens whichever one holds the row a link points at.
+              4. #198 items 1 + 3: smooth-scroll the contents links and the
+                 back-to-top link from script (CSS smooth scroll would also
+                 slow every keyboard Tab), then move focus to the target.
+              All of it respects prefers-reduced-motion.
             {%- endcomment -%}
             var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            var backToTop = document.getElementById('back-to-top');
-            var links = document.querySelectorAll('.intro-nav a[href^="#"]');
+            var revealEls = document.querySelectorAll('[data-reveal]');
+            if ('IntersectionObserver' in window && !reduceMotion) {
+                var revealer = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (entry) {
+                        if (entry.isIntersecting) { entry.target.classList.add('is-in'); revealer.unobserve(entry.target); }
+                    });
+                }, { rootMargin: '0px 0px -12% 0px', threshold: 0.05 });
+                revealEls.forEach(function (el) { revealer.observe(el); });
+            } else {
+                revealEls.forEach(function (el) { el.classList.add('is-in'); });
+            }
+
+            var bar = document.getElementById('running-head');
+            var barNav = document.getElementById('rh-nav');
+            var disc = document.querySelector('.disc');
+            var barProgress = document.getElementById('rh-progress');
+            var barLinks = Array.prototype.slice.call(document.querySelectorAll('.rh-nav a'));
+            var masthead = document.querySelector('.masthead');
+            var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
+            var ticking = false;
+            var currentId = null;
+
+            function update() {
+                ticking = false;
+                var y = window.scrollY || window.pageYOffset;
+                var max = document.documentElement.scrollHeight - window.innerHeight;
+                var past = masthead ? y > masthead.offsetTop + masthead.offsetHeight : y > 200;
+                bar.classList.toggle('is-visible', past);
+                barProgress.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0) + ')';
+                if (disc && !reduceMotion && y < window.innerHeight * 1.5) { disc.style.translate = '0 ' + (y * 0.12).toFixed(1) + 'px'; }
+                var current = null;
+                var line = window.innerHeight * 0.35;
+                for (var i = 0; i < sections.length; i++) {
+                    if (sections[i].getBoundingClientRect().top <= line) { current = sections[i]; }
+                }
+                var id = current ? current.id : '';
+                if (id === currentId) { return; }
+                currentId = id;
+                barLinks.forEach(function (link) {
+                    if (link.getAttribute('href') !== '#' + id) { link.removeAttribute('aria-current'); return; }
+                    link.setAttribute('aria-current', 'true');
+                    // Scroll the row, not the page: scrollIntoView would move both.
+                    barNav.scrollLeft = link.offsetLeft - (barNav.clientWidth - link.offsetWidth) / 2;
+                });
+            }
+
+            if (bar && barNav && barProgress) {
+                bar.hidden = false;
+                window.addEventListener('scroll', function () {
+                    if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+                }, { passive: true });
+                window.addEventListener('resize', update);
+                update();
+            }
+
+            var categories = Array.prototype.slice.call(document.querySelectorAll('details.media-category'));
+            function openForHash() {
+                var row = window.location.hash.indexOf('#media-') === 0 ? document.getElementById(window.location.hash.slice(1)) : null;
+                var holder = row && row.closest ? row.closest('details') : null;
+                if (holder && !holder.open) { holder.open = true; row.scrollIntoView({ block: 'start' }); }
+            }
+            if (window.matchMedia && window.matchMedia('(max-width: 767px)').matches) {
+                categories.forEach(function (category, i) { if (i > 0) { category.open = false; } });
+            }
+            openForHash();
+            window.addEventListener('hashchange', openForHash);
 
             function smoothScrollTo(e) {
                 var hash = this.getAttribute('href') || '';
@@ -339,29 +509,20 @@
                 target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
                 if (window.history && window.history.pushState) { window.history.pushState(null, '', hash); }
                 // preventDefault() skipped the native focus move, so Tab would
-                // resume from the pill (#198 item 3): focus the section instead.
+                // resume from the link (#198 item 3): focus the section instead.
                 if (!target.hasAttribute('tabindex')) { target.setAttribute('tabindex', '-1'); }
                 target.focus({ preventScroll: true });
             }
 
-            links.forEach(function (link) { link.addEventListener('click', smoothScrollTo); });
-
-            if (backToTop) {
-                backToTop.addEventListener('click', smoothScrollTo);
-
-                var SCROLL_THRESHOLD = 600;
-                var toggleVisibility = function () {
-                    backToTop.classList.toggle('is-visible', window.scrollY > SCROLL_THRESHOLD);
-                };
-                window.addEventListener('scroll', toggleVisibility, { passive: true });
-                toggleVisibility();
-            }
+            document.querySelectorAll('.intro-nav a[href^="#"], .rh-nav a, #back-to-top').forEach(function (link) {
+                link.addEventListener('click', smoothScrollTo);
+            });
         })();
         </script>
         </main>
         {%- endif -%}{%- comment -%} end: full-site sections (site_live) {%- endcomment -%}
 
-        {%- include site-footer.html class="animate-in delay-9" -%}
+        {%- include site-footer.html class="site-footer" -%}
     </div>
 </body>
 </html>

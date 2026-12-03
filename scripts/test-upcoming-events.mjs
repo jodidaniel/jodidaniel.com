@@ -15,16 +15,18 @@ function el(attrs = {}) {
 }
 function page(ends, { withPill = true, withSection = true } = {}) {
   const items = ends.map((end) => el({ 'data-event-end': end }));
-  const pill = el({ href: '#events' });
+  const li = { hidden: false, tagName: 'LI' };
+  const pill = { ...el({ href: '#events' }), parentNode: li };
+  const barLink = { ...el({ href: '#events' }), parentNode: { tagName: 'NAV' } };
   const section = {
     hidden: false,
     querySelectorAll: (sel) => (sel === '.event-item[data-event-end]' ? items : []),
   };
   const doc = {
     getElementById: (id) => (id === 'events' && withSection ? section : null),
-    querySelectorAll: (sel) => (sel === '.intro-nav a[href="#events"]' && withPill ? [pill] : []),
+    querySelectorAll: (sel) => (sel === '.intro-nav a[href="#events"], .rh-nav a[href="#events"]' && withPill ? [pill, barLink] : []),
   };
-  return { doc, items, section, pill };
+  return { doc, items, section, pill, li, barLink };
 }
 
 test('an event stays through its last day and goes the day after', () => {
@@ -37,15 +39,17 @@ test('an event stays through its last day and goes the day after', () => {
   assert.equal(dayAfter.items[0].hidden, true);
   assert.equal(dayAfter.items[1].hidden, false);
   assert.equal(dayAfter.section.hidden, false);
-  assert.equal(dayAfter.pill.hidden, false);
+  assert.equal(dayAfter.li.hidden, false);
+  assert.equal(dayAfter.barLink.hidden, false);
 });
 
-test('the section and its nav pill go when every event has passed', () => {
+test('the section and both nav links go when every event has passed', () => {
   const p = page(['2026-11-18', '2026-10-01']);
   assert.equal(hidePastEvents(p.doc, '2026-12-01'), 0);
   assert.ok(p.items.every((i) => i.hidden));
   assert.equal(p.section.hidden, true);
-  assert.equal(p.pill.hidden, true);
+  assert.equal(p.li.hidden, true, 'intro nav hides the whole list item');
+  assert.equal(p.barLink.hidden, true, 'reading-bar nav hides the link');
 });
 
 test('a malformed or empty date is never hidden', () => {
@@ -57,7 +61,7 @@ test('a malformed or empty date is never hidden', () => {
 test('a page without the events section is left alone', () => {
   const p = page([], { withSection: false });
   assert.equal(hidePastEvents(p.doc, '2026-12-01'), 0);
-  assert.equal(p.pill.hidden, false);
+  assert.equal(p.li.hidden, false);
 });
 
 test('isoDate zero-pads month and day in local time', () => {

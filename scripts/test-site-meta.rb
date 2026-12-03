@@ -103,7 +103,7 @@ class SiteMetaTest < Minitest::Test
     assert_equal "Jodi Daniel & Co", site.config["title"]
   end
 
-  # The gated <title> is printed by the layouts themselves ({% seo %} escapes its
+  # The coming-soon <title> is printed by the layouts themselves ({% seo %} escapes its
   # own), so a site name with an "&" must go through `escape` there. Parsed with
   # Liquid, not scanned, so the check follows the template's real structure.
   LAYOUTS = %w[home media].freeze
