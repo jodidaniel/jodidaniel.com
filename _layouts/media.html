@@ -3,7 +3,7 @@
   media link: Jekyll's DocumentDrop shadows a front-matter `url`, so the
   outbound link is `article_url`, shown here with the archived PDF when
   `pdf_public` allows it (docs/CONTENT-MODEL.md, "Archived PDFs").
-  `site_live` gates it like home.html: gated, only the coming-soon shell
+  `site_live` switches it like home.html: in coming-soon mode, only the coming-soon shell
   renders, noindex, with no item title in the <head>.
 {%- endcomment -%}
 {%- assign settings = site.data.settings -%}
@@ -79,7 +79,7 @@
     <div class="site-wrapper">
         <header class="masthead animate-in delay-1">
             <div class="wrap masthead-row">
-            {%- comment -%} Live, the item title is the h1, so the site name is a banner link; gated, the name stays the h1. {%- endcomment -%}
+            {%- comment -%} Live, the item title is the h1, so the site name is a banner link; in coming-soon mode, the name stays the h1. {%- endcomment -%}
             {%- if live -%}
             <p class="site-name"><a href="{{ '/' | relative_url }}">{{ site.data.header.name | escape }}</a></p>
             {%- else -%}
