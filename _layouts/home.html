@@ -10,9 +10,9 @@
 <head>
 {%- include head-start.html -%}
     {%- comment -%}
-      SEO is gated with the body: no launch title or description is served
+      SEO follows coming-soon mode with the body: no launch title or description is served
       until sign-off, so going live stays a one-line flip of `site_live` (the
-      launch values wait in _data/settings.yml `seo:`). The gated arm escapes
+      launch values wait in _data/settings.yml `seo:`). The coming-soon arm escapes
       the editable site name itself and deliberately adds no `noindex`: the
       apex is already indexed with this neutral copy.
     {%- endcomment -%}

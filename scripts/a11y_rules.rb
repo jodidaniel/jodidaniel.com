@@ -346,7 +346,7 @@ module A11yRules
     node.type == :text ? node.value.to_s : node.children.map { |c| text_of(c) }.join
   end
 
-  # Problems with a built, open-gate page (the home page or a media item page). [] when clean.
+  # Problems with a built, coming-soon-off page (the home page or a media item page). [] when clean.
   # `require_h2_sections` is true for the home page, whose sections carry `.section-title`.
   def page_problems(html, home: false)
     root = parse_html(html)
