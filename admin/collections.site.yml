@@ -144,6 +144,7 @@
       - { name: title,        label: "Event name", widget: string }
       - { name: org,          label: "Host organization", widget: string }
       - { name: start_date,   label: "Start date (sets the order)", widget: string, pattern: ['^[0-9]{4}-[0-9]{2}-[0-9]{2}$', 'Use YYYY-MM-DD, e.g. 2026-10-20'], hint: "Year-month-day, e.g. 2026-10-20. This is what orders the list -- earliest first. It is NOT what visitors see; that is the next field." }
+      - { name: end_date,     label: "End date", widget: string, required: false, pattern: ['^[0-9]{4}-[0-9]{2}-[0-9]{2}$', 'Use YYYY-MM-DD, e.g. 2026-10-21'], hint: "The last day, e.g. 2026-10-21. Leave blank for a one-day event. The event leaves the page on its own the day after this date (or after the start date when this is blank)." }
       - { name: date_display, label: "Dates (as shown on the page)", widget: string, hint: "Written however you want it to read, e.g. \"October 20 - 21, 2026\"." }
       - { name: location,     label: "Location", widget: string, hint: "City and state, e.g. \"Kansas City, MO\". The venue lives on the event's own site." }
       - { name: session,      label: "Your session", widget: text, required: false, hint: "Optional. The panel or talk you are on, with its own date and time, e.g. \"Panel - Federal and State AI Policies, October 1 at 4:00 PM\". Leave blank if you are attending rather than speaking." }
