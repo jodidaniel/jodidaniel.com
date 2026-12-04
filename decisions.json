@@ -88,6 +88,17 @@
       },
       "kind": "past_talk",
       "live": true
+    },
+    "8c22bf569a5d32e3": {
+      "decision": "added",
+      "at": "2026-12-04T17:16:50.854Z",
+      "by": "Adam-S-Daniel",
+      "draft": {
+        "number": 662,
+        "branch": "cms/media/2026-sau-at-aua"
+      },
+      "kind": "past_talk",
+      "live": true
     }
   }
 }
