@@ -6,4 +6,6 @@ source: "Crowell Health Solutions blog, Trends in Transformation (with Lidia Nie
 sort_date: "2023-06-15"
 article_url: "https://web.archive.org/web/20251012165209/https://www.crowellhealthsolutionsblog.com/2023/06/coalition-for-health-ai-introduces-blueprint-for-trustworthy-ai-in-healthcare/"
 link_label: "Read the post"
+pdf_archive_file: "coalition-for-health-ai-introduces-blueprint-for.pdf"
+pdf_public: false
 ---

@@ -6,4 +6,6 @@ source: "Dealmakers Breakfast Series, Crowell & Moring and Grant Thornton, New Y
 sort_date: "2018-09-27"
 article_url: "https://www.crowell.com/en/insights/events/dealmakers-breakfast-series-how-dealmaking-in-the-health-care-industry-is-evolving"
 link_label: "About the event"
+pdf_archive_file: "how-dealmaking-in-the-health-care-industry-is-evolving.pdf"
+pdf_public: false
 ---

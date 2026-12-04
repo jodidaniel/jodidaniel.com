@@ -6,4 +6,6 @@ source: "Crowell Health Solutions blog, Trends in Transformation (with Lidia Nie
 sort_date: "2024-05-03"
 article_url: "https://www.cmhealthlaw.com/2024/05/taking-a-closer-look-at-oncs-ai-transparency-regulations/"
 link_label: "Read the post"
+pdf_archive_file: "taking-a-closer-look-at-oncs-ai-transparency-regulations.pdf"
+pdf_public: false
 ---
