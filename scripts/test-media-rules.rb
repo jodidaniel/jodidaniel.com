@@ -164,6 +164,16 @@ class MediaRulesTest < Minitest::Test
     assert MediaRules.row_rendered?(%(<li id="media-a&amp;b">), "/repo/_media/a&b.md"), "escaped as Liquid writes it"
   end
 
+  def test_row_index_places_an_item_by_its_row_not_by_its_title
+    html = %(<li id="media-senate-help"><span class="m-title">AI and Health Data Privacy and Security Policies</span></li>) +
+           %(<li id="media-2008-paris"><span class="m-title">Privacy and Security Policies</span></li>)
+    assert_operator MediaRules.row_index(html, "/repo/_media/2008-paris.md"), :>,
+                    MediaRules.row_index(html, "/repo/_media/senate-help.md"),
+                    "the short title also occurs inside the first row's title"
+    assert_operator MediaRules.row_index(html, "/repo/_media/2008-paris.md"), :>, html.index("Privacy and Security Policies")
+    assert_nil MediaRules.row_index(html, "/repo/_media/not-shown.md")
+  end
+
   # --- a hidden item's title is matched as a whole rendered title, not a substring ---
 
   def test_title_rendered_matches_whole_title_element_only

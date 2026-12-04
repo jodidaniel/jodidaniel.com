@@ -1178,7 +1178,7 @@ NO_LINK_FIXTURES = [
 # Leg 0: every _media/*.md's `category` is one of the five known values.
 # Parsed with the `yaml` stdlib (AGENTS.md), never a regex/line-scan.
 media_category_by_slug = {}
-media_title_by_slug = {}
+media_src_fm_by_slug = {}
 media_src.each do |src|
   slug = File.basename(src, ".md")
   raw = read(src)
@@ -1187,7 +1187,7 @@ media_src.each do |src|
   fm = {} unless fm.is_a?(Hash)
   category = fm["category"]
   media_category_by_slug[slug] = category
-  media_title_by_slug[slug] = fm["title"].to_s
+  media_src_fm_by_slug[slug] = [src, fm]
   check(failures, "_media/#{slug}.md category #{category.inspect} is one of the five known values") do
     KNOWN_MEDIA_CATEGORIES.include?(category)
   end
@@ -1252,15 +1252,17 @@ if home_html.to_s.include?('<section id="media"')
     !coverage_heading.empty? && home_html.include?(CGI.escapeHTML(coverage_heading))
   end
 
+  # Each item is placed by its own row id, not by where its title first occurs: a
+  # short title can also sit inside a longer one in the other group.
   authored_indices = media_category_by_slug.filter_map do |slug, cat|
     next unless authored_categories.include?(cat)
-    title = media_title_by_slug[slug]
-    home_html.index(title) if title && !title.empty?
+    src, fm = media_src_fm_by_slug[slug]
+    MediaRules.row_index(home_html, src, fm)
   end
   coverage_indices = media_category_by_slug.filter_map do |slug, cat|
     next unless coverage_categories.include?(cat)
-    title = media_title_by_slug[slug]
-    home_html.index(title) if title && !title.empty?
+    src, fm = media_src_fm_by_slug[slug]
+    MediaRules.row_index(home_html, src, fm)
   end
 
   check(failures, "built home page has both authored-group and coverage-group items to order") do
