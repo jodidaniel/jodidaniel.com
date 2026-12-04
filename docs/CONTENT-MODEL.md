@@ -270,7 +270,7 @@ left (`scripts/test-upcoming-events.mjs`, with the date injected). Set
 JavaScript every event still shows.
 
 Hiding is not recording: a talk she gave still belongs under Writing, talks &
-press. **Since cms-platform v0.1.201 this happens on its own**: `cms.past_events`
+press. **Since cms-platform v0.1.202 this happens on its own**: `cms.past_events`
 in `_config.yml` turns on the platform's daily past-events job (part of
 `publish-scheduled-posts.yml`, 9 AM Eastern), which turns each finished event
 into a Talks & Panels item and deletes the event, through an auto-merging

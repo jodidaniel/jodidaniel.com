@@ -58,7 +58,7 @@ cms:
     field: site_live
     entry: "#/collections/site_settings/entries/settings"
     label: coming-soon mode
-  # Finished events move to Writing, talks & press (cms-platform >= v0.1.201).
+  # Finished events move to Writing, talks & press (cms-platform >= v0.1.202).
   # The day after an event's end date (start date when it has none), the
   # daily publish-scheduled-posts run turns it into a Talks & Panels item and
   # deletes it from Upcoming Events, through an auto-merging cms/ PR. Before
