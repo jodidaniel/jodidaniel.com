@@ -672,7 +672,16 @@ end
 home_html = read(File.join(SITE, "index.html"))
 home_media_links = home_html.to_s.scan(%r{href="(/media/[^"]*)"}).flatten.uniq
 if OPEN_PASS
-  check(failures, "built home page links to media item pages") { !home_media_links.empty? }
+  # A row links out to its article_url and keeps /media/<slug>/ only for an item
+  # with a public PDF (MediaRules.home_href); the fixtures include one.
+  check(failures, "built home page links a public-PDF item to its media page") { !home_media_links.empty? }
+  media_src.each do |src|
+    fm = media_front_matter(src) || {}
+    href = MediaRules.home_href(src, fm)
+    check(failures, "home row for _media/#{File.basename(src)} links to #{href}") do
+      home_html.to_s.include?(%(href="#{CGI.escapeHTML(href)}"))
+    end
+  end
 end
 home_media_links.each do |href|
   check(failures, "home page link #{href} resolves in _site") do
@@ -682,15 +691,16 @@ end
 
 # cms-platform#1178: each category is listed newest date first, undated last,
 # ties by file name -- the order _plugins/media_order.rb promises, read back
-# from the built page (each item's link, in page order). On the coming-soon-off
+# from the built page (each item's row id, in page order). On the coming-soon-off
 # pass the verifier's PDF fixtures share one date, so this also pins that
 # items with the same date come out in file-name order.
 if OPEN_PASS
   media_src.map { |src| [File.basename(src), media_front_matter(src) || {}, src] }
            .group_by { |_, fm, _| fm["category"] }.each do |category, items|
-    expected = JodiMediaOrder.order(items).map { |_, fm, src| "/media/#{MediaRules.page_slug(src, fm)}/" }
-    found = expected.select { |href| home_html.to_s.include?(%(href="#{href}")) }
-                    .sort_by { |href| home_html.to_s.index(%(href="#{href}")) }
+    # Each item's row id, which is unique even where two rows link to the same URL.
+    expected = JodiMediaOrder.order(items).map { |_, fm, src| %(id="media-#{MediaRules.page_slug(src, fm)}") }
+    found = expected.select { |id| home_html.to_s.include?(id) }
+                    .sort_by { |id| home_html.to_s.index(id) }
     check(failures, "#{category}: built page lists items newest date first, undated last, ties by file name " \
                     "-- found #{found.inspect}, expected #{expected.inspect}") { found == expected }
   end

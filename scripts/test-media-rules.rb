@@ -64,6 +64,28 @@ class MediaRulesTest < Minitest::Test
 
   # --- #339: the built page lives at Jekyll's slug, not the raw file name ---------------
 
+  def test_home_row_links_straight_to_the_article
+    fm = { "article_url" => "https://example.com/a?x=1&y=2", "pdf_archive_file" => "a.pdf", "pdf_public" => false }
+    assert_equal "https://example.com/a?x=1&y=2", MediaRules.home_href("/repo/_media/1-a.md", fm)
+  end
+
+  def test_home_row_keeps_the_item_page_for_a_public_pdf_or_no_article
+    pdf = { "article_url" => "https://example.com/a", "pdf_archive_file" => "a.pdf", "pdf_public" => true }
+    assert_equal "/media/1-a/", MediaRules.home_href("/repo/_media/1-a.md", pdf)
+    assert_equal "/media/1-a/", MediaRules.home_href("/repo/_media/1-a.md", { "title" => "T" })
+  end
+
+  def test_a_pdf_the_item_page_would_not_offer_does_not_keep_the_item_page
+    [
+      { "pdf_archive_file" => "a.PDF", "pdf_public" => true },
+      { "pdf_archive_file" => "a.pdf", "pdf_public" => "true" },
+      { "pdf_public" => true },
+    ].each do |extra|
+      fm = { "article_url" => "https://example.com/a" }.merge(extra)
+      assert_equal "https://example.com/a", MediaRules.home_href("/repo/_media/1-a.md", fm), extra.inspect
+    end
+  end
+
   def test_slug_drops_em_dash_like_jekyll
     assert_equal "99-zz-test-delete-me", MediaRules.page_slug(EM_DASH_FILE)
   end
