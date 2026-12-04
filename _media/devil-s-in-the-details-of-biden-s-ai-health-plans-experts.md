@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Press Coverage"
 title: "'Devil's In The Details' Of Biden's AI Health Plans, Experts Say"
 source: "Law360"

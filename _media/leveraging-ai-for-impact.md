@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "Leveraging AI for Impact"
 source: "Rock Health Spring Member Forum"

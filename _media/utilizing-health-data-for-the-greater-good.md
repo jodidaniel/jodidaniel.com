@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "Utilizing Health Data for the Greater Good"
 source: "Health Datapalooza, AcademyHealth"

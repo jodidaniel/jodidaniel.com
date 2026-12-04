@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "Health Care Policy and Digital Health Under the Trump Administration"
 source: "University of Houston Law Center, Houston, TX"

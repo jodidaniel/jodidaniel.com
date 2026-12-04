@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Podcasts & Interviews"
 title: "FDA Digital Health Guidance"
 source: "Payers, Providers, and Patients – Oh My! (Crowell & Moring podcast)"

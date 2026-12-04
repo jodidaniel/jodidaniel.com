@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "Legal Protections for Cyber Information Sharing: Strengths and Weaknesses"
 source: "MDISS Fall Congress, Arlington, VA"

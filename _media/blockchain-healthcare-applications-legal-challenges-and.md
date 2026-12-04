@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "BLOCKCHAIN: Healthcare Applications, Legal Challenges and Moving Beyond the Hype Cycle"
 source: "Blue Plan Legal Department Cooperative, National Teleconference Series"

@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "Privacy and Security Framework: Federal and State Collaborative Activities"
 source: "American Health Information Community, Mountain View, CA"

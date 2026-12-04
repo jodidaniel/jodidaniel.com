@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "The $2 Trillion COVID-19 Stimulus Law and Its Impact on the Health Care Industry"
 source: "Crowell & Moring webinar"

@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "Privacy Concerns in Emerging Technologies"
 source: "American Bar Association"

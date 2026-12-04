@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "Regulatory Panel"
 source: "DirectTrust Summit (virtual)"

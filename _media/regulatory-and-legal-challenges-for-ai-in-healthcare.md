@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "Regulatory and Legal Challenges for AI in Healthcare"
 source: "AI in Healthcare Summit, Boston, MA"

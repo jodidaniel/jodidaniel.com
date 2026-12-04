@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Briefs, Testimony & Reports"
 title: "ONC Update on the NHIN Conference, including Secretary's Health IT Privacy and Security Toolkit"
 source: "National Committee on Vital and Health Statistics, Washington, D.C."

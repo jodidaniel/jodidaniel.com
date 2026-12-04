@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "AI/Machine Learning: Regulation, Development, and Real-World Performance Evaluation"
 source: "Duke-Margolis Center for Health Policy webinar"

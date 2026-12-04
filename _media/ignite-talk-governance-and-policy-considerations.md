@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "Ignite Talk: Governance and Policy Considerations"
 source: "Igniting an Interoperable Health Care System, Health Care Innovation Day Conference, Washington, D.C."

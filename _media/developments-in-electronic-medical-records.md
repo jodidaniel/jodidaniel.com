@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "Developments in Electronic Medical Records"
 source: "PLI Health Care Law Institute"

@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "Review of Privacy and Security Policy Issues"
 source: "HIT Policy Committee privacy and security hearing, HHS Office of the National Coordinator for Health IT"

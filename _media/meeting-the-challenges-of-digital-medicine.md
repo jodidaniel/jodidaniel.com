@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "Meeting the Challenges of Digital Medicine"
 source: "HIMSS18, Las Vegas, NV"

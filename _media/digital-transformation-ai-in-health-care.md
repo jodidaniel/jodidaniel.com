@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "Digital Transformation: AI in Health Care"
 source: "LCRA Conference"

@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "Re-opening Your Business During A Pandemic – A Morass of Legal and Practical Issues To Consider"
 source: "Crowell & Moring webinar"

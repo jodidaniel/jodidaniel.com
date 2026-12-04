@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "A Community-Building Workshop: Measuring, Evaluating and Improving the Usability of Electronic Health Records"
 source: "National Institute of Standards and Technology (NIST) workshop on EHR usability"

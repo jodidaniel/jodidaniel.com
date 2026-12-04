@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "Health Data Privacy in the AI Era: Navigating Federal and State Protections and Emerging Risks (moderator)"
 source: "Alliance for Health Policy, congressional briefing, Washington, D.C."

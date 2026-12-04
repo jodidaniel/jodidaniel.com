@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "What is Artificial Intelligence and Why in Health Care?"
 source: "American Health Law Association In-House Counsel Program"

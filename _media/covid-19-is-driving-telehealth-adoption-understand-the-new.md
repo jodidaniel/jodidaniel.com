@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "COVID-19 is Driving Telehealth Adoption: Understand the New Opportunities"
 source: "Crowell & Moring webinar"

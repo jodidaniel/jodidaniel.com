@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "Getting to Yes: Creating a Playbook for Innovation in Your Health System"
 source: "AHLA Annual Meeting, Chicago, IL"

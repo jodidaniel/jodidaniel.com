@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Podcasts & Interviews"
 title: "Enabling Widespread Adoption of Decentralized Clinical Trials"
 source: "Payers, Providers, and Patients – Oh My! (Crowell & Moring podcast) (with Payal Nanavati and Cara Tenenbaum)"

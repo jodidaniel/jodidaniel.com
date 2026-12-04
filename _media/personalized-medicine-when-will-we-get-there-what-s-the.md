@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "Personalized Medicine: When Will We Get There? What's the Path Forward? (moderator)"
 source: "Health Datapalooza, Maryland"

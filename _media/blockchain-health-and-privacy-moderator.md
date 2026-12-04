@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "Blockchain, Health, and Privacy (moderator)"
 source: "Health Datapalooza, Washington, D.C."

@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Podcasts & Interviews"
 title: "Policy in the Fast Lane with Jodi Daniel"
 source: "Inside MedTech Innovation podcast"

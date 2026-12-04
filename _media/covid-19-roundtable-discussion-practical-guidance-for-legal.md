@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "COVID-19 Roundtable Discussion: Practical Guidance for Legal Departments, Business Leaders, and Boards"
 source: "Crowell & Moring webinar"

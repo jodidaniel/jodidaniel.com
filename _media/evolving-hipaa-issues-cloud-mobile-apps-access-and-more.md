@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "Evolving HIPAA Issues: Cloud, Mobile Apps, Access, and More"
 source: "Webinar"

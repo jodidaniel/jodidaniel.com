@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "Enhancing Data Quality Recommendations"
 source: "American Health Information Community, Orlando, FL"

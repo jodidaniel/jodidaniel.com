@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "How Washington is Responding (or Not) to Data, Technology, Patient Access, and Privacy (moderator)"
 source: "AcademyHealth National Health Policy Conference, Washington, D.C."

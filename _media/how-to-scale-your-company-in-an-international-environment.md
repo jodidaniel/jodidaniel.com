@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "How to Scale Your Company in an International Environment"
 source: "HealthTech Investor Summit, Bruges, Belgium"

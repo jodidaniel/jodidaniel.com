@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Briefs, Testimony & Reports"
 title: "Artificial Intelligence in Health, Health Care, and Biomedical Science: An AI Code of Conduct Principles and Commitments Discussion Draft"
 source: "National Academy of Medicine, NAM Perspectives (Steering Committee)"

@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "Artificial Intelligence in Healthcare"
 source: "KPMG webinar"

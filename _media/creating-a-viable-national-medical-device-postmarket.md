@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "Creating a Viable National Medical Device Postmarket Surveillance System"
 source: "The Future of Medical Device Safety and Innovation, Brookings Institution, Washington, D.C."

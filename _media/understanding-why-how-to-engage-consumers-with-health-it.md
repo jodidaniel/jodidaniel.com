@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "Understanding Why & How to Engage Consumers with Health IT"
 source: "HIMSS (Healthcare Information and Management Systems Society)"

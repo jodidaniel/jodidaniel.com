@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "Your Annual Healthcare Regulatory Compliance Checkup: What Digital Health GCs Should Be Reviewing Right Now"
 source: "Healthtech CLO's and Wilson Sonsini, webinar"

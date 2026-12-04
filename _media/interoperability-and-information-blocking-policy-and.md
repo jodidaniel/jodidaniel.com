@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "Interoperability and Information Blocking: Policy and Implementation"
 source: "American Health Lawyers Association, Health Care Data: Navigating Legal and Operational Challenges (virtual)"

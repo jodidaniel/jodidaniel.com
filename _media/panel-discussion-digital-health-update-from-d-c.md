@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "Panel Discussion: Digital Health Update from D.C."
 source: "DirectTrust Summit"

@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "State of Healthcare Interoperability Summit (keynote)"
 source: "State of Healthcare Interoperability Virtual Summit"

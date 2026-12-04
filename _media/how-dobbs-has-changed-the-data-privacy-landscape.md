@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Press Coverage"
 title: "How Dobbs Has Changed The Data Privacy Landscape"
 source: "Law360"

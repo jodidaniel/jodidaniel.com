@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "How Blockchain Will Affect HIPAA"
 source: "Distributed: Health, Nashville, TN"

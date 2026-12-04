@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "Findings from the Enhancing Data Quality in EHRs Report"
 source: "American Health Information Community, Washington, D.C."

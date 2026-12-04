@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "Mini Summit 2: Use of PHI for Training Artificial Intelligence"
 source: "The Virtual Forty-First National HIPAA Summit, Global Health Care, LLC"

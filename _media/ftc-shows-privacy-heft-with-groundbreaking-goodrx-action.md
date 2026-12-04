@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Press Coverage"
 title: "FTC Shows Privacy Heft With Groundbreaking GoodRx Action"
 source: "Law360"

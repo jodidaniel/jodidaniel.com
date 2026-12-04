@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Briefs, Testimony & Reports"
 title: "Health Information Security and Privacy Collaboration (HISPC) Briefing"
 source: "National Committee on Vital and Health Statistics, Washington, D.C."

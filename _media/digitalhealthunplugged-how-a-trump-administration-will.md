@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "#DigitalHealthUnplugged: How a Trump Administration Will Affect Digital Health"
 source: "Digital Health Summit @ CES, Las Vegas, NV"

@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "Clinical, Regulatory, and Technical Considerations and Best Practices for PGHD"
 source: "Becker's Hospital Review webinar"

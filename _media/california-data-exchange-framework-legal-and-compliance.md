@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "California Data Exchange Framework: Legal and Compliance Consideration for Health Plans"
 source: "California Association of Health Plans"

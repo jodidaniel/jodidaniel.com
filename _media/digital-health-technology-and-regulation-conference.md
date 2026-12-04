@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "Digital Health Technology and Regulation Conference"
 source: "Food and Drug Law Institute (FDLI)"

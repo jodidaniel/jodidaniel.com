@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "ONC Town Hall"
 source: "Office of the National Coordinator for Health IT (ONC), at HIMSS14"

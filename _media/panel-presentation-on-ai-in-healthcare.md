@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "Panel Presentation on AI in Healthcare"
 source: "U.S. Government Accountability Office"

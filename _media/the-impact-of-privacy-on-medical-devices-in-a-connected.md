@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "The Impact of Privacy on Medical Devices in a Connected World"
 source: "AdvaMed, Minneapolis, MN"

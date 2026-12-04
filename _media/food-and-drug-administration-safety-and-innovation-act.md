@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Briefs, Testimony & Reports"
 title: "Food and Drug Administration Safety and Innovation Act (FDASIA): Request for Comments on the Development of a Risk-Based Regulatory Framework and Strategy for Health Information Technology"
 source: "Federal Register, HHS Office of the National Coordinator for Health IT"

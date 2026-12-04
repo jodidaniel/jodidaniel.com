@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "ONC Privacy and Security Policy"
 source: "Seventeenth National HIPAA Summit, Global Health Care, LLC, Washington, D.C."

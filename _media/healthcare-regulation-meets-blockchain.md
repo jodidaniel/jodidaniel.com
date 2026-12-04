@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "Healthcare Regulation Meets Blockchain"
 source: "Distributed: Health, Nashville, TN"

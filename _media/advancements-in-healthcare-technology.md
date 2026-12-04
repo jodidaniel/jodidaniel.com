@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "Advancements in Healthcare Technology"
 source: "Federal Trade Commission, Examining Health Care Competition Workshop, Washington, D.C."

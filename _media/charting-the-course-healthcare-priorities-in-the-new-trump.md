@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "Charting the Course: Healthcare Priorities in the New Trump Administration"
 source: "Crowell & Moring webinar"

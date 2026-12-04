@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "Digital Health as Disrupter"
 source: "ACC-NYC, New York, NY"

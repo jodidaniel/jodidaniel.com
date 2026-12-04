@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "How Dealmaking in the Health Care Industry is Evolving"
 source: "Dealmakers Breakfast Series, Crowell & Moring and Grant Thornton, New York, NY"

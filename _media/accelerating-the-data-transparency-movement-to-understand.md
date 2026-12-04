@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "Accelerating the Data Transparency Movement to Understand the Costs and Impact of Care"
 source: "AcademyHealth Health Data Leadership Institute, Washington, D.C."

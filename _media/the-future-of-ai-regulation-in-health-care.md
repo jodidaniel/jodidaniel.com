@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "The Future of AI Regulation in Health Care"
 source: "Health Evolution Partners"

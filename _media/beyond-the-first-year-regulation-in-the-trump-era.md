@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "Beyond the First Year - Regulation in the Trump Era"
 source: "Crowell & Moring webinar"

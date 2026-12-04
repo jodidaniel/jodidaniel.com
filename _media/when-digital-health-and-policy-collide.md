@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "When Digital Health and Policy Collide"
 source: "Twenty-Sixth National HIPAA Summit, Global Health Care, LLC, Washington, D.C."

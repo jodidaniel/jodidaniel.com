@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "HIPAA Workforce Training 7: The Basics of Information Blocking"
 source: "The Virtual Fortieth National HIPAA Summit, Global Health Care, LLC"

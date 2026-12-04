@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "Demystifying the Government Role in IoT Regulation"
 source: "American Bar Association, 4th Annual Internet of Things (IoT) National Institute, Washington, D.C."

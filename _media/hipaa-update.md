@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "HIPAA Update"
 source: "Silicon Valley Association of General Counsel 28th Annual All Hands Meeting, Santa Clara, CA"

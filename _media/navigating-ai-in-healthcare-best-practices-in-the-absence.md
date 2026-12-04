@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "Navigating AI in Healthcare: Best Practices in the Absence of Clear Guidance"
 source: "Healthcare Ounce of Prevention Seminar (HOOPS), Crowell & Moring"

@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "E-Prescribing Discussion"
 source: "American Health Information Community, Washington, D.C."

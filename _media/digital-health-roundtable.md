@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "Digital Health Roundtable"
 source: "Crowell & Moring, Brussels, Belgium"

@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Press Coverage"
 title: "AI For Fraud Detection"
 source: "Managed Healthcare Executive"

@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Press Coverage"
 title: "What To Know About The White House's Sweeping AI Directive"
 source: "Law360"

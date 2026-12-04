@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "A Vision of a Health System Where Patients Own Health Data"
 source: "National Academy of Medicine Digital Learning Collaborative, Washington, D.C."

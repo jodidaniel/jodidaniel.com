@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "Emerging Tech-Enabled Solutions"
 source: "California Society for Health Care Attorneys Fall Seminar, San Francisco, CA"

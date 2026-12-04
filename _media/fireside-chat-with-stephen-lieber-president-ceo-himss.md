@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "Fireside Chat with Stephen Lieber, President/CEO, HIMSS"
 source: "mHealth Summit, National Harbor, MD"

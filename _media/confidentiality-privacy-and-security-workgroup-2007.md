@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "Confidentiality, Privacy, and Security Workgroup Recommendations"
 source: "American Health Information Community, Washington, D.C."

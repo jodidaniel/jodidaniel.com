@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Press Coverage"
 title: "Compliance with HIPAA may offer some clues on how providers will fare with new info blocking rules"
 source: "MedCity News"

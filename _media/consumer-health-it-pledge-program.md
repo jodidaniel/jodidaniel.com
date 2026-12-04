@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Briefs, Testimony & Reports"
 title: "Consumer Health IT Pledge Program"
 source: "Federal Register, HHS Office of the National Coordinator for Health IT"

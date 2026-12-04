@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "Privacy and Security Issues Raised by Health Care Mobile Apps and Aggregating Health System Data"
 source: "Thirty-First National HIPAA Summit (virtual)"

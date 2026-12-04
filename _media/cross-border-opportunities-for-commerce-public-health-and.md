@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "Cross-Border Opportunities for Commerce, Public Health, and Research in Mobile Health and Connected Care (moderator)"
 source: "Canada-US Connected Health Workshop, Cross-Border Health Foundation, Washington, D.C."

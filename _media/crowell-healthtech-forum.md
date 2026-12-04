@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "Crowell HealthTech Forum"
 source: "Crowell & Moring, Washington, D.C."

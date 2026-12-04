@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "The Health Record Floodgates Are Open—Now What?"
 source: "Endpoints News Health Tech Day (virtual)"

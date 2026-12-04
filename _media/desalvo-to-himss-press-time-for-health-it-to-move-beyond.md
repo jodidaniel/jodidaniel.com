@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Press Coverage"
 title: "DeSalvo to HIMSS Press: Time for Health IT To Move Beyond the EHR"
 source: "Healthcare Innovation (then Healthcare Informatics)"
