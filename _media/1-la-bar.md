@@ -3,6 +3,6 @@ category: "Talks & Panels"
 title: "AI in Healthcare: Key Considerations for Providers & Payers"
 source: "LA County Bar Association"
 sort_date: "2025-04-01"
-article_url: "https://www.wsgr.com/en/people/jodi-daniel.html"
+article_url: "https://lacba.org/?panel=showSWOD&pg=semwebcatalog&seminarid=24934"
 published: true
 ---
