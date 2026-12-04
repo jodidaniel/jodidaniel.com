@@ -161,3 +161,4 @@ h3{font-weight:750;letter-spacing:-.01em}
 @media (max-width:760px){.portrait{max-width:14rem}.plate img{aspect-ratio:4/5}}
 @media (max-width:760px){.portrait{max-width:11rem}}
 .running-row{overflow:hidden}.rh-nav{overflow-x:auto;white-space:nowrap;min-width:0}
+iframe{box-sizing:border-box;max-width:100%}iframe[width][height]{height:auto;aspect-ratio:16/9}table:not([class]){display:block;max-width:100%;overflow-x:auto}
