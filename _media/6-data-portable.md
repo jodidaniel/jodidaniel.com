@@ -7,5 +7,5 @@ article_url: "https://news.bloomberglaw.com/health-law-and-business/insight-form
 pdf_archive_file: "6-data-portable.pdf"
 pdf_public: false
 published: true
-weight: 6
+weight: 7
 ---

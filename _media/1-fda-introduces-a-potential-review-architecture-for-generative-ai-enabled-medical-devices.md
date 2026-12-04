@@ -8,5 +8,5 @@ article_url: "https://www.jdsupra.com/legalnews/fda-introduces-a-potential-revie
 pdf_archive_file: "1-fda-introduces-a-potential-review-architecture-for-generative-ai-enabled-medical-devices.pdf"
 pdf_public: false
 published: true
-weight: 1
+weight: 2
 ---

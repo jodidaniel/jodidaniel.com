@@ -5,5 +5,5 @@ source: "Law360 (with Elliot Golding and Stephanie Willis)"
 date_display: "October 2016"
 article_url: "https://www.law360.com/articles/851353/highlights-of-hhs-privacy-guidance-for-cloud-providers"
 published: false
-weight: 7
+weight: 8
 ---

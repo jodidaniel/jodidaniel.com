@@ -7,5 +7,5 @@ article_url: "https://www.healthaffairs.org/content/forefront/executive-order-ar
 pdf_archive_file: "ai-executive-order-health-affairs.pdf"
 pdf_public: false
 published: false
-weight: 2
+weight: 3
 ---
