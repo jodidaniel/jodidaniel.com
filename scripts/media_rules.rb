@@ -87,7 +87,15 @@ module MediaRules
   # item that shares its title with a shown one (the same talk given twice) is not
   # mistaken for it, as a title match would be.
   def row_rendered?(html, source_path, front_matter = nil)
-    html.include?(%(id="media-#{CGI.escapeHTML(item_slug(source_path, front_matter))}"))
+    !row_index(html, source_path, front_matter).nil?
+  end
+
+  # Where this `_media` item's row starts on the home page, or nil when it is not
+  # rendered. Found by the row id, so an item whose title also occurs inside a longer
+  # title higher up the page ("Privacy and Security Policies" inside "... Health Data
+  # Privacy and Security Policies") is placed where its own row is.
+  def row_index(html, source_path, front_matter = nil)
+    html.index(%(id="media-#{CGI.escapeHTML(item_slug(source_path, front_matter))}"))
   end
 
   # True when the home page renders an item with exactly this title. The home layout
