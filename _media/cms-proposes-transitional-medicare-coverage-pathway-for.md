@@ -6,4 +6,6 @@ source: "Crowell Health Solutions blog, Trends in Transformation (with Troy A. B
 sort_date: "2023-08-16"
 article_url: "https://www.cmhealthlaw.com/2023/08/cms-proposes-transitional-medicare-coverage-pathway-for-emerging-technologies/"
 link_label: "Read the post"
+pdf_archive_file: "cms-proposes-transitional-medicare-coverage-pathway-for.pdf"
+pdf_public: false
 ---

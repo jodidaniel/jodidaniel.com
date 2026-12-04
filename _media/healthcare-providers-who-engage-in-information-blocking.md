@@ -6,4 +6,6 @@ source: "Crowell & Moring Health Law Blog (with Lidia Niecko-Najjum, Donna Reute
 sort_date: "2024-07-01"
 article_url: "https://www.cmhealthlaw.com/2024/07/healthcare-providers-who-engage-in-information-blocking-will-face-disincentives-described-in-an-hhs-final-rule/"
 link_label: "Read the post"
+pdf_archive_file: "healthcare-providers-who-engage-in-information-blocking.pdf"
+pdf_public: false
 ---
