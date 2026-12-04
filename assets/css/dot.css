@@ -160,3 +160,4 @@ h3{font-weight:750;letter-spacing:-.01em}
 .masthead h1 .w{white-space:nowrap}@media (max-width:760px){.masthead h1{font-size:clamp(4.6rem,25vw,6.4rem)}}
 @media (max-width:760px){.portrait{max-width:14rem}.plate img{aspect-ratio:4/5}}
 @media (max-width:760px){.portrait{max-width:11rem}}
+.running-row{overflow:hidden}.rh-nav{overflow-x:auto;white-space:nowrap;min-width:0}
