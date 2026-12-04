@@ -100,6 +100,12 @@ PDF_FIXTURES = [
   ["#{PDF_FIXTURE_PREFIX}no-suffix", "verifier-fixture-no-suffix", true],
   ["#{PDF_FIXTURE_PREFIX}pdf-txt", "verifier-fixture.pdf.txt", true],
 ].freeze
+# `article_url` is optional. Two entries without one: with no PDF the home row is
+# plain text; with a public PDF it still links to its own page (MediaRules.home_href).
+NO_LINK_FIXTURES = [
+  ["#{PDF_FIXTURE_PREFIX}no-link", nil, false],
+  ["#{PDF_FIXTURE_PREFIX}no-link-pdf", "verifier-fixture-no-link.pdf", true],
+].freeze
 
 STATS = { executed: 0 }
 failures = []
@@ -414,8 +420,10 @@ media_drafts.each do |src|
   check(failures, "draft _media/#{slug}.md has no built page") do
     !File.exist?(MediaRules.page_path(SITE, src, fm))
   end
-  check(failures, "draft _media/#{slug}.md uses `article_url:`, not the shadowed `url:`") do
-    fm.key?("article_url") && !fm.key?("url")
+  # `article_url` is optional (a blank field writes no key), so only the
+  # shadowed `url:` is refused.
+  check(failures, "draft _media/#{slug}.md does not use the shadowed `url:` (the link is `article_url:`)") do
+    !fm.key?("url")
   end
   check(failures, "draft _media/#{slug}.md date_display is Month YYYY, a bare year, or \"Ongoing\"") do
     MediaRules.date_display_problem(fm).nil?
@@ -431,8 +439,9 @@ media_src.each do |src|
   # The trap that caused the outage: a front-matter `url:` is unreachable from
   # Liquid. Decap writes whatever admin/collections.site.yml names, so this
   # also catches the seam regressing to `url`.
-  check(failures, "_media/#{slug}.md uses `article_url:`, not the shadowed `url:`") do
-    fm.match?(/^article_url:/) && !fm.match?(/^url:/)
+  # `article_url:` itself is optional: a blank one renders the row as plain text.
+  check(failures, "_media/#{slug}.md does not use the shadowed `url:` (the link is `article_url:`)") do
+    !fm.match?(/^url:/)
   end
   # Jekyll builds `/media/:slug/` from its OWN slug of the file name, which drops
   # characters such as an em dash (issue #339), so the address is not the raw name.
@@ -678,9 +687,22 @@ if OPEN_PASS
   media_src.each do |src|
     fm = media_front_matter(src) || {}
     href = MediaRules.home_href(src, fm)
-    check(failures, "home row for _media/#{File.basename(src)} links to #{href}") do
-      home_html.to_s.include?(%(href="#{CGI.escapeHTML(href)}"))
+    if href
+      check(failures, "home row for _media/#{File.basename(src)} links to #{href}") do
+        home_html.to_s.include?(%(href="#{CGI.escapeHTML(href)}"))
+      end
+    else
+      # No article and no public PDF: the row is plain text. Read the row's own
+      # <li> (ids are unique) and require no link in it at all.
+      row_id = %(id="media-#{MediaRules.page_slug(src, fm)}")
+      row = home_html.to_s[/<li #{Regexp.escape(row_id)}>.*?<\/li>/m]
+      check(failures, "home row for _media/#{File.basename(src)} (no article, no public PDF) is plain text, not a link") do
+        !row.nil? && !row.include?("<a ") && row.include?(%(class="m-row"))
+      end
     end
+  end
+  check(failures, "a no-link media row ran (#{NO_LINK_FIXTURES.size} fixtures)") do
+    media_src.any? { |src| MediaRules.home_href(src, media_front_matter(src) || {}).nil? }
   end
 end
 home_media_links.each do |href|
@@ -771,12 +793,20 @@ media_src.each do |src|
       # The stylesheet is inlined (_plugins/inline_css.rb), and it names `.section-title`
       # as a selector, so look at the page without its <style> elements.
       markup = page.gsub(%r{<style\b[^>]*>.*?</style>}m, "")
-      !markup.include?(article) && !markup.include?(CGI.escapeHTML(article)) && !markup.include?("section-title")
+      (article.empty? || (!markup.include?(article) && !markup.include?(CGI.escapeHTML(article)))) &&
+        !markup.include?("section-title")
     end
   else
-    check(failures, "/media/#{slug}/ links out to its article_url") do
-      # Printed with `| escape`, so a URL's `&` arrives as `&amp;`.
-      !article.empty? && page.include?(CGI.escapeHTML(article))
+    if article.empty?
+      # A blank `article_url` (optional) must not leave an empty outbound button.
+      check(failures, "/media/#{slug}/ shows no outbound button (no article_url)") do
+        page[ARTICLE_LABEL_RE, 1].nil?
+      end
+    else
+      check(failures, "/media/#{slug}/ links out to its article_url") do
+        # Printed with `| escape`, so a URL's `&` arrives as `&amp;`.
+        page.include?(CGI.escapeHTML(article))
+      end
     end
     # Issue #359: the back link returns to THIS item on the home page, not the
     # top of the section. The home page must carry the matching element id.
@@ -1094,6 +1124,12 @@ KNOWN_MEDIA_CATEGORIES = [
   "Talks & Panels",
   "Podcasts & Interviews",
   "Press Coverage",
+].freeze
+# `article_url` is optional. Two entries without one: with no PDF the home row is
+# plain text; with a public PDF it still links to its own page (MediaRules.home_href).
+NO_LINK_FIXTURES = [
+  ["#{PDF_FIXTURE_PREFIX}no-link", nil, false],
+  ["#{PDF_FIXTURE_PREFIX}no-link-pdf", "verifier-fixture-no-link.pdf", true],
 ].freeze
 
 # Leg 0: every _media/*.md's `category` is one of the five known values.
@@ -1885,6 +1921,12 @@ puts "#{committed_executed} assertion(s) executed on the committed build."
 OPEN_COPY_SKIP = %w[.git _site .jekyll-cache .sass-cache .bundle vendor node_modules .claude].freeze
 # Fallback only: names and shapes that hold local-only or credential content.
 OPEN_COPY_LOCAL_ONLY = %w[infrastructure .cms-platform .jodidaniel-real-content e2e].freeze
+# `article_url` is optional. Two entries without one: with no PDF the home row is
+# plain text; with a public PDF it still links to its own page (MediaRules.home_href).
+NO_LINK_FIXTURES = [
+  ["#{PDF_FIXTURE_PREFIX}no-link", nil, false],
+  ["#{PDF_FIXTURE_PREFIX}no-link-pdf", "verifier-fixture-no-link.pdf", true],
+].freeze
 
 # Paths, relative to REPO_ROOT, to copy: nil when there is no usable git
 # metadata. Argument array and NUL-delimited output, so no shell string and no
@@ -1931,7 +1973,7 @@ def copy_source_tree(tmp)
 end
 
 def write_pdf_fixtures(media_dir)
-  PDF_FIXTURES.each do |slug, key, pdf_public|
+  (PDF_FIXTURES + NO_LINK_FIXTURES).each do |slug, key, pdf_public|
     front_matter = {
       "category" => "Press Coverage",
       "title" => "Verifier fixture #{slug.delete_prefix(PDF_FIXTURE_PREFIX)}",
@@ -1943,6 +1985,10 @@ def write_pdf_fixtures(media_dir)
       "pdf_archive_file" => key,
       "pdf_public" => pdf_public,
     }
+    if NO_LINK_FIXTURES.any? { |fixture_slug, _, _| fixture_slug == slug }
+      front_matter.delete("article_url") # Decap writes no key for a blank field
+      front_matter.delete("pdf_archive_file") if key.nil?
+    end
     File.write(File.join(media_dir, "#{slug}.md"), "#{YAML.dump(front_matter)}---\n", encoding: "utf-8")
   end
 end

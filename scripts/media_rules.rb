@@ -76,13 +76,15 @@ module MediaRules
   end
 
   # Where the home page's row for a `_media` item links (_layouts/home.html): straight
-  # to `article_url`, unless the item has a public PDF or no article link, in which
-  # case to its own /media/<slug>/ page, the one place the PDF is offered. Unescaped.
+  # to `article_url`, unless the item has a public PDF, in which case to its own
+  # /media/<slug>/ page, the one place the PDF is offered. nil when the item has
+  # neither: the row is plain text, not a link (a talk with no page of its own).
+  # Unescaped.
   def home_href(source_path, front_matter)
-    article = optional_text(front_matter, "article_url").strip
-    return article if !article.empty? && !public_pdf?(front_matter)
+    return "/media/#{page_slug(source_path, front_matter)}/" if public_pdf?(front_matter)
 
-    "/media/#{page_slug(source_path, front_matter)}/"
+    article = optional_text(front_matter, "article_url").strip
+    article.empty? ? nil : article
   end
 
   # Where the built page for a `_media` source file lives under the built site `site_dir`.
