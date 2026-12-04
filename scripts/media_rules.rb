@@ -68,6 +68,25 @@ module MediaRules
     name.gsub(SLUGIFY_FALLBACK_RE, "-").gsub(/\A-+|-+\z/, "").downcase
   end
 
+  # True when the item's own page shows a PDF button: the three conditions in
+  # _layouts/media.html (a literal `pdf_public: true`, a `pdf_archive_file`, a
+  # lowercase `.pdf` suffix).
+  def public_pdf?(front_matter)
+    front_matter["pdf_public"] == true && optional_text(front_matter, "pdf_archive_file").end_with?(".pdf")
+  end
+
+  # Where the home page's row for a `_media` item links (_layouts/home.html): straight
+  # to `article_url`, unless the item has a public PDF, in which case to its own
+  # /media/<slug>/ page, the one place the PDF is offered. nil when the item has
+  # neither: the row is plain text, not a link (a talk with no page of its own).
+  # Unescaped.
+  def home_href(source_path, front_matter)
+    return "/media/#{page_slug(source_path, front_matter)}/" if public_pdf?(front_matter)
+
+    article = optional_text(front_matter, "article_url").strip
+    article.empty? ? nil : article
+  end
+
   # Where the built page for a `_media` source file lives under the built site `site_dir`.
   def page_path(site_dir, source_path, front_matter = nil)
     File.join(site_dir, "media", page_slug(source_path, front_matter), "index.html")

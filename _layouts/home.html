@@ -280,9 +280,9 @@
         {%- assign media_authored_cats = "Articles & Commentary|Briefs, Testimony & Reports" | split: "|" -%}
         {%- assign media_coverage_cats = "Talks & Panels|Podcasts & Interviews|Press Coverage" | split: "|" -%}
         {%- comment -%}
-          Each category lists newest date first, undated last, ties by file
-          name: the `newest_first` filter in _plugins/media_order.rb, not a
-          typed number (cms-platform#1178).
+          Each category lists "Ongoing" first, then newest date first, undated
+          last, ties by file name: the `newest_first` filter in
+          _plugins/media_order.rb, not a typed number (cms-platform#1178).
         {%- endcomment -%}
         {%- assign all_media_sorted = site.media -%}
         {%- if all_media_sorted and all_media_sorted != empty -%}
@@ -327,14 +327,39 @@
                       <ul class="media-list">
                           {%- for item in category_items -%}
                           <li id="media-{{ item.slug | escape }}">
-                              {%- comment -%} item.url is the item's own page (/media/<slug>/), which carries the outbound article_url and any PDF. {%- endcomment -%}
+                              {%- comment -%}
+                                A row links straight to the item's own `article_url`. Only an
+                                item with a published PDF (the same three conditions as the PDF
+                                button in _layouts/media.html) keeps its /media/<slug>/ page as
+                                the target, since that page is the one place the PDF is offered.
+                                item.url is that page: Jekyll's DocumentDrop shadows a
+                                front-matter `url`. An item with neither (a talk with no page of
+                                its own) is plain text, not a link: its own page would only
+                                repeat the row. scripts/media_rules.rb `home_href` mirrors this.
+                              {%- endcomment -%}
+                              {%- assign item_pdf = false -%}
+                              {%- if item.pdf_public == true and item.pdf_archive_file and item.pdf_archive_file != "" -%}
+                                {%- assign item_pdf_suffix = item.pdf_archive_file | slice: -4, 4 -%}
+                                {%- if item_pdf_suffix == ".pdf" -%}{%- assign item_pdf = true -%}{%- endif -%}
+                              {%- endif -%}
+                              {%- assign item_article = item.article_url | default: "" | strip -%}
+                              {%- if item_pdf -%}
                               <a href="{{ item.url | relative_url | escape }}">
+                              {%- elsif item_article != "" -%}
+                              <a href="{{ item_article | escape }}" target="_blank" rel="noopener">
+                              {%- else -%}
+                              <div class="m-row">
+                              {%- endif -%}
                                   <span class="m-title">{{ item.title | escape }}</span>
                                   <span class="m-meta"><span class="source">{{ item.source | escape }}</span>
                                   {%- assign item_when = item | media_when -%}
                                   {%- if item_when != "" %} <span class="m-date">{{ item_when | escape }}</span>{%- endif -%}
                                   </span>
+                              {%- if item_pdf or item_article != "" -%}
                               </a>
+                              {%- else -%}
+                              </div>
+                              {%- endif -%}
                           </li>
                           {%- endfor -%}
                       </ul>

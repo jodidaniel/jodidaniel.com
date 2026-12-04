@@ -154,8 +154,8 @@ no marketing claim ships. Do not turn coming-soon mode off on your own initiativ
 discoverable only by opening the Settings collection. The setting's location is
 declared in `_config.yml` as `cms.site_gate` (path / field / Decap entry route
 / label); both cms-platform render paths inject it as `window.CMS_SITE_GATE`
-and `admin/site-gate-banner.js` renders the banner (cms-platform v0.1.95,
-`docs/PUBLISHING-UX.md` phase 5). Two things about it that will bite:
+and `admin/site-gate-banner.js` renders the banner (cms-platform's
+`docs/PUBLISHING-UX.md`, phase 5). Two things about it that will bite:
 
 - **`entry` is the Decap route of the `site_settings` file collection** in
   `admin/collections.site.yml`. Rename that collection or its `settings` file
@@ -254,7 +254,7 @@ platform script by hand: that is how the proxy stack got targeted.
   and **except `events`**, which is ordered by `start_date` — chronological,
   not editor-numbered, since "upcoming" means chronological and it frees the
   owner from renumbering the list every time she inserts an event; **`media`
-  is date-ordered too**: newest `sort_date` first, undated last, ties by file
+  is date-ordered too**: "Ongoing" first, then newest `sort_date`, undated last, ties by file
   name, via `_plugins/media_order.rb`, with no `weight`). NOT a
   single data file. Full field lists → `docs/CONTENT-MODEL.md`.
 - `/admin` = 10 section editors; generics hidden via `cms.base_collections: []`;

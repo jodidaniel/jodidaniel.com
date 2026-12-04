@@ -1175,7 +1175,10 @@ section[tabindex="-1"]:focus {
     scroll-margin-top: 6rem;
 }
 
-.media-list a {
+/* A row with no link (a talk with no page of its own) keeps the same box, so
+   the list reads the same; only linked rows react to the pointer. */
+.media-list a,
+.media-list .m-row {
     display: block;
     padding: 0.75rem 0 0.8rem;
     text-decoration: none;

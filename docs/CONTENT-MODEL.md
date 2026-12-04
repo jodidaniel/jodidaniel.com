@@ -134,7 +134,7 @@ ordered by `start_date`, not `weight`" below.
 | `expertise`       | `_expertise/`       | `title`, `description`, `weight` |
 | `experience`      | `_experience/`      | `title`, `org`, `period`, `description`, `weight` |
 | `accomplishments` | `_accomplishments/` | `published` ("Show on site", first), `title`, `text`, `weight` |
-| `media`           | `_media/`           | `published` ("Show on site", first), `category`, `title`, `sort_date` ("Date", optional), `date_display` ("Show the date as", optional), `source`, `article_url`, `link_label` (optional), `pdf_archive_file` (optional), `pdf_public` ("Let visitors download this PDF", default `false`), `pdf_label` (optional) |
+| `media`           | `_media/`           | `published` ("Show on site", first), `category`, `title`, `sort_date` ("Date", optional), `date_display` ("Show the date as", optional), `source`, `article_url` (optional; blank renders the row as plain text), `link_label` (optional), `pdf_archive_file` (optional), `pdf_public` ("Let visitors download this PDF", default `false`), `pdf_label` (optional) |
 | `education`       | `_education/`       | `degree`, `field`, `school`, `weight` |
 | `events`          | `_events/`          | `published` ("Show on site", first), `title`, `org`, `start_date`, `end_date` (optional), `date_display`, `location`, `session` (optional), `event_url` (optional) |
 
@@ -169,8 +169,9 @@ and renaming one is not needed (for media, the file name is the live
 
 ### Writing, talks & press is ordered by date (cms-platform#1178)
 
-Media joins events as date-ordered. Each category lists **newest `sort_date`
-first, undated last, and ties by file name (A to Z)**, through the
+Media joins events as date-ordered. Each category lists **anything
+"Ongoing" first, then newest `sort_date` first, other undated items last, and
+ties by file name (A to Z)**, through the
 `newest_first` filter in `_plugins/media_order.rb` (`ruby
 scripts/test-media-order.rb`). Liquid's own `sort` does not promise to keep
 equal items in place, which is why it is a plugin. There is no order number,
@@ -185,7 +186,9 @@ added, and two adds in one category cannot collide.
   build. (Unlike `start_date`, a string widget would need the owner to type
   the date; the picker is the point.)
 - **Only something ongoing has no date** (the Data Advisor blog, "Ongoing"),
-  and it is listed last. `scripts/test-content-copy.rb` fails on any other
+  and it is listed **first**, so the blog as a whole sits above its own posts
+  (Adam, 2026-12-04). The ongoing test reads `date_display`, so it holds even
+  if a date is also set. `scripts/test-content-copy.rb` fails on any other
   undated item.
 - **`date_display` is an optional override**, labeled "Show the date as".
   Blank prints the month and year of `sort_date` (the `media_when` filter);
@@ -327,16 +330,26 @@ loss-free; keep new items flat (Decap writes `{{slug}}.md` into `_media/`).
 ### Media items are real pages, and NEVER use a front-matter `url:`
 
 `media` is the one folder collection with **`output: true`**. Each item
-publishes to `/media/<slug>/` via `_layouts/media.html`, and that page — not
-the third-party site — is what the home page's media list links to. It carries
+publishes to `/media/<slug>/` via `_layouts/media.html`. It carries
 the item's optional archived **`pdf`** next to the outbound **`article_url`**,
 each with an optional per-item button-label override (`link_label`,
 `pdf_label`) — see "Outbound link label + PDF button label" below.
 
+The home page's media rows link **straight to `article_url`** (a new tab).
+A row keeps `/media/<slug>/` as its target only when that page offers
+something the source does not: a published PDF (the PDF button's three
+conditions). `article_url` is optional ("Article URL" in `/admin`): an item
+with neither a URL nor a published PDF, such as a talk with no page of its
+own, renders as plain text (`<div class="m-row">`), not a link, and its own
+page shows no outbound button. `MediaRules.home_href`
+(`scripts/media_rules.rb`) states the rule, and `scripts/verify-build-artifacts.rb`
+checks every built row against it.
+
 This is not a styling preference; it is forced by a Jekyll trap that cost this
 site every single media link:
 
-- `_layouts/home.html` renders each link as `{{ item.url }}`. For a collection
+- `_layouts/home.html` used to render each link as `{{ item.url }}`, and still
+  does for a public-PDF item. For a collection
   **document**, `url` is the document's **own address** — `Jekyll::Drops::
   DocumentDrop` defines `url`, and a Drop resolves its defined methods **before**
   falling back to front matter. A front-matter `url:` key is therefore
