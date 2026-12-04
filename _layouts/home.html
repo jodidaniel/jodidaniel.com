@@ -328,8 +328,25 @@
                       <ul class="media-list">
                           {%- for item in category_items -%}
                           <li id="media-{{ item.slug | escape }}">
-                              {%- comment -%} item.url is the item's own page (/media/<slug>/), which carries the outbound article_url and any PDF. {%- endcomment -%}
+                              {%- comment -%}
+                                A row links straight to the item's own `article_url`. Only an
+                                item with a published PDF (the same three conditions as the PDF
+                                button in _layouts/media.html) or no article link keeps its
+                                /media/<slug>/ page as the target, since that page is the one
+                                place the PDF is offered. item.url is that page: Jekyll's
+                                DocumentDrop shadows a front-matter `url`.
+                                scripts/media_rules.rb `home_href` mirrors this choice.
+                              {%- endcomment -%}
+                              {%- assign item_pdf = false -%}
+                              {%- if item.pdf_public == true and item.pdf_archive_file and item.pdf_archive_file != "" -%}
+                                {%- assign item_pdf_suffix = item.pdf_archive_file | slice: -4, 4 -%}
+                                {%- if item_pdf_suffix == ".pdf" -%}{%- assign item_pdf = true -%}{%- endif -%}
+                              {%- endif -%}
+                              {%- if item_pdf == false and item.article_url and item.article_url != "" -%}
+                              <a href="{{ item.article_url | escape }}" target="_blank" rel="noopener">
+                              {%- else -%}
                               <a href="{{ item.url | relative_url | escape }}">
+                              {%- endif -%}
                                   <span class="m-title">{{ item.title | escape }}</span>
                                   <span class="m-meta"><span class="source">{{ item.source | escape }}</span>
                                   {%- assign item_when = item | media_when -%}
