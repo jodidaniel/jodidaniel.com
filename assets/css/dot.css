@@ -127,6 +127,7 @@ h3{font-family:var(--head-font);font-weight:700;font-size:1.15rem;line-height:1.
 .ji{position:relative;display:inline-block}
 .ji::after{content:'';position:absolute;left:50%;top:.03em;width:.22em;height:.22em;margin-left:-.11em;border-radius:50%;background:var(--dot);animation:drop 1s cubic-bezier(.34,1.7,.5,1) .35s both}
 @keyframes drop{from{transform:translateY(-1.4em)}}
+.js:not(.fonts) .ji::after{visibility:hidden;animation-play-state:paused}
 .masthead h1:hover .ji::after{animation:hop .5s cubic-bezier(.3,1.6,.5,1)}
 @keyframes hop{40%{transform:translateY(-.22em)}}
 .tagline{font-weight:500;font-size:clamp(1.2rem,2vw,1.5rem);margin-top:1.5rem}
