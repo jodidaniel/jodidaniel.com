@@ -2,7 +2,7 @@
 category: "Press Coverage"
 title: "Trump Administration Personnel Agency Is Asking for Federal Workers' Medical Records"
 source: "CBS News and KFF Health News"
-sort_date: "2026-04-01"
+sort_date: "2026-04-08"
 article_url: "https://www.cbsnews.com/news/trump-federal-workers-medical-records/"
 pdf_archive_file: "cbs-federal-workers-medical-records.pdf"
 pdf_public: false
