@@ -77,6 +77,17 @@
       },
       "kind": "authored_article",
       "live": true
+    },
+    "e0ab8376ea9c6d10": {
+      "decision": "added",
+      "at": "2026-12-04T17:14:24.261Z",
+      "by": "Adam-S-Daniel",
+      "draft": {
+        "number": 661,
+        "branch": "cms/media/iapp-ai-governance-global-north-america-2025"
+      },
+      "kind": "past_talk",
+      "live": true
     }
   }
 }
