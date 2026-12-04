@@ -115,7 +115,7 @@
                 {%- endcomment -%}
                 {%- if has_photo -%}
                 {%- assign plate_job = nil -%}
-                {%- assign plate_jobs = site.experience | sort: "weight" -%}
+                {%- assign plate_jobs = site.experience | sort_by_weight -%}
                 {%- for job in plate_jobs -%}
                   {%- assign plate_period = job.period | downcase -%}
                   {%- if plate_job == nil and plate_period contains "present" -%}{%- assign plate_job = job -%}{%- endif -%}
@@ -209,7 +209,7 @@
         <script src="{{ '/assets/js/upcoming-events.js' | relative_url }}"></script>
         {%- endif -%}
 
-        {%- assign expertise_sorted = site.expertise | sort: 'weight' -%}
+        {%- assign expertise_sorted = site.expertise | sort_by_weight -%}
         {%- if expertise_sorted and expertise_sorted != empty -%}
         <section id="expertise" class="sec" data-reveal>
             <div class="wrap sec-grid">
@@ -226,7 +226,7 @@
         </section>
         {%- endif -%}
 
-        {%- assign experience_sorted = site.experience | sort: 'weight' -%}
+        {%- assign experience_sorted = site.experience | sort_by_weight -%}
         {%- if experience_sorted and experience_sorted != empty -%}
         <section id="experience" class="sec" data-reveal>
             <div class="wrap sec-grid">
@@ -253,7 +253,7 @@
         </section>
         {%- endif -%}
 
-        {%- assign accomplishments_sorted = site.accomplishments | sort: 'weight' -%}
+        {%- assign accomplishments_sorted = site.accomplishments | sort_by_weight -%}
         {%- if accomplishments_sorted and accomplishments_sorted != empty -%}
         <section id="accomplishments" class="sec sec-ink" data-reveal>
             <div class="wrap sec-grid">
@@ -346,7 +346,7 @@
         </section>
         {%- endif -%}
 
-        {%- assign education_sorted = site.education | sort: 'weight' -%}
+        {%- assign education_sorted = site.education | sort_by_weight -%}
         {%- if education_sorted and education_sorted != empty -%}
         <section id="education" class="sec" data-reveal>
             <div class="wrap sec-grid">

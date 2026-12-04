@@ -1,24 +1,32 @@
   # ─────────────────────────────────────────────────────────────────────────────────
   # FOLDER COLLECTIONS: repeating items with automatic ordering via `weight` field.
   # ─────────────────────────────────────────────────────────────────────────────────
+  # Expertise, Experience, Accomplishments and Education set `weight` with the
+  # platform's `position` picker (cms-platform#1179): the editor moves the item
+  # up or down in a list of its neighbors, and the stored number (a fraction
+  # between two neighbors) never matches another item's. New items are slugged
+  # by title alone; existing files keep their old number prefix, which no
+  # longer says anything about the order. The layouts sort with
+  # `sort_by_weight` (_plugins/weight_order.rb, a tie broken on file name) and
+  # scripts/verify-build-artifacts.rb fails on a shared weight.
 
   - name: expertise
     label: "Expertise"
     folder: "_expertise"
     create: true
-    slug: "{{weight}}-{{slug}}"
+    slug: "{{slug}}"
     editor:
       preview: false
     fields:
       - { name: title,       label: "Title", widget: string }
       - { name: description, label: "Description", widget: text }
-      - { name: weight,      label: "Order", widget: number, hint: "1–6; controls sort order" }
+      - { name: weight, label: "Position in the list", widget: position, label_field: title, hint: "Use the arrows to move this item up or down. The site lists the items in this order." }
 
   - name: experience
     label: "Experience"
     folder: "_experience"
     create: true
-    slug: "{{weight}}-{{slug}}"
+    slug: "{{slug}}"
     editor:
       preview: false
     fields:
@@ -26,13 +34,13 @@
       - { name: org,         label: "Organization", widget: string }
       - { name: period,      label: "Period", widget: string }
       - { name: description, label: "Description", widget: text }
-      - { name: weight,      label: "Order", widget: number, hint: "1–5; controls sort order" }
+      - { name: weight, label: "Position in the list", widget: position, label_field: title, hint: "Use the arrows to move this item up or down. The site lists the items in this order." }
 
   - name: accomplishments
     label: "Accomplishments"
     folder: "_accomplishments"
     create: true
-    slug: "{{weight}}-{{slug}}"
+    slug: "{{slug}}"
     editor:
       preview: false
     fields:
@@ -46,7 +54,7 @@
       - { name: published, label: "Show on site", widget: boolean, default: true, hint: "You do not need to touch this to publish. Turn it off only to hide an item without deleting it." }
       - { name: title, label: "Label (bold lead-in)", widget: string }
       - { name: text,  label: "Text", widget: text }
-      - { name: weight, label: "Order", widget: number, hint: "A whole number; lower numbers are listed first." }
+      - { name: weight, label: "Position in the list", widget: position, label_field: title, hint: "Use the arrows to move this item up or down. The site lists the items in this order." }
 
   - name: media
     label: "Writing, talks & press"
@@ -120,14 +128,17 @@
     label: "Education"
     folder: "_education"
     create: true
-    slug: "{{weight}}-{{slug}}"
+    # No `title` field here: the degree names the item, for the new file's
+    # name ({{slug}}) and for the position picker's list.
+    identifier_field: degree
+    slug: "{{slug}}"
     editor:
       preview: false
     fields:
       - { name: degree,  label: "Degree", widget: string }
       - { name: field,   label: "Field", widget: string }
       - { name: school,  label: "School", widget: string }
-      - { name: weight,  label: "Order", widget: number, hint: "1–3; controls sort order" }
+      - { name: weight, label: "Position in the list", widget: position, label_field: degree, hint: "Use the arrows to move this item up or down. The site lists the items in this order." }
 
   # Jodi's 2026-08-30 feedback item 3: Upcoming Events. Departs from every
   # sibling folder collection above in one way on purpose -- there is no
