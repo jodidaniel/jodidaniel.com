@@ -134,9 +134,9 @@ below.
 | `accomplishments` | `_accomplishments/` | `title`, `text`, `published` ("Show on site"), `weight` |
 | `media`           | `_media/`           | `category`, `title`, `source`, `date_display` (optional), `article_url`, `link_label` (optional), `pdf_archive_file` (optional), `pdf_public` (default `false`), `pdf_label` (optional), `published` ("Show on site"), `weight` |
 | `education`       | `_education/`       | `degree`, `field`, `school`, `weight` |
-| `events`          | `_events/`          | `title`, `org`, `start_date`, `end_date` (optional), `date_display`, `location`, `session` (optional), `event_url` (optional) |
+| `events`          | `_events/`          | `title`, `org`, `start_date`, `end_date` (optional), `date_display`, `location`, `session` (optional), `event_url` (optional), `published` ("Show on site") |
 
-**Drafts: `published` ("Show on site").** `accomplishments` and `media` carry
+**Drafts: `published` ("Show on site").** `accomplishments`, `media` and `events` carry
 Jekyll's own `published` key as a boolean in `/admin`. Off (`published: false`)
 keeps the item in the repo and in `/admin` but out of `site.<collection>`, so it
 renders nowhere and a media draft gets no `/media/<slug>/` page. Every committed

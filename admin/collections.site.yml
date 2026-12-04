@@ -158,6 +158,10 @@
       - { name: location,     label: "Location", widget: string, hint: "City and state, e.g. \"Kansas City, MO\". The venue lives on the event's own site." }
       - { name: session,      label: "Your session", widget: text, required: false, hint: "Optional. The panel or talk you are on, with its own date and time, e.g. \"Panel - Federal and State AI Policies, October 1 at 4:00 PM\". Leave blank if you are attending rather than speaking." }
       - { name: event_url,    label: "Event website", widget: string, required: false, pattern: ["^https?://.*", "Must be a valid http(s) URL"] }
+      # Draft switch: same key, same reasoning as on accomplishments above. The
+      # New mentions page can add an event as a hidden draft, so the editor
+      # needs this switch to show it.
+      - { name: published,    label: "Show on site", widget: boolean, default: true, hint: "Leave on to show this event on the site. Turn off to keep it here as a draft that nobody else sees." }
 
   # ─────────────────────────────────────────────────────────────────────────────────
   # FILE COLLECTIONS: singleton sections (one entry each).

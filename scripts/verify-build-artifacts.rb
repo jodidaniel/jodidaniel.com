@@ -1401,12 +1401,23 @@ end
 events_seam = seam_yaml.is_a?(Array) ? seam_yaml.find { |c| c.is_a?(Hash) && c["name"] == "events" } : nil
 check(failures, "admin seam has an `events` folder collection") { !events_seam.nil? }
 events_seam_field_names = (events_seam && events_seam["fields"]).to_a.filter_map { |f| f["name"] if f.is_a?(Hash) }.sort
-expected_event_fields = %w[date_display end_date event_url location org session start_date title].sort
+# `published` is read by Jekyll itself (the "Show on site" switch), not the layout.
+expected_event_fields = %w[date_display end_date event_url location org published session start_date title].sort
 check(
   failures,
   "admin seam's events fields == what the layout reads -- seam has #{events_seam_field_names.inspect}, " \
   "expected #{expected_event_fields.inspect}"
 ) { events_seam_field_names == expected_event_fields }
+
+# Decap shows a MISSING boolean as off, so an item without `published` would be
+# hidden the first time someone saves it in /admin. Every item in a collection
+# with the "Show on site" switch states it.
+%w[_accomplishments _media _events].each do |dir|
+  Dir.glob(File.join(dir, "*.md")).sort.each do |src|
+    fm = YAML.safe_load(File.read(src, encoding: "UTF-8")[/\A---\s*\n(.*?)\n---/m, 1].to_s, permitted_classes: [Date]) || {}
+    check(failures, "#{src} states published: true or false") { [true, false].include?(fm["published"]) }
+  end
+end
 
 puts "== accessibility: WCAG 2.2 AA (contrast, landmarks, headings, reduced motion) =="
 # The audit's axe-core run found 27 text nodes in #8a9aaa at 2.75-2.88:1 and no <main>,
