@@ -132,6 +132,17 @@
       },
       "kind": "past_talk",
       "live": true
+    },
+    "d53586da14cb6e0c": {
+      "decision": "added",
+      "at": "2026-12-04T17:19:54.522Z",
+      "by": "Adam-S-Daniel",
+      "draft": {
+        "number": 666,
+        "branch": "cms/media/trump-s-personnel-agency-is-asking-for-federal-workers"
+      },
+      "kind": "press",
+      "live": true
     }
   }
 }
