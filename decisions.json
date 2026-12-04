@@ -110,6 +110,17 @@
       },
       "kind": "podcast",
       "live": true
+    },
+    "3be489d57e1cf61f": {
+      "decision": "added",
+      "at": "2026-12-04T17:17:16.059Z",
+      "by": "Adam-S-Daniel",
+      "draft": {
+        "number": 664,
+        "branch": "cms/media/american-urological-association-annual-meeting-2026"
+      },
+      "kind": "past_talk",
+      "live": true
     }
   }
 }
