@@ -483,8 +483,8 @@ media_src.each do |src|
   end
 
   # No date = listed last. "Ongoing" is a deliberate final answer
-  # (2-data-advisor-blog.md's ongoing blog), not a gap waiting on the owner,
-  # so it is NOT flagged here.
+  # (2-data-advisor-blog.md's ongoing blog, listed first in its category),
+  # not a gap waiting on the owner, so it is NOT flagged here.
   undated_media << slug if MediaRules.sort_date(fm).nil? && date_display != "Ongoing"
 end
 

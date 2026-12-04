@@ -2,7 +2,8 @@
 # frozen_string_literal: true
 
 # Unit tests for _plugins/media_order.rb: Writing, talks & press items are
-# listed newest date first, undated last, ties by file name (cms-platform#1178).
+# listed "Ongoing" first, then newest date first, other undated last, ties by
+# file name (cms-platform#1178).
 # No build, no network:
 #
 #   ruby scripts/test-media-order.rb
@@ -28,6 +29,18 @@ class MediaOrderTest < Minitest::Test
     items = [["blog.md", { "sort_date" => nil }], ["a.md", { "sort_date" => "1997-06-01" }],
              ["b.md", {}], ["c.md", { "sort_date" => "" }], ["d.md", { "sort_date" => "2026-01-01" }]]
     assert_equal %w[d.md a.md b.md blog.md c.md], names(items)
+  end
+
+  def test_an_ongoing_item_is_first_even_with_a_date
+    items = [["a.md", { "sort_date" => "2026-11-20" }], ["blog.md", { "date_display" => "Ongoing" }],
+             ["b.md", {}], ["series.md", { "date_display" => " ongoing ", "sort_date" => "2001-01-01" }]]
+    assert_equal %w[blog.md series.md a.md b.md], names(items)
+  end
+
+  def test_the_filter_reads_ongoing_from_documents
+    docs = [{ "sort_date" => "2026-01-01", "relative_path" => "_media/post.md" },
+            { "date_display" => "Ongoing", "relative_path" => "_media/blog.md" }]
+    assert_equal %w[_media/blog.md _media/post.md], newest_first(docs).map { |d| d["relative_path"] }
   end
 
   def test_the_same_date_is_ordered_by_file_name_every_time
