@@ -167,3 +167,4 @@ iframe{box-sizing:border-box;max-width:100%}iframe[width][height]{height:auto;as
 .sec-grid>*{min-width:0}@media (max-width:900px){.sec-grid{grid-template-columns:minmax(0,1fr)}}
 .media-list li a{box-sizing:border-box;max-width:100%}.index-grid>*,.media-grid>*{min-width:0}@media (max-width:900px){.index-grid{grid-template-columns:minmax(0,1fr)}}
 .sec{overflow-x:clip}
+@media (max-width:760px){.portrait{max-width:100%;display:grid;grid-template-columns:11rem minmax(0,1fr);column-gap:1.1rem;align-items:end}.portrait .disc{display:none}.portrait figcaption{margin-top:0;font-size:1rem}}
