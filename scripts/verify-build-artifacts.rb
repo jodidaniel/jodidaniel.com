@@ -534,9 +534,22 @@ if built_section_ids.empty?
   # pass here imply coverage it doesn't have.
   gate_hidden(failures, "the issue #196 nav-anchor id checks")
 else
+  # Jekyll drops `published: false` documents, so this is what the layout's
+  # site.events holds.
+  shown_events = Dir[File.join(ROOT, "_events", "*.md")].reject do |src|
+    fm = (read(src) || "")[/\A---\s*\n(.*?)\n---/m, 1]
+    data = fm && (YAML.safe_load(fm, permitted_classes: [Date]) rescue nil)
+    data.is_a?(Hash) && data["published"] == false
+  end
   nav_entries.each do |entry|
     anchor = entry.is_a?(Hash) ? entry["anchor"].to_s : ""
     label = entry.is_a?(Hash) ? entry["label"].to_s : ""
+    if anchor == "events" && shown_events.empty?
+      check(failures, "with no events, the built page has no #{label.inspect} nav link (anchor \"events\")") do
+        !home_html_for_nav.include?('href="#events"')
+      end
+      next
+    end
     check(
       failures,
       "About nav entry #{label.inspect} (anchor #{anchor.inspect}) resolves to a built " \
@@ -1240,7 +1253,20 @@ puts "== Upcoming Events (Jodi 2026-08-30 feedback) =="
 # see the comment on `events:` in _config.yml. Front matter is parsed with
 # the `yaml` stdlib (AGENTS.md), never a regex/line-scan.
 events_src = Dir[File.join(ROOT, "_events", "*.md")].sort
-check(failures, "_events/ has entries to check") { !events_src.empty? }
+# An empty _events/ is a real state: finished events move to Writing, talks &
+# press on their own (cms.past_events in _config.yml), so the last one leaving
+# empties the folder. The Events section and its nav link are then not built
+# (the nav check below asserts the link is gone).
+puts "  note _events/ is empty: no upcoming events to check" if events_src.empty?
+# Jekyll drops `published: false` documents, so these are what the layout's
+# site.events holds. With none, the Events section and its nav link are not
+# built, and the checks below that look for them say so instead.
+shown_events_src = events_src.reject do |src|
+  fm = (read(src) || "")[/\A---\s*\n(.*?)\n---/m, 1]
+  data = fm && (YAML.safe_load(fm, permitted_classes: [Date]) rescue nil)
+  data.is_a?(Hash) && data["published"] == false
+end
+no_shown_events = shown_events_src.empty?
 
 EVENT_DATE_RE = /\A\d{4}-\d{2}-\d{2}\z/
 events_by_slug = {}
@@ -1341,6 +1367,11 @@ if home_html_for_events && home_html_for_events.include?('<section id="events"')
     "events appear in the built page in start_date order -- found #{found_order.inspect}, " \
     "expected #{expected_order.inspect}"
   ) { found_order == expected_order }
+elsif no_shown_events
+  puts "  note no shown events: the built page has no Events section to check"
+  check(failures, "with no shown events, the built page has no Events section") do
+    !home_html_for_events.to_s.include?('<section id="events"')
+  end
 else
   # Same conditional posture as the #196 nav-anchor check and the PDF checks
   # above: say out loud that this didn't run, rather than let an unrelated
@@ -1359,8 +1390,9 @@ puts "== Event and media text fields print HTML-escaped =="
 ESCAPED_EVENT_FIELDS = %w[title org location session].freeze
 ESCAPED_MEDIA_FIELDS = %w[title source].freeze
 escape_home_html = read(File.join(SITE, "index.html"))
-if escape_home_html && escape_home_html.include?('<section id="events"')
-  events_src.each do |src|
+if escape_home_html && (escape_home_html.include?('<section id="events"') ||
+                         (no_shown_events && escape_home_html.include?('<section id="media"')))
+  shown_events_src.each do |src|
     slug = File.basename(src, ".md")
     fm = media_front_matter(src) or next
     ESCAPED_EVENT_FIELDS.each do |field|
@@ -1495,7 +1527,11 @@ all_section_ids = home_html_for_ids.to_s.scan(/<section\s+id="([a-z-]+)"/).flatt
 if all_section_ids.empty?
   gate_hidden(failures, "the admin-seam <-> layout section-id cross-check")
 else
-  expected_ids = (all_section_ids - ["about"]).sort
+  # The Events section is not built while there are no shown events, but its
+  # picker option stays: the next event brings the section back.
+  expected_ids = (all_section_ids - ["about"])
+  expected_ids |= ["events"] if no_shown_events
+  expected_ids = expected_ids.sort
   actual_options = anchor_seam_options.sort
   check(
     failures,

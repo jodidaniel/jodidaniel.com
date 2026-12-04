@@ -101,6 +101,8 @@
                     <nav class="intro-nav">
                         <ol>
                         {%- for n in about.nav -%}
+                        {%- comment -%} No events, no Events section: its link would go nowhere. {%- endcomment -%}
+                        {%- if n.anchor == "events" and site.events.size == 0 -%}{%- continue -%}{%- endif -%}
                         <li><a href="#{{ n.anchor | escape }}">{{ n.label | escape }}</a></li>
                         {%- endfor -%}
                         </ol>
@@ -436,6 +438,7 @@
                 {%- if about.nav and about.nav != empty -%}
                 <nav class="rh-nav" id="rh-nav">
                     {%- for n in about.nav -%}
+                    {%- if n.anchor == "events" and site.events.size == 0 -%}{%- continue -%}{%- endif -%}
                     <a href="#{{ n.anchor | escape }}">{{ n.label | escape }}</a>
                     {%- endfor -%}
                 </nav>
