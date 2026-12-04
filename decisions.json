@@ -44,6 +44,17 @@
       },
       "kind": "past_talk",
       "live": true
+    },
+    "fc16e45ebf8f3469": {
+      "decision": "added",
+      "at": "2026-12-04T17:13:17.409Z",
+      "by": "Adam-S-Daniel",
+      "draft": {
+        "number": 659,
+        "branch": "cms/media/health-policy-academy"
+      },
+      "kind": "past_talk",
+      "live": true
     }
   }
 }
