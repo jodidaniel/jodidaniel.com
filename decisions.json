@@ -33,6 +33,17 @@
       },
       "kind": "past_talk",
       "live": true
+    },
+    "ce7af88cab360aea": {
+      "decision": "added",
+      "at": "2026-12-04T17:13:00.088Z",
+      "by": "Adam-S-Daniel",
+      "draft": {
+        "number": 658,
+        "branch": "cms/media/himss-northern-california-presents-patient-safety-legal-risk"
+      },
+      "kind": "past_talk",
+      "live": true
     }
   }
 }
