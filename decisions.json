@@ -1,4 +1,16 @@
 {
   "version": 1,
-  "decisions": {}
+  "decisions": {
+    "36f892a2ad0ceb2d": {
+      "decision": "added",
+      "at": "2026-12-04T17:11:46.918Z",
+      "by": "Adam-S-Daniel",
+      "draft": {
+        "number": 655,
+        "branch": "cms/media/ai-governance-has-to-follow-the-work"
+      },
+      "kind": "press",
+      "live": true
+    }
+  }
 }
