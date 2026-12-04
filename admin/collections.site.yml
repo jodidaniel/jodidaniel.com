@@ -36,13 +36,16 @@
     editor:
       preview: false
     fields:
+      # Show on site switch (Jekyll's own `published` key): off keeps the item
+      # out of `site.accomplishments`, so it is saved here but never rendered.
+      # Every committed item carries the key explicitly, because Decap shows a
+      # MISSING boolean as off and a later save would then silently hide a live
+      # item. FIRST in the form, directly under the status bar whose wording
+      # depends on it (cms-platform#1177); the platform's switch-state-line.js
+      # says its state in words beside it.
+      - { name: published, label: "Show on site", widget: boolean, default: true, hint: "You do not need to touch this to publish. Turn it off only to hide an item without deleting it." }
       - { name: title, label: "Label (bold lead-in)", widget: string }
       - { name: text,  label: "Text", widget: text }
-      # Draft switch (Jekyll's own `published` key): off keeps the item out of
-      # `site.accomplishments`, so it is saved here but never rendered. Every
-      # committed item carries the key explicitly, because Decap shows a MISSING
-      # boolean as off and a later save would then silently hide a live item.
-      - { name: published, label: "Show on site", widget: boolean, default: true, hint: "Leave on to show this item on the site. Turn off to keep it here as a draft that nobody else sees." }
       - { name: weight, label: "Order", widget: number, hint: "A whole number; lower numbers are listed first." }
 
   - name: media
@@ -53,6 +56,11 @@
     editor:
       preview: false
     fields:
+      # Show on site switch: same key, same reasoning and same place (first)
+      # as on accomplishments above. A media item with it off gets no
+      # /media/<slug>/ page and no home-page listing (Jekyll drops
+      # `published: false` documents from the collection).
+      - { name: published, label: "Show on site", widget: boolean, default: true, hint: "You do not need to touch this to publish. Turn it off only to hide an item without deleting it." }
       # Five categories in two groups -- the first two are things she wrote,
       # the last three are things she appeared in or that were written about
       # her. DUAL-MAINTAINED across THREE places: this options list, the
@@ -106,10 +114,6 @@
       # committing. Renaming is the fix at source; an allowlist entry is not,
       # for the reasons the top of `.gitleaks.toml` sets out.
       - $ref: "#/field_library/archived_pdf_fields"
-      # Draft switch: same key, same reasoning as on accomplishments above. A
-      # media item with it off gets no /media/<slug>/ page and no home-page
-      # listing (Jekyll drops `published: false` documents from the collection).
-      - { name: published, label: "Show on site", widget: boolean, default: true, hint: "Leave on to show this item on the site. Turn off to keep it here as a draft that nobody else sees." }
       - { name: weight,   label: "Order within category", widget: number, hint: "A whole number such as 1, 2 or 3; controls sort order. Within its category, the lowest number is listed first, so type 1 to put this item at the top. Give each item in a category its own number to keep the order fixed." }
 
   - name: education
@@ -150,6 +154,10 @@
     editor:
       preview: false
     fields:
+      # Show on site switch: same key, same reasoning and same place (first)
+      # as on accomplishments above. The New mentions page can add an event
+      # kept hidden, so the editor needs this switch to show it.
+      - { name: published,    label: "Show on site", widget: boolean, default: true, hint: "You do not need to touch this to publish. Turn it off only to hide an item without deleting it." }
       - { name: title,        label: "Event name", widget: string }
       - { name: org,          label: "Host organization", widget: string }
       - { name: start_date,   label: "Start date (sets the order)", widget: string, pattern: ['^[0-9]{4}-[0-9]{2}-[0-9]{2}$', 'Use YYYY-MM-DD, e.g. 2026-10-20'], hint: "Year-month-day, e.g. 2026-10-20. This is what orders the list -- earliest first. It is NOT what visitors see; that is the next field." }
@@ -158,10 +166,6 @@
       - { name: location,     label: "Location", widget: string, hint: "City and state, e.g. \"Kansas City, MO\". The venue lives on the event's own site." }
       - { name: session,      label: "Your session", widget: text, required: false, hint: "Optional. The panel or talk you are on, with its own date and time, e.g. \"Panel - Federal and State AI Policies, October 1 at 4:00 PM\". Leave blank if you are attending rather than speaking." }
       - { name: event_url,    label: "Event website", widget: string, required: false, pattern: ["^https?://.*", "Must be a valid http(s) URL"] }
-      # Draft switch: same key, same reasoning as on accomplishments above. The
-      # New mentions page can add an event as a hidden draft, so the editor
-      # needs this switch to show it.
-      - { name: published,    label: "Show on site", widget: boolean, default: true, hint: "Leave on to show this event on the site. Turn off to keep it here as a draft that nobody else sees." }
 
   # ─────────────────────────────────────────────────────────────────────────────────
   # FILE COLLECTIONS: singleton sections (one entry each).
@@ -299,7 +303,7 @@
             fields:
               - { name: image, label: "Link Preview Image", widget: image, required: false, media_library: { config: { multiple: false } }, hint: "The picture shown with a link to this site on LinkedIn, in email and in text messages. Best at 1200 by 630 pixels. It appears only once the full site is showing; while the site says Coming Soon, links show no picture." }
               - { name: image_alt, label: "Link Preview Image Description", widget: string, required: false, hint: "A short description of the picture, read aloud to people who use screen readers." }
-              - { name: alternate_names, label: "Other Names You Publish Under", widget: list, required: false, summary: "{{fields.name}}", hint: "For example, a name with a middle initial. One name per line.", field: { name: name, label: "Name", widget: string } }
+              - { name: alternate_names, label: "Other Names on Your Bylines", widget: list, required: false, summary: "{{fields.name}}", hint: "For example, a name with a middle initial. One name per line.", field: { name: name, label: "Name", widget: string } }
               - { name: profile_links, label: "Other Profile Pages About You", widget: list, required: false, summary: "{{fields.link}}", hint: "Web addresses of your profile pages elsewhere, such as your university page. Each one starts with https://.", field: { name: link, label: "Web Address", widget: string, pattern: ["^https://", "Start with https://"] } }
       - name: not_found
         label: "Page-Not-Found Page"
