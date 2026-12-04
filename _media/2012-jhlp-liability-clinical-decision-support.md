@@ -1,0 +1,8 @@
+---
+published: true
+category: "Articles & Commentary"
+title: "Addressing Liability and Clinical Decision Support: A Federal Government Role"
+sort_date: "2012-06-01"
+source: "Saint Louis University Journal of Health Law & Policy, Vol. 5, Issue 2"
+article_url: "https://scholarship.law.slu.edu/jhlp/vol5/iss2/8"
+---

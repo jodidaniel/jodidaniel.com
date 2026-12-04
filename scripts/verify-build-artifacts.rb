@@ -44,6 +44,7 @@ require_relative "../_plugins/media_order"
 require_relative "person_rules"
 require_relative "a11y_rules"
 require_relative "../_plugins/weight_order"
+require_relative "source_copy_rules"
 # After a11y_rules, which may put the bundle on the load path: a `require "json"` before it
 # activates the default json gem, and `bundler/setup` then dies on the Gemfile.lock pin.
 require "json"
@@ -131,6 +132,22 @@ end
 
 puts(OPEN_PASS ? "#### coming-soon-off pass: site_live forced on in a disposable copy" : "#### committed pass: _site")
 
+# The coming-soon-off pass copies only what git tracks (copy_source_tree), so a
+# file under a source folder that is not yet staged is in this `_site` but not
+# in the copy's, and the two passes would check different sites. Stop first,
+# naming the files, before either pass spends a build on them
+# (scripts/source_copy_rules.rb).
+unless OPEN_PASS
+  untracked_sources = SourceCopyRules.untracked_source_files(REPO_ROOT) || []
+  check(failures, "no untracked files under the site's source folders (the coming-soon-off copy takes only what git tracks)") do
+    untracked_sources.empty?
+  end
+  unless untracked_sources.empty?
+    puts SourceCopyRules.message(untracked_sources)
+    exit 1
+  end
+end
+
 # The site-verify reusable (platform-owned) runs only `jekyll build` and this script, so
 # the unit tests for the rules this script applies run from here (issues #338, #339, #358, #360, and the copy-consistency checks).
 # Committed pass only: the coming-soon-off re-entry would repeat them.
@@ -205,6 +222,12 @@ unless OPEN_PASS
   # The four weight-ordered sections build in a fixed order (_plugins/weight_order.rb).
   weight_order_passed = system(RbConfig.ruby, File.join(__dir__, "test-weight-order.rb"))
   check(failures, "scripts/test-weight-order.rb passes (output above)") { weight_order_passed == true }
+
+  puts "== unit tests: scripts/test-source-copy-rules.rb =="
+  $stdout.flush
+  # The untracked-source check above (scripts/source_copy_rules.rb).
+  source_copy_passed = system(RbConfig.ruby, File.join(__dir__, "test-source-copy-rules.rb"))
+  check(failures, "scripts/test-source-copy-rules.rb passes (output above)") { source_copy_passed == true }
 
   # cms-platform#1179: /admin's position picker never saves a weight another
   # item in the section has, but a hand edit or an agent's commit can. The
@@ -676,15 +699,22 @@ end
 
 # Drafts stay off the page. Meaningful on the coming-soon-off pass, where the
 # home page renders every section; on the committed pass it holds trivially.
-draft_titles = media_drafts.map { |src| (media_front_matter(src) || {})["title"].to_s }
-draft_titles += Dir[File.join(ROOT, "_accomplishments", "*.md")].filter_map do |src|
+# A hidden media item is found by its row id, not its title: two of her talks can
+# share a title, and showing one must not read as the hidden other one leaking.
+home_for_drafts = read(File.join(SITE, "index.html")).to_s
+media_drafts.each do |src|
+  fm = media_front_matter(src) || {}
+  check(failures, "home page does not show the draft _media/#{File.basename(src)}") do
+    !MediaRules.row_rendered?(home_for_drafts, src, fm)
+  end
+end
+draft_titles = Dir[File.join(ROOT, "_accomplishments", "*.md")].filter_map do |src|
   fm = media_front_matter(src)
   fm["title"].to_s if fm && fm["published"] == false
 end
-home_for_drafts = read(File.join(SITE, "index.html")).to_s
 draft_titles.reject(&:empty?).each do |title|
   check(failures, "home page does not show the draft #{title.inspect}") do
-    !home_for_drafts.include?(CGI.escapeHTML(title)) && !home_for_drafts.include?(title)
+    !MediaRules.title_rendered?(home_for_drafts, title)
   end
 end
 
@@ -1148,7 +1178,7 @@ NO_LINK_FIXTURES = [
 # Leg 0: every _media/*.md's `category` is one of the five known values.
 # Parsed with the `yaml` stdlib (AGENTS.md), never a regex/line-scan.
 media_category_by_slug = {}
-media_title_by_slug = {}
+media_src_fm_by_slug = {}
 media_src.each do |src|
   slug = File.basename(src, ".md")
   raw = read(src)
@@ -1157,7 +1187,7 @@ media_src.each do |src|
   fm = {} unless fm.is_a?(Hash)
   category = fm["category"]
   media_category_by_slug[slug] = category
-  media_title_by_slug[slug] = fm["title"].to_s
+  media_src_fm_by_slug[slug] = [src, fm]
   check(failures, "_media/#{slug}.md category #{category.inspect} is one of the five known values") do
     KNOWN_MEDIA_CATEGORIES.include?(category)
   end
@@ -1222,15 +1252,17 @@ if home_html.to_s.include?('<section id="media"')
     !coverage_heading.empty? && home_html.include?(CGI.escapeHTML(coverage_heading))
   end
 
+  # Each item is placed by its own row id, not by where its title first occurs: a
+  # short title can also sit inside a longer one in the other group.
   authored_indices = media_category_by_slug.filter_map do |slug, cat|
     next unless authored_categories.include?(cat)
-    title = media_title_by_slug[slug]
-    home_html.index(title) if title && !title.empty?
+    src, fm = media_src_fm_by_slug[slug]
+    MediaRules.row_index(home_html, src, fm)
   end
   coverage_indices = media_category_by_slug.filter_map do |slug, cat|
     next unless coverage_categories.include?(cat)
-    title = media_title_by_slug[slug]
-    home_html.index(title) if title && !title.empty?
+    src, fm = media_src_fm_by_slug[slug]
+    MediaRules.row_index(home_html, src, fm)
   end
 
   check(failures, "built home page has both authored-group and coverage-group items to order") do

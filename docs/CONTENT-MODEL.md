@@ -595,7 +595,12 @@ that list, and removes the directory when the run ends. A run killed
 mid-build (a `SIGKILL`, or even a `SIGTERM` while Jekyll is still writing its
 cache) can leave a `/tmp/verify-coming-soon-off-*` directory behind; because of the
 allowlist it holds only tracked source, never credentials. A file you have not
-yet `git add`ed is not in the copy.
+yet `git add`ed is not in the copy, so the verifier stops before either pass
+when one sits under a source folder (`_media/`, `_accomplishments/`, `_data/`,
+`_layouts/`, `assets/` and the rest of `SourceCopyRules::SOURCE_DIRS` in
+`scripts/source_copy_rules.rb`), naming the files: staging them is enough.
+Otherwise the committed pass would check the file and the coming-soon-off pass
+would not, and a draft that passed locally could fail in CI.
 
 **The bucket exists and the deploy is wired.**
 `jodidaniel-com-media-archive` is live and verified private (public access
