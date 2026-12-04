@@ -270,7 +270,16 @@ left (`scripts/test-upcoming-events.mjs`, with the date injected). Set
 JavaScript every event still shows.
 
 Hiding is not recording: a talk she gave still belongs under Writing, talks &
-press. To keep one, add it as a "Talks & Panels" entry (event name or her
+press. **Since cms-platform v0.1.201 this happens on its own**: `cms.past_events`
+in `_config.yml` turns on the platform's daily past-events job (part of
+`publish-scheduled-posts.yml`, 9 AM Eastern), which turns each finished event
+into a Talks & Panels item and deletes the event, through an auto-merging
+`cms/events/past-events-<run>` PR. An event with a "Your session" arrives
+shown; one with a blank session arrives HIDDEN, for an editor to switch on
+once she confirms she spoke. An appearance already listed (same link or name,
+dated inside the event) is not added twice. The hand procedure below is the
+record of how it was done before, and still fits an edge case. To keep one by
+hand, add it as a "Talks & Panels" entry (event name or her
 session title, host, month and year, the event page as the link), then delete
 the event entry. UNIFY was moved this way on 2026-10-05 rather than deleted, so
 the panel stays on the record. An event she only attended (blank "Your
