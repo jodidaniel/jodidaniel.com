@@ -676,15 +676,22 @@ end
 
 # Drafts stay off the page. Meaningful on the coming-soon-off pass, where the
 # home page renders every section; on the committed pass it holds trivially.
-draft_titles = media_drafts.map { |src| (media_front_matter(src) || {})["title"].to_s }
-draft_titles += Dir[File.join(ROOT, "_accomplishments", "*.md")].filter_map do |src|
+# A hidden media item is found by its row id, not its title: two of her talks can
+# share a title, and showing one must not read as the hidden other one leaking.
+home_for_drafts = read(File.join(SITE, "index.html")).to_s
+media_drafts.each do |src|
+  fm = media_front_matter(src) || {}
+  check(failures, "home page does not show the draft _media/#{File.basename(src)}") do
+    !MediaRules.row_rendered?(home_for_drafts, src, fm)
+  end
+end
+draft_titles = Dir[File.join(ROOT, "_accomplishments", "*.md")].filter_map do |src|
   fm = media_front_matter(src)
   fm["title"].to_s if fm && fm["published"] == false
 end
-home_for_drafts = read(File.join(SITE, "index.html")).to_s
 draft_titles.reject(&:empty?).each do |title|
   check(failures, "home page does not show the draft #{title.inspect}") do
-    !home_for_drafts.include?(CGI.escapeHTML(title)) && !home_for_drafts.include?(title)
+    !MediaRules.title_rendered?(home_for_drafts, title)
   end
 end
 

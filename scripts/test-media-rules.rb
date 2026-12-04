@@ -147,4 +147,32 @@ class MediaRulesTest < Minitest::Test
       refute File.exist?(MediaRules.page_path(site, EM_DASH_FILE))
     end
   end
+
+  # --- a hidden media item is found by its row id, so a shared title is not a leak ---
+
+  def test_item_slug_follows_jekyll_populate_title
+    assert_equal "2005-ahla-teleconference", MediaRules.item_slug("/repo/_media/2005-ahla-teleconference.md")
+    assert_equal "talk", MediaRules.item_slug("/repo/_media/2005-02-01-talk.md"), "a dated name loses its date"
+    assert_equal "a.b", MediaRules.item_slug("/repo/_media/a.b...md")
+    assert_equal "Custom", MediaRules.item_slug("/repo/_media/x.md", { "slug" => "Custom" })
+  end
+
+  def test_row_rendered_tells_apart_two_items_with_one_title
+    html = %(<li id="media-2005-ahla-annual"><span class="m-title">Interoperable Electronic Health Records</span></li>)
+    assert MediaRules.row_rendered?(html, "/repo/_media/2005-ahla-annual.md")
+    refute MediaRules.row_rendered?(html, "/repo/_media/2005-ahla-teleconference.md"), "same title, different file"
+    assert MediaRules.row_rendered?(%(<li id="media-a&amp;b">), "/repo/_media/a&b.md"), "escaped as Liquid writes it"
+  end
+
+  # --- a hidden item's title is matched as a whole rendered title, not a substring ---
+
+  def test_title_rendered_matches_whole_title_element_only
+    html = %(<li><span class="m-title">HIPAA Privacy Regulations: 2002 Modifications</span></li>) +
+           %(<h3>Health IT &amp; Privacy</h3><span class="m-title">It&#39;s &quot;Here&quot;</span>)
+    assert MediaRules.title_rendered?(html, "HIPAA Privacy Regulations: 2002 Modifications")
+    refute MediaRules.title_rendered?(html, "HIPAA Privacy Regulations"), "a shown title that merely contains a hidden one is not the hidden one"
+    assert MediaRules.title_rendered?(html, "Health IT & Privacy"), "escaped ampersand"
+    assert MediaRules.title_rendered?(html, %(It's "Here")), "escaped quotes, as Liquid's escape writes them"
+    refute MediaRules.title_rendered?(html, "")
+  end
 end
