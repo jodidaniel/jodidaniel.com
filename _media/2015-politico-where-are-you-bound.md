@@ -1,0 +1,8 @@
+---
+published: false
+category: "Podcasts & Interviews"
+title: "Jodi Daniel, where are you bound?"
+sort_date: "2015-09-22"
+source: "POLITICO Pro Morning eHealth"
+article_url: "https://www.politicopro.com/tipsheets/morning-ehealth/2015/09/politicos-morning-ehealth-013776"
+---
