@@ -121,6 +121,17 @@
       },
       "kind": "past_talk",
       "live": true
+    },
+    "278b59b2847a5fe0": {
+      "decision": "added",
+      "at": "2026-12-04T17:19:44.313Z",
+      "by": "Adam-S-Daniel",
+      "draft": {
+        "number": 665,
+        "branch": "cms/media/the-virtual-forty-third-national-hipaa-summit"
+      },
+      "kind": "past_talk",
+      "live": true
     }
   }
 }
