@@ -169,8 +169,9 @@ and renaming one is not needed (for media, the file name is the live
 
 ### Writing, talks & press is ordered by date (cms-platform#1178)
 
-Media joins events as date-ordered. Each category lists **newest `sort_date`
-first, undated last, and ties by file name (A to Z)**, through the
+Media joins events as date-ordered. Each category lists **anything
+"Ongoing" first, then newest `sort_date` first, other undated items last, and
+ties by file name (A to Z)**, through the
 `newest_first` filter in `_plugins/media_order.rb` (`ruby
 scripts/test-media-order.rb`). Liquid's own `sort` does not promise to keep
 equal items in place, which is why it is a plugin. There is no order number,
@@ -185,7 +186,9 @@ added, and two adds in one category cannot collide.
   build. (Unlike `start_date`, a string widget would need the owner to type
   the date; the picker is the point.)
 - **Only something ongoing has no date** (the Data Advisor blog, "Ongoing"),
-  and it is listed last. `scripts/test-content-copy.rb` fails on any other
+  and it is listed **first**, so the blog as a whole sits above its own posts
+  (Adam, 2026-12-04). The ongoing test reads `date_display`, so it holds even
+  if a date is also set. `scripts/test-content-copy.rb` fails on any other
   undated item.
 - **`date_display` is an optional override**, labeled "Show the date as".
   Blank prints the month and year of `sort_date` (the `media_when` filter);

@@ -88,8 +88,8 @@
       # last, ties by file name (_plugins/media_order.rb, cms-platform#1178).
       # NOT `date`: Jekyll gives that key its own meaning on a document. Saved
       # as "YYYY-MM-DD"; the build accepts it quoted or not.
-      - { name: sort_date, label: "Date", widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, required: false, hint: "The newest item is listed first in its category. Leave blank only for something ongoing, which is listed last." }
-      - { name: date_display, label: "Show the date as", widget: string, required: false, hint: "Leave blank to show the month and year. Type your own text for something like \"2018\"." }
+      - { name: sort_date, label: "Date", widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, required: false, hint: "The newest item is listed first in its category. Leave blank only for something ongoing, such as a blog, and type \"Ongoing\" below: it is then listed above everything else in its category." }
+      - { name: date_display, label: "Show the date as", widget: string, required: false, hint: "Leave blank to show the month and year. Type your own text for something like \"2018\", or \"Ongoing\" for a blog or series." }
       - { name: source,   label: "Source", widget: string }
       # NOT `url`. A front-matter key named `url` is unreachable from Liquid:
       # Jekyll's DocumentDrop defines `url` (the document's OWN address) and it

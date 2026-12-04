@@ -281,9 +281,9 @@
         {%- assign media_authored_cats = "Articles & Commentary|Briefs, Testimony & Reports" | split: "|" -%}
         {%- assign media_coverage_cats = "Talks & Panels|Podcasts & Interviews|Press Coverage" | split: "|" -%}
         {%- comment -%}
-          Each category lists newest date first, undated last, ties by file
-          name: the `newest_first` filter in _plugins/media_order.rb, not a
-          typed number (cms-platform#1178).
+          Each category lists "Ongoing" first, then newest date first, undated
+          last, ties by file name: the `newest_first` filter in
+          _plugins/media_order.rb, not a typed number (cms-platform#1178).
         {%- endcomment -%}
         {%- assign all_media_sorted = site.media -%}
         {%- if all_media_sorted and all_media_sorted != empty -%}
