@@ -52,7 +52,7 @@ h3{font-family:var(--head-font);font-weight:700;font-size:1.15rem;line-height:1.
 
 .accomplishments-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem 3rem}
 .accomplishments-list li:first-child{grid-column:1/-1}
-.accomplishments-list li:first-child h3{font-size:clamp(2rem,4.4vw,3.4rem);line-height:1.05}
+
 .accomplishments-list li:first-child p{font-size:1.15rem;max-width:44ch;margin-top:.6rem}
 .accomplishments-list p{margin-top:.35rem;color:var(--muted)}
 
@@ -142,7 +142,7 @@ h3{font-weight:750;letter-spacing:-.01em}
 .period.is-current{color:var(--ink)}
 .sec-ink{background:var(--ink);color:#fff}
 .sec-ink p{color:#b4c4bf!important}
-.accomplishments-list li:first-child h3{font-size:clamp(2.6rem,6.5vw,5.2rem);letter-spacing:-.045em;font-weight:900;font-stretch:108%}
+
 .media-list li a{position:relative;transition:padding-left .2s ease,background .2s}
 .media-list li a::before{content:'';position:absolute;left:.5rem;top:1.25rem;width:.5rem;height:.5rem;border-radius:50%;background:var(--dot);transform:scale(0);transition:transform .2s cubic-bezier(.3,1.8,.5,1)}
 .media-list li a:hover{padding-left:1.6rem;background:none}
@@ -162,3 +162,4 @@ h3{font-weight:750;letter-spacing:-.01em}
 @media (max-width:760px){.portrait{max-width:11rem}}
 .running-row{overflow:hidden}.rh-nav{overflow-x:auto;white-space:nowrap;min-width:0}
 iframe{box-sizing:border-box;max-width:100%}iframe[width][height]{height:auto;aspect-ratio:16/9}table:not([class]){display:block;max-width:100%;overflow-x:auto}
+.accomplishments-list li h3::before{content:"";display:inline-block;width:.45em;height:.45em;border-radius:50%;background:var(--dot);margin-right:.5em;vertical-align:.12em}
