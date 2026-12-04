@@ -1,32 +1,4 @@
 {
   "version": 1,
-  "decisions": {
-    "8c22bf569a5d32e3": {
-      "decision": "added",
-      "at": "2026-11-24T04:31:58.402Z",
-      "by": "Adam-S-Daniel",
-      "draft": {
-        "number": 572,
-        "branch": "cms/media/1-2026-sau-at-aua"
-      }
-    },
-    "36f892a2ad0ceb2d": {
-      "decision": "added",
-      "at": "2026-12-04T00:35:05.521Z",
-      "by": "Adam-S-Daniel",
-      "draft": {
-        "number": 634,
-        "branch": "cms/media/1-ai-governance-has-to-follow-the-work"
-      }
-    },
-    "7ea1ef7b165594bb": {
-      "decision": "added",
-      "at": "2026-12-04T00:35:48.186Z",
-      "by": "Adam-S-Daniel",
-      "draft": {
-        "number": 635,
-        "branch": "cms/media/1-ocr-finalizes-long-awaited-hipaa-privacy-rule-changes"
-      }
-    }
-  }
+  "decisions": {}
 }
