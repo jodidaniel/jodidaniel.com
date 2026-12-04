@@ -1,6 +1,7 @@
 {%- comment -%}
-  A media item's own page (/media/<slug>/), the target of every home-page
-  media link: Jekyll's DocumentDrop shadows a front-matter `url`, so the
+  A media item's own page (/media/<slug>/). The home page links here only for
+  an item with a published PDF; other rows link straight to `article_url`, or
+  are plain text when it is blank (_layouts/home.html). Jekyll's DocumentDrop shadows a front-matter `url`, so the
   outbound link is `article_url`, shown here with the archived PDF when
   `pdf_public` allows it (docs/CONTENT-MODEL.md, "Archived PDFs").
   `site_live` switches it like home.html: in coming-soon mode, only the coming-soon shell

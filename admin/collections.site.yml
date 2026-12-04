@@ -88,14 +88,17 @@
       # last, ties by file name (_plugins/media_order.rb, cms-platform#1178).
       # NOT `date`: Jekyll gives that key its own meaning on a document. Saved
       # as "YYYY-MM-DD"; the build accepts it quoted or not.
-      - { name: sort_date, label: "Date", widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, required: false, hint: "The newest item is listed first in its category. Leave blank only for something ongoing, which is listed last." }
-      - { name: date_display, label: "Show the date as", widget: string, required: false, hint: "Leave blank to show the month and year. Type your own text for something like \"2018\"." }
+      - { name: sort_date, label: "Date", widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, required: false, hint: "The newest item is listed first in its category. Leave blank only for something ongoing, such as a blog, and type \"Ongoing\" below: it is then listed above everything else in its category." }
+      - { name: date_display, label: "Show the date as", widget: string, required: false, hint: "Leave blank to show the month and year. Type your own text for something like \"2018\", or \"Ongoing\" for a blog or series." }
       - { name: source,   label: "Source", widget: string }
       # NOT `url`. A front-matter key named `url` is unreachable from Liquid:
       # Jekyll's DocumentDrop defines `url` (the document's OWN address) and it
       # shadows the front-matter value, so {{ item.url }} renders /media/<slug>/
       # instead of the article link. See docs/CONTENT-MODEL.md.
-      - { name: article_url, label: "Article URL", widget: string, pattern: ["^https?://.*", "Must be a valid http(s) URL"] }
+      # Optional: a talk can have no page of its own. Blank renders the row as
+      # plain text (_layouts/home.html); Decap writes no key for a blank field
+      # and checks the pattern only when something is typed.
+      - { name: article_url, label: "Article URL", widget: string, required: false, pattern: ["^https?://.*", "Must be a valid http(s) URL"], hint: "The web page visitors go to from this item. Leave blank when there is none, such as a talk with no event page: the item then shows as plain text, not a link." }
       - { name: link_label, label: "Link Button Label", widget: string, required: false, hint: "Optional. Leave blank and a sensible label is picked automatically from Category (e.g. \"Read the brief\" for Briefs, Testimony & Reports,\"Listen to the episode\" for Podcasts & Interviews). Set this only to override that default for an unusual item." }
       # ARCHIVED PDF -- three fields, and the split is the whole point.
       #

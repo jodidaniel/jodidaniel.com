@@ -7,8 +7,10 @@
 #   {{ item | media_when }}   the date as the page shows it
 #
 # The rule, in full:
-#   * newest `sort_date` first;
-#   * an item with no date (the Data Advisor blog, "Ongoing") is listed last;
+#   * anything "Ongoing" (`date_display`, such as the Data Advisor blog as a
+#     whole) is listed first, so a standing series sits above its own posts;
+#   * then newest `sort_date` first;
+#   * any other item with no date is listed last;
 #   * items with the same date, or with no date, are listed by file name, A
 #     to Z, so the order is the same on every build. Liquid's own `sort` does
 #     not promise to keep equal items in place, which is why this is a plugin.
@@ -40,12 +42,18 @@ module JodiMediaOrder
     nil
   end
 
+  # True when the owner typed "Ongoing" as the date to show.
+  def self.ongoing?(data)
+    data["date_display"].to_s.strip.casecmp?("Ongoing")
+  end
+
   # `items` are [file name, front matter, ...] arrays; returns them in page
   # order. Extra elements ride along untouched.
   def self.order(items)
     items.sort_by do |name, data|
       day = date_of(data)
-      [day ? 0 : 1, day ? -day.jd : 0, name.to_s]
+      rank = if ongoing?(data) then 0 elsif day then 1 else 2 end
+      [rank, rank == 1 ? -day.jd : 0, name.to_s]
     end
   end
 

@@ -99,7 +99,7 @@ class ContentCopyTest < Minitest::Test
     end
   end
 
-  # Only something ongoing has no date, and it is listed last in its category.
+  # Only something ongoing has no date, and it is listed first in its category.
   def test_only_ongoing_items_have_no_date
     item_files("_media").each do |path|
       fm = self.class.front_matter(path)

@@ -72,7 +72,8 @@ collections:
   experience: { output: false }
   accomplishments: { output: false }
   # media is the ONE exception to output:false. Each item gets its own page at
-  # /media/<slug>/, which is what the home page's media list links to, and which
+  # /media/<slug>/, which the home page's media list links to only for an item
+  # with a published PDF (other rows link straight to article_url), and which
   # carries the optional archived PDF next to the outbound Article URL. It has to
   # be a real page: Jekyll's DocumentDrop defines `url` (the document's OWN
   # address), so a front-matter `url:` is shadowed and {{ item.url }} always
@@ -80,7 +81,7 @@ collections:
   # every media link 404'd. The article link lives in `article_url` instead.
   # sitemap:false below (not coming-soon mode) keeps these thin link-out pages out of
   # sitemap.xml — including their title-derived slugs while site_live is false.
-  # They stay crawlable via the home page's links once the site is live.
+  # Only public-PDF items are linked from the home page once the site is live.
   media: { output: true, permalink: /media/:slug/ }
   education: { output: false }
   # Jodi's 2026-08-30 feedback item 3: Upcoming Events. Unlike every sibling
