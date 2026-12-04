@@ -44,6 +44,7 @@ require_relative "../_plugins/media_order"
 require_relative "person_rules"
 require_relative "a11y_rules"
 require_relative "../_plugins/weight_order"
+require_relative "source_copy_rules"
 # After a11y_rules, which may put the bundle on the load path: a `require "json"` before it
 # activates the default json gem, and `bundler/setup` then dies on the Gemfile.lock pin.
 require "json"
@@ -131,6 +132,22 @@ end
 
 puts(OPEN_PASS ? "#### coming-soon-off pass: site_live forced on in a disposable copy" : "#### committed pass: _site")
 
+# The coming-soon-off pass copies only what git tracks (copy_source_tree), so a
+# file under a source folder that is not yet staged is in this `_site` but not
+# in the copy's, and the two passes would check different sites. Stop first,
+# naming the files, before either pass spends a build on them
+# (scripts/source_copy_rules.rb).
+unless OPEN_PASS
+  untracked_sources = SourceCopyRules.untracked_source_files(REPO_ROOT) || []
+  check(failures, "no untracked files under the site's source folders (the coming-soon-off copy takes only what git tracks)") do
+    untracked_sources.empty?
+  end
+  unless untracked_sources.empty?
+    puts SourceCopyRules.message(untracked_sources)
+    exit 1
+  end
+end
+
 # The site-verify reusable (platform-owned) runs only `jekyll build` and this script, so
 # the unit tests for the rules this script applies run from here (issues #338, #339, #358, #360, and the copy-consistency checks).
 # Committed pass only: the coming-soon-off re-entry would repeat them.
@@ -205,6 +222,12 @@ unless OPEN_PASS
   # The four weight-ordered sections build in a fixed order (_plugins/weight_order.rb).
   weight_order_passed = system(RbConfig.ruby, File.join(__dir__, "test-weight-order.rb"))
   check(failures, "scripts/test-weight-order.rb passes (output above)") { weight_order_passed == true }
+
+  puts "== unit tests: scripts/test-source-copy-rules.rb =="
+  $stdout.flush
+  # The untracked-source check above (scripts/source_copy_rules.rb).
+  source_copy_passed = system(RbConfig.ruby, File.join(__dir__, "test-source-copy-rules.rb"))
+  check(failures, "scripts/test-source-copy-rules.rb passes (output above)") { source_copy_passed == true }
 
   # cms-platform#1179: /admin's position picker never saves a weight another
   # item in the section has, but a hand edit or an agent's commit can. The
