@@ -66,6 +66,17 @@
       },
       "kind": "authored_article",
       "live": true
+    },
+    "2e978f3e5b695a1f": {
+      "decision": "added",
+      "at": "2026-12-04T17:13:46.107Z",
+      "by": "Adam-S-Daniel",
+      "draft": {
+        "number": 649,
+        "branch": "cms/media/legal-framework-for-ai-in-mental-healthcare"
+      },
+      "kind": "authored_article",
+      "live": true
     }
   }
 }
