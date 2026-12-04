@@ -40,6 +40,7 @@ require "fileutils"
 require "rbconfig"
 require "tmpdir"
 require_relative "media_rules"
+require_relative "../_plugins/media_order"
 require_relative "person_rules"
 require_relative "a11y_rules"
 # After a11y_rules, which may put the bundle on the load path: a `require "json"` before it
@@ -176,6 +177,10 @@ unless OPEN_PASS
   $stdout.flush
   upcoming_events_passed = system("node", "--test", File.join(__dir__, "test-upcoming-events.mjs"))
   check(failures, "scripts/test-upcoming-events.mjs passes (output above)") { upcoming_events_passed == true }
+
+  puts "== unit tests: scripts/test-media-order.rb =="
+  media_order_passed = system(RbConfig.ruby, File.join(__dir__, "test-media-order.rb"))
+  check(failures, "scripts/test-media-order.rb passes (output above)") { media_order_passed == true }
 
   puts "== unit tests: scripts/test-photo-shape.rb =="
   $stdout.flush
@@ -431,10 +436,9 @@ puts "== media date_display: a real date field, not baked into source =="
 undated_media = []
 media_src.each do |src|
   slug = File.basename(src, ".md")
-  raw = read(src)
-  fm_match = raw && raw.match(/\A---\s*\n(.*?)\n---\s*\n?/m)
-  fm = fm_match && YAML.safe_load(fm_match[1])
-  fm = {} unless fm.is_a?(Hash)
+  # The date picker saves `sort_date` unquoted, which YAML reads as a Date,
+  # so the parse permits Date (media_front_matter).
+  fm = media_front_matter(src) || {}
 
   date_display = MediaRules.optional_text(fm, "date_display")
   unless date_display.empty?
@@ -449,19 +453,32 @@ media_src.each do |src|
     !source.match?(/\d{4}/)
   end
 
-  # "Lacks a month" = empty, or a bare year with no month. "Ongoing" is a
-  # deliberate final answer (2-data-advisor-blog.md's ongoing blog), not a
-  # gap waiting on the owner, so it is NOT flagged here.
-  undated_media << slug if date_display.empty? || date_display.match?(/\A\d{4}\z/)
+  # No date = listed last. "Ongoing" is a deliberate final answer
+  # (2-data-advisor-blog.md's ongoing blog), not a gap waiting on the owner,
+  # so it is NOT flagged here.
+  undated_media << slug if MediaRules.sort_date(fm).nil? && date_display != "Ongoing"
 end
 
 if undated_media.empty?
-  puts "  ok   every media item's date_display has a month (or is \"Ongoing\")"
+  puts "  ok   every media item has a date (or is \"Ongoing\")"
 else
-  puts "  note #{undated_media.length} media item(s) still need a month added to date_display " \
-       "(empty or bare-year today) -- not a failure, closes itself when the owner fills them in " \
-       "from /admin:"
+  puts "  note #{undated_media.length} media item(s) have no date, so they are listed last in their " \
+       "category -- not a failure, closes itself when the owner picks a date in /admin:"
   undated_media.sort.each { |slug| puts "       - #{slug}" }
+end
+
+puts "== media order: the date decides, not a typed number (cms-platform#1178) =="
+# Every item, drafts included: `sort_date` is blank or a real day, written as
+# "YYYY-MM-DD" (the search and hand edits quote it; the date picker saves it
+# unquoted, which YAML reads as a Date -- both mean the same day, and
+# _plugins/media_order.rb accepts both). No item carries the retired `weight`.
+media_src_all.each do |src|
+  slug = File.basename(src, ".md")
+  fm = media_front_matter(src) || {}
+  check(failures, "_media/#{slug}.md sort_date #{fm["sort_date"].inspect} is blank or a real YYYY-MM-DD date") do
+    MediaRules.sort_date_problem(fm).nil?
+  end
+  check(failures, "_media/#{slug}.md has no `weight` (the date orders media now)") { !fm.key?("weight") }
 end
 
 puts "== issue #196: About nav anchors must resolve to a real section id =="
@@ -530,6 +547,13 @@ media_seam = seam_yaml.is_a?(Array) ? seam_yaml.find { |c| c.is_a?(Hash) && c["n
 check(failures, "admin seam parses as YAML and has a `media` collection") { !media_seam.nil? }
 media_seam_fields = (media_seam && media_seam["fields"]).to_a.each_with_object({}) do |f, h|
   h[f["name"]] = f if f.is_a?(Hash)
+end
+
+# cms-platform#1178: the date orders media; there is no number to keep unique.
+check(failures, "admin seam's media editor has a Date picker and no order number") do
+  f = media_seam_fields["sort_date"]
+  !f.nil? && f["widget"] == "datetime" && f["time_format"] == false && f["format"] == "YYYY-MM-DD" &&
+    !media_seam_fields.key?("weight")
 end
 
 # Shared platform fields are `$ref` nodes in the site-owned seam, so their
@@ -633,6 +657,22 @@ end
 home_media_links.each do |href|
   check(failures, "home page link #{href} resolves in _site") do
     File.exist?(File.join(SITE, href.sub(%r{\A/}, ""), "index.html"))
+  end
+end
+
+# cms-platform#1178: each category is listed newest date first, undated last,
+# ties by file name -- the order _plugins/media_order.rb promises, read back
+# from the built page (each item's link, in page order). On the coming-soon-off
+# pass the verifier's PDF fixtures share one date, so this also pins that
+# items with the same date come out in file-name order.
+if OPEN_PASS
+  media_src.map { |src| [File.basename(src), media_front_matter(src) || {}, src] }
+           .group_by { |_, fm, _| fm["category"] }.each do |category, items|
+    expected = JodiMediaOrder.order(items).map { |_, fm, src| "/media/#{MediaRules.page_slug(src, fm)}/" }
+    found = expected.select { |href| home_html.to_s.include?(%(href="#{href}")) }
+                    .sort_by { |href| home_html.to_s.index(%(href="#{href}")) }
+    check(failures, "#{category}: built page lists items newest date first, undated last, ties by file name " \
+                    "-- found #{found.inspect}, expected #{expected.inspect}") { found == expected }
   end
 end
 
@@ -1821,11 +1861,12 @@ def write_pdf_fixtures(media_dir)
       "category" => "Press Coverage",
       "title" => "Verifier fixture #{slug.delete_prefix(PDF_FIXTURE_PREFIX)}",
       "source" => "Synthetic entry",
-      "date_display" => "October 2026",
+      # One shared date, so the built-order check also pins that items with
+      # the same date are listed by file name (cms-platform#1178).
+      "sort_date" => "2026-10-01",
       "article_url" => "https://example.com/#{slug}",
       "pdf_archive_file" => key,
       "pdf_public" => pdf_public,
-      "weight" => 999,
     }
     File.write(File.join(media_dir, "#{slug}.md"), "#{YAML.dump(front_matter)}---\n", encoding: "utf-8")
   end

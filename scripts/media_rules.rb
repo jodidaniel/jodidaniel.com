@@ -4,6 +4,8 @@
 # file of their own so scripts/test-media-rules.rb can test them without a Jekyll build.
 # `scripts/` is excluded from the Jekyll build (_config.yml), so this is never published.
 
+require_relative "../_plugins/media_order"
+
 module MediaRules
   # Month YYYY, a bare year, or "Ongoing" -- the shapes the owner may type in /admin.
   DATE_DISPLAY_RE = /\A(Ongoing|(January|February|March|April|May|June|July|August|September|October|November|December) \d{4}|\d{4})\z/
@@ -26,6 +28,21 @@ module MediaRules
     return nil if value.empty? || value.match?(DATE_DISPLAY_RE)
 
     "date_display #{value.inspect} is not Month YYYY, a bare year, or \"Ongoing\""
+  end
+
+  # `sort_date` as a Date, or nil when blank. Quoted "YYYY-MM-DD" (the search,
+  # hand edits) and the date picker's unquoted form (YAML reads it as a Date)
+  # mean the same day; _plugins/media_order.rb orders by it (cms-platform#1178).
+  def sort_date(front_matter)
+    JodiMediaOrder.date_of(front_matter)
+  end
+
+  # nil when `sort_date` is blank or a real day, else a short reason.
+  def sort_date_problem(front_matter)
+    value = front_matter["sort_date"]
+    return nil if value.nil? || value == "" || sort_date(front_matter)
+
+    "sort_date #{value.inspect} is not a real YYYY-MM-DD date"
   end
 
   # The `:slug` Jekyll puts in `/media/:slug/` for a `_media/<name>.md` file. Uses Jekyll's

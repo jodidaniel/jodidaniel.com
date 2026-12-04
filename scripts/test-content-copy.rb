@@ -10,7 +10,7 @@
 #   * "D.C." with periods, matching "U.S.", "J.D.", "M.P.H.", "B.A." elsewhere in the copy.
 #   * Year ranges and "Present" use an en dash, no spaces ("2015–2025"), not a hyphen.
 #   * Titles read "Must Be", not "Must be", in title case.
-#   * Each Writing/Talks/Press category lists newest first (lowest `weight` = newest).
+#   * Each Writing/Talks/Press item has a real date (or is "Ongoing"), which orders its category.
 #
 # `_events/` is deliberately NOT scanned: events are ordered by `start_date`, and their
 # copy is owned by the past-events work.
@@ -18,6 +18,7 @@
 require "minitest/autorun"
 require "yaml"
 require "date"
+require_relative "../_plugins/media_order"
 
 class ContentCopyTest < Minitest::Test
   ROOT = File.expand_path("..", __dir__)
@@ -75,32 +76,36 @@ class ContentCopyTest < Minitest::Test
     assert_empty bad.map(&:first), 'title case is "Must Be"'
   end
 
-  # "April 2025" -> [2025, 4]; "2024" -> [2024, nil]; blank or "Ongoing" -> nil (not comparable).
-  def sort_key(date_display)
-    s = date_display.to_s.strip
-    return [Regexp.last_match(1).to_i, nil] if s =~ /\A(\d{4})\z/
+  # cms-platform#1178: the date orders each Writing/Talks/Press category, so
+  # there is no number to keep in step. Every item, drafts included, has a real
+  # date or none; a typed "Show the date as" that names a month and year agrees
+  # with the date, so the page never shows one date and sorts by another.
+  def test_media_dates_are_real_and_agree_with_the_shown_date
+    item_files("_media").each do |path|
+      name = File.basename(path)
+      fm = self.class.front_matter(path)
+      refute fm.key?("weight"), "#{name} still has a weight; the date orders media now"
+      value = fm["sort_date"]
+      next if value.nil? || value == ""
 
-    m = s.match(/\A(#{MONTHS.join('|')}) (\d{4})\z/)
-    m ? [m[2].to_i, MONTHS.index(m[1]) + 1] : nil
-  end
-
-  # True when `a` is strictly older than `b`; a bare year is only compared on the year.
-  def older?(a, b)
-    return a[0] < b[0] if a[0] != b[0]
-    return false if a[1].nil? || b[1].nil?
-
-    a[1] < b[1]
-  end
-
-  def test_media_lists_newest_first_within_each_category
-    items = item_files("_media").map { |p| [File.basename(p), self.class.front_matter(p)] }
-    items.group_by { |_, fm| fm["category"] }.each do |category, group|
-      dated = group.sort_by { |_, fm| fm["weight"] }
-                   .map { |name, fm| [name, sort_key(fm["date_display"])] }
-                   .reject { |_, key| key.nil? }
-      dated.each_cons(2) do |(name_a, a), (name_b, b)|
-        refute older?(a, b), "#{category}: #{name_a} (#{a.inspect}) is listed before the newer #{name_b} (#{b.inspect})"
+      day = JodiMediaOrder.date_of(fm)
+      refute_nil day, "#{name} sort_date #{value.inspect} is not a real YYYY-MM-DD date"
+      shown = fm["date_display"].to_s
+      if (m = shown.match(/\A(#{MONTHS.join('|')}) (\d{4})\z/))
+        assert_equal [m[2].to_i, MONTHS.index(m[1]) + 1], [day.year, day.month], "#{name}: #{shown.inspect} vs #{value}"
+      elsif shown.match?(/\A\d{4}\z/)
+        assert_equal shown.to_i, day.year, "#{name}: #{shown.inspect} vs #{value}"
       end
+    end
+  end
+
+  # Only something ongoing has no date, and it is listed last in its category.
+  def test_only_ongoing_items_have_no_date
+    item_files("_media").each do |path|
+      fm = self.class.front_matter(path)
+      next if JodiMediaOrder.date_of(fm)
+
+      assert_equal "Ongoing", fm["date_display"].to_s, "#{File.basename(path)} has no date; pick one in /admin"
     end
   end
 end

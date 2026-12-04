@@ -1,5 +1,6 @@
   # ─────────────────────────────────────────────────────────────────────────────────
-  # FOLDER COLLECTIONS: repeating items with automatic ordering via `weight` field.
+  # FOLDER COLLECTIONS: repeating items ordered by a `weight` field (events by
+  # `start_date`, media by `sort_date`).
   # ─────────────────────────────────────────────────────────────────────────────────
 
   - name: expertise
@@ -49,7 +50,10 @@
     label: "Writing, talks & press"
     folder: "_media"
     create: true
-    slug: "{{weight}}-{{slug}}"
+    # No number prefix: the date decides the order (cms-platform#1178).
+    # Existing files keep their old prefix, since the file name is the live
+    # /media/<slug>/ address.
+    slug: "{{slug}}"
     editor:
       preview: false
     fields:
@@ -64,8 +68,13 @@
       # with no build error. See docs/CONTENT-MODEL.md.
       - { name: category, label: "Category", widget: select, options: ["Articles & Commentary", "Briefs, Testimony & Reports", "Talks & Panels", "Podcasts & Interviews", "Press Coverage"], hint: "The first two (Articles & Commentary; Briefs, Testimony & Reports) are things you wrote. The last three (Talks & Panels; Podcasts & Interviews; Press Coverage) are things you appeared in, or that someone else wrote about you." }
       - { name: title,    label: "Title", widget: string }
+      # The date decides the order: newest first in its category, undated
+      # last, ties by file name (_plugins/media_order.rb, cms-platform#1178).
+      # NOT `date`: Jekyll gives that key its own meaning on a document. Saved
+      # as "YYYY-MM-DD"; the build accepts it quoted or not.
+      - { name: sort_date, label: "Date", widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, required: false, hint: "The newest item is listed first in its category. Leave blank only for something ongoing, which is listed last." }
+      - { name: date_display, label: "Show the date as", widget: string, required: false, hint: "Leave blank to show the month and year. Type your own text for something like \"2018\"." }
       - { name: source,   label: "Source", widget: string }
-      - { name: date_display, label: "When (month and year)", widget: string, required: false, hint: "Month and year as you want it to read, e.g. \"April 2025\". Leave blank only if the item genuinely has no single date." }
       # NOT `url`. A front-matter key named `url` is unreachable from Liquid:
       # Jekyll's DocumentDrop defines `url` (the document's OWN address) and it
       # shadows the front-matter value, so {{ item.url }} renders /media/<slug>/
@@ -110,7 +119,6 @@
       # media item with it off gets no /media/<slug>/ page and no home-page
       # listing (Jekyll drops `published: false` documents from the collection).
       - { name: published, label: "Show on site", widget: boolean, default: true, hint: "Leave on to show this item on the site. Turn off to keep it here as a draft that nobody else sees." }
-      - { name: weight,   label: "Order within category", widget: number, hint: "A whole number such as 1, 2 or 3; controls sort order. Within its category, the lowest number is listed first, so type 1 to put this item at the top. Give each item in a category its own number to keep the order fixed." }
 
   - name: education
     label: "Education"

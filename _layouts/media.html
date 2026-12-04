@@ -21,7 +21,9 @@
     {%- endcomment -%}
     {%- assign media_desc = page.title -%}
     {%- if page.source and page.source != "" -%}{%- assign media_desc = media_desc | append: " — " | append: page.source -%}{%- endif -%}
-    {%- if page.date_display and page.date_display != "" -%}{%- assign media_desc = media_desc | append: ", " | append: page.date_display -%}{%- endif -%}
+    {%- comment -%} The typed date, else the month and year of the item's date (_plugins/media_order.rb). {%- endcomment -%}
+    {%- assign media_when = page | media_when -%}
+    {%- if media_when != "" -%}{%- assign media_desc = media_desc | append: ", " | append: media_when -%}{%- endif -%}
     {%- comment -%}
       smartify (smart quotes) returns entity-escaped text: HTML spots use
       `escape_once`; plain-text spots decode the entities, `&amp;` last.
@@ -97,7 +99,7 @@
             {%- endif -%}
             <h1><span class="mark">{{ page.title | escape }}</span></h1>
             {%- if page.source and page.source != "" -%}
-            <p class="media-detail__source"><span class="md-source">{{ page.source | escape }}</span>{%- if page.date_display and page.date_display != "" %} <span class="md-date">{{ page.date_display | escape }}</span>{% endif %}</p>
+            <p class="media-detail__source"><span class="md-source">{{ page.source | escape }}</span>{%- if media_when != "" %} <span class="md-date">{{ media_when | escape }}</span>{% endif %}</p>
             {%- endif -%}
 
             {%- comment -%}

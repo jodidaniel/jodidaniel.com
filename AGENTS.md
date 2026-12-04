@@ -253,7 +253,9 @@ platform script by hand: that is how the proxy stack got targeted.
   which is `output: true` and publishes a page per item at `/media/<slug>/`,
   and **except `events`**, which is ordered by `start_date` — chronological,
   not editor-numbered, since "upcoming" means chronological and it frees the
-  owner from renumbering the list every time she inserts an event). NOT a
+  owner from renumbering the list every time she inserts an event; **`media`
+  is date-ordered too**: newest `sort_date` first, undated last, ties by file
+  name, via `_plugins/media_order.rb`, with no `weight`). NOT a
   single data file. Full field lists → `docs/CONTENT-MODEL.md`.
 - `/admin` = 10 section editors; generics hidden via `cms.base_collections: []`;
   admin UI shipped by the `cms-platform-theme` gem; seam =
