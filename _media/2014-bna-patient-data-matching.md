@@ -4,5 +4,5 @@ category: "Press Coverage"
 title: "ONC Brings in Private-Sector Innovators to Tackle Patient Data Matching Issues"
 sort_date: "2014-11-10"
 source: "Bloomberg BNA Health Care Policy Blog (Alex Ruoff)"
-article_url: "http://www.bna.com/onc-brings-privatesector-b17179911472/"
+article_url: "https://web.archive.org/web/20141115201850/http://www.bna.com:80/onc-brings-privatesector-b17179911472/"
 ---

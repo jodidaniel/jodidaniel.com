@@ -1,8 +1,8 @@
 ---
-published: false
+published: true
 category: "Press Coverage"
-title: "Feds publish FDASIA framework for health IT"
-sort_date: "2014-04-03"
+title: "FDA, ONC officials reiterate focus of health IT framework"
+sort_date: "2014-04-04"
 source: "FierceHealthIT"
-article_url: "http://www.fiercehealthit.com/story/feds-publish-fdasia-framework-health-it/2014-04-03"
+article_url: "https://web.archive.org/web/20140406212849/http://www.fiercehealthit.com/story/fda-onc-officials-reiterate-focus-health-it-framework/2014-04-04"
 ---

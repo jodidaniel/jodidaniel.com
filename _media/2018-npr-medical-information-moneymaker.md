@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Press Coverage"
 title: "If Your Medical Information Becomes A Moneymaker, Could You Get A Cut?"
 sort_date: "2018-10-15"
