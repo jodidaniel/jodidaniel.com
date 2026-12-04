@@ -22,6 +22,17 @@
       },
       "kind": "authored_article",
       "live": true
+    },
+    "6c68ea93c719a6f9": {
+      "decision": "added",
+      "at": "2026-12-04T17:12:36.231Z",
+      "by": "Adam-S-Daniel",
+      "draft": {
+        "number": 657,
+        "branch": "cms/media/privacy-ai-and-the-future-of-hipaa"
+      },
+      "kind": "past_talk",
+      "live": true
     }
   }
 }
