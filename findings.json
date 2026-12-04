@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "searched_at": "2026-12-01T03:46:41Z",
+  "searched_at": "2026-12-04T00:02:22Z",
   "person": "Jodi Daniel",
   "findings": [
     {
@@ -20,7 +20,7 @@
         "path": "_media/1-health-policy-academy.md",
         "content": "---\ncategory: \"Talks & Panels\"\ntitle: \"Health Policy Academy\"\nsource: \"Alliance for Health Policy\"\ndate_display: \"March 2026\"\narticle_url: \"https://www.allhealthpolicy.org/events/panel-4-health-policy-academy-deep-dive-artificial-intelligence-in-health-care\"\nweight: 1\n---\n"
       },
-      "last_seen": "2026-12-01T03:46:41Z"
+      "last_seen": "2026-12-04T00:02:22Z"
     },
     {
       "id": "8c22bf569a5d32e3",
@@ -83,13 +83,6 @@
           "code": "http-status",
           "detail": "406",
           "text": "turned away the search's automatic check."
-        },
-        {
-          "url": "https://hipaasummit.com/",
-          "main": false,
-          "code": "http-status",
-          "detail": "406",
-          "text": "turned away the search's automatic check."
         }
       ],
       "entry": {
@@ -98,7 +91,7 @@
         "path": "_media/1-the-virtual-forty-third-national-hipaa-summit.md",
         "content": "---\ncategory: \"Talks & Panels\"\ntitle: \"The Virtual Forty-Third National HIPAA Summit\"\nsource: \"Global Health Care, LLC\"\ndate_display: \"April 2026\"\narticle_url: \"https://www.healthcareupdatenewsservice.com/archive/2026/HIPAASummit20260203.html\"\nweight: 1\n---\n"
       },
-      "last_seen": "2026-12-01T03:46:41Z",
+      "last_seen": "2026-12-04T00:02:22Z",
       "sources": [
         {
           "url": "https://www.wsgr.com/en/events/the-virtual-forty-third-national-hipaa-summit.html",
@@ -205,7 +198,7 @@
         "content": "---\ncategory: \"Talks & Panels\"\ntitle: \"Privacy AI and the Future of HIPAA\"\nsource: \"Second Opinion Media\"\ndate_display: \"June 2026\"\narticle_url: \"https://www.secondopinion.media/privacy-ai-and-the-future-of-hipaa/\"\nweight: 1\n---\n"
       },
       "first_seen": "2026-11-26T00:16:54Z",
-      "last_seen": "2026-12-01T03:46:41Z"
+      "last_seen": "2026-12-04T00:02:22Z"
     },
     {
       "id": "e0ab8376ea9c6d10",
@@ -259,7 +252,17 @@
         "content": "---\ncategory: \"Talks & Panels\"\ntitle: \"American Urological Association Annual Meeting 2026\"\nsource: \"Society of Academic Urologists\"\ndate_display: \"May 2026\"\narticle_url: \"https://sauweb.org/wp-content/uploads/2026/07/0850_DANIEL_Jodi.pdf\"\nweight: 1\n---\n"
       },
       "first_seen": "2026-11-26T00:16:54Z",
-      "last_seen": "2026-11-26T00:16:54Z"
+      "last_seen": "2026-12-04T00:02:22Z",
+      "sources": [
+        {
+          "url": "https://sauweb.org/wp-content/uploads/2026/07/0850_DANIEL_Jodi.pdf",
+          "author": "Kristin Dube"
+        },
+        {
+          "url": "https://www.wsgr.com/en/events/american-urological-association-annual-meeting-2026.html",
+          "excerpt": "…E. Washington Convention Center Washington, D.C. Add to calendarRegister for event Join Digital Health partner Jodi Daniel for her keynote, \"Artificial Intelligence in Medicine: Policy, Governance, and the Path from Innovation to…"
+        }
+      ]
     },
     {
       "id": "3016c3d274632e59",
@@ -277,9 +280,9 @@
         {
           "url": "https://wsgr.com/print/v2/content/49080840/Endpoints-Health-Tech-Day:-The-Health-Record-Floodgates-are-Open%E2%80%94Now-What?.pdf=",
           "main": true,
-          "code": "http-status",
-          "detail": "0",
-          "text": "couldn't be reached."
+          "code": "unreadable-type",
+          "detail": "",
+          "text": "is a file the search can't read (such as an image or a locked PDF)."
         }
       ],
       "entry": {
@@ -289,7 +292,13 @@
         "content": "---\ncategory: \"Talks & Panels\"\ntitle: \"Health Tech Day 2026\"\nsource: \"Endpoints News\"\ndate_display: \"November 2026\"\narticle_url: \"https://wsgr.com/print/v2/content/49080840/Endpoints-Health-Tech-Day:-The-Health-Record-Floodgates-are-Open%E2%80%94Now-What?.pdf=\"\nweight: 1\n---\n"
       },
       "first_seen": "2026-11-26T00:16:54Z",
-      "last_seen": "2026-11-26T00:16:54Z"
+      "last_seen": "2026-12-04T00:02:22Z",
+      "sources": [
+        {
+          "url": "https://x.com/wilsonsonsini/status/2118078330964504846",
+          "excerpt": "Wilson Sonsini on X: \"Tomorrow, partner Jodi Daniel will virtually join the panel “The Health Record Floodgates are Open—Now What?” at @endpts's Health Tech Day…"
+        }
+      ]
     },
     {
       "id": "ce7af88cab360aea",
@@ -383,6 +392,87 @@
       },
       "first_seen": "2026-12-01T03:46:41Z",
       "last_seen": "2026-12-01T03:46:41Z"
+    },
+    {
+      "id": "7ea1ef7b165594bb",
+      "status": "confirmed",
+      "kind": "authored_article",
+      "title": "OCR Finalizes Long-Awaited HIPAA Privacy Rule Changes, Bringing Health Apps into Focus",
+      "outlet": "The Data Advisor",
+      "date": "2026-11-20",
+      "end_date": null,
+      "primary_url": "https://www.wsgrdataadvisor.com/2026/11/ocr-finalizes-long-awaited-hipaa-privacy-rule-changes-bringing-health-apps-into-focus/",
+      "other_urls": [],
+      "sources": [
+        {
+          "url": "https://www.wsgrdataadvisor.com/2026/11/ocr-finalizes-long-awaited-hipaa-privacy-rule-changes-bringing-health-apps-into-focus/",
+          "author": "Jodi Daniel, Tracy Shapiro, Ty Kayam, Brandon Ge, Hale Melnick",
+          "excerpt": "…Protection Worldwide OCR Finalizes Long-Awaited HIPAA Privacy Rule Changes, Bringing Health Apps into Focus By Jodi Daniel, Tracy Shapiro, Ty Kayam, Brandon Ge & Hale Melnick on November 20, 2026 Posted in Privacy, Regulatory On…"
+        }
+      ],
+      "reasons": [],
+      "entry": {
+        "collection": "media",
+        "slug": "1-ocr-finalizes-long-awaited-hipaa-privacy-rule-changes",
+        "path": "_media/1-ocr-finalizes-long-awaited-hipaa-privacy-rule-changes.md",
+        "content": "---\ncategory: \"Articles & Commentary\"\ntitle: \"OCR Finalizes Long-Awaited HIPAA Privacy Rule Changes, Bringing Health Apps into Focus\"\nsource: \"The Data Advisor\"\ndate_display: \"November 2026\"\narticle_url: \"https://www.wsgrdataadvisor.com/2026/11/ocr-finalizes-long-awaited-hipaa-privacy-rule-changes-bringing-health-apps-into-focus/\"\nweight: 1\n---\n"
+      },
+      "first_seen": "2026-12-04T00:02:22Z",
+      "last_seen": "2026-12-04T00:02:22Z"
+    },
+    {
+      "id": "c20dfaec478db3df",
+      "status": "confirmed",
+      "kind": "authored_article",
+      "title": "2026 Year in Preview: AI Regulatory Developments for Companies to Watch Out For",
+      "outlet": "The Data Advisor",
+      "date": "2026-01-13",
+      "end_date": null,
+      "primary_url": "https://www.wsgrdataadvisor.com/2026/01/2026-year-in-preview-ai-regulatory-developments-for-companies-to-watch-out-for/",
+      "other_urls": [],
+      "sources": [
+        {
+          "url": "https://www.wsgrdataadvisor.com/2026/01/2026-year-in-preview-ai-regulatory-developments-for-companies-to-watch-out-for/",
+          "author": "Maneesha Mithal, Jodi Daniel, Doo Lee, Laura De Boel, Demian Ahn, Lidia Niecko-Najjum, Hattie Watson, Tony Misher",
+          "excerpt": "…monitoring state and federal AI laws and announcements. For more information, please contact Maneesha Mithal, Jodi Daniel, Demian Ahn, Laura De Boel, Lidia Niecko-Najjum, Doo Lee, Hattie Watson, Joseph (Tony) Misher, or any member of…"
+        }
+      ],
+      "reasons": [],
+      "entry": {
+        "collection": "media",
+        "slug": "1-2026-year-in-preview-ai-regulatory-developments-for",
+        "path": "_media/1-2026-year-in-preview-ai-regulatory-developments-for.md",
+        "content": "---\ncategory: \"Articles & Commentary\"\ntitle: \"2026 Year in Preview: AI Regulatory Developments for Companies to Watch Out For\"\nsource: \"The Data Advisor\"\ndate_display: \"January 2026\"\narticle_url: \"https://www.wsgrdataadvisor.com/2026/01/2026-year-in-preview-ai-regulatory-developments-for-companies-to-watch-out-for/\"\nweight: 1\n---\n"
+      },
+      "first_seen": "2026-12-04T00:02:22Z",
+      "last_seen": "2026-12-04T00:02:22Z"
+    },
+    {
+      "id": "2e978f3e5b695a1f",
+      "status": "confirmed",
+      "kind": "authored_article",
+      "title": "Legal Framework for AI in Mental Healthcare",
+      "outlet": "The Data Advisor",
+      "date": "2025-10-09",
+      "end_date": null,
+      "primary_url": "https://www.wsgrdataadvisor.com/2025/10/legal-framework-for-ai-in-mental-healthcare/",
+      "other_urls": [],
+      "sources": [
+        {
+          "url": "https://www.wsgrdataadvisor.com/2025/10/legal-framework-for-ai-in-mental-healthcare/",
+          "author": "Andrea Linna, Tracy Shapiro, Maneesha Mithal, Eva Yin, Lauren Gallo White, Jodi Daniel, Hale Melnick, Nawa Lodin, Seamus",
+          "excerpt": "…as a lawyer and senior policymaker at the U.S. Department of Health and Human Services. Read more about Jodi Daniel Show more Show less Hale Melnick Hale Melnick is an associate in the privacy and cybersecurity group of Wilson…"
+        }
+      ],
+      "reasons": [],
+      "entry": {
+        "collection": "media",
+        "slug": "1-legal-framework-for-ai-in-mental-healthcare",
+        "path": "_media/1-legal-framework-for-ai-in-mental-healthcare.md",
+        "content": "---\ncategory: \"Articles & Commentary\"\ntitle: \"Legal Framework for AI in Mental Healthcare\"\nsource: \"The Data Advisor\"\ndate_display: \"October 2025\"\narticle_url: \"https://www.wsgrdataadvisor.com/2025/10/legal-framework-for-ai-in-mental-healthcare/\"\nweight: 1\n---\n"
+      },
+      "first_seen": "2026-12-04T00:02:22Z",
+      "last_seen": "2026-12-04T00:02:22Z"
     }
   ]
 }
