@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Press Coverage"
 title: "ONC unveils plan for putting patients at center of health IT"
 sort_date: "2014-01-13"

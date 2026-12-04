@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "HIPAA Covered Entities"
 sort_date: "2003-03-01"

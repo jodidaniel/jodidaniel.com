@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Press Coverage"
 title: "ONC names privacy, security workgroup members"
 sort_date: "2009-12-01"

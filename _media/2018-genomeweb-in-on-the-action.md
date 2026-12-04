@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Press Coverage"
 title: "In on the Action"
 sort_date: "2018-10-01"

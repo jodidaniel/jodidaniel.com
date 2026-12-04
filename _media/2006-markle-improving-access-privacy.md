@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "Improving Access and Protecting Privacy"
 sort_date: "2006-12-07"

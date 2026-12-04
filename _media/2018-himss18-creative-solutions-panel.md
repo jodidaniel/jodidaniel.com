@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "Creative Solutions to Common Problems"
 sort_date: "2018-03-01"

@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Podcasts & Interviews"
 title: "Jodi Daniel, where are you bound?"
 sort_date: "2015-09-22"

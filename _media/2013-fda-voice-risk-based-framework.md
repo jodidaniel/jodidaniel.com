@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "The path toward a risk-based regulatory framework for health IT"
 sort_date: "2013-09-05"

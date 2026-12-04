@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "Privacy and Security Policies"
 sort_date: "2008-10-20"

@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Press Coverage"
 title: "DEA downplays burden of eRx rule on providers"
 sort_date: "2010-04-01"

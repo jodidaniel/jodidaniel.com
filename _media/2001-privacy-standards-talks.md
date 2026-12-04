@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "Privacy in Health Care: Standards for Individually Identifiable Health Information"
 sort_date: "2001-07-13"

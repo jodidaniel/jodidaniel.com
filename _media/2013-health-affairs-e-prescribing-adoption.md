@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "E-Prescribing Adoption And Use Increased Substantially Following The Start Of A Federal Incentive Program"
 sort_date: "2013-07-01"

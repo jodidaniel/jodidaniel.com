@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "Privacy, Security, and Confidentiality"
 sort_date: "2009-11-06"

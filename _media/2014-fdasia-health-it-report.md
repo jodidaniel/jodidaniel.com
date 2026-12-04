@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Briefs, Testimony & Reports"
 title: "FDASIA Health IT Report: Proposed Strategy and Recommendations for a Risk-Based Framework"
 sort_date: "2014-04-01"

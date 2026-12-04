@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Press Coverage"
 title: "Jodi Daniel: Public input key to crafting robust HIT regulatory recommendations"
 sort_date: "2013-12-10"

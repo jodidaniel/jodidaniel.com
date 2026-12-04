@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Press Coverage"
 title: "HHS panel offers flexibility in certification standards"
 sort_date: "2010-02-01"

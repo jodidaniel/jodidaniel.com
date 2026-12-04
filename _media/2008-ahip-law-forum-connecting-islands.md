@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "Connecting the Islands in the Net: Health Plans and Electronic Information Exchange"
 sort_date: "2008-03-06"

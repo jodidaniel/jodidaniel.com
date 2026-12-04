@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "HIPAA Privacy Regulations"
 sort_date: "2001-01-26"

@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Press Coverage"
 title: "Jodi Daniel to leave ONC"
 sort_date: "2015-09-21"

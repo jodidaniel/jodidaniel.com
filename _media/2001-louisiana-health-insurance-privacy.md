@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "Health Insurance Privacy: What's Ahead?"
 sort_date: "2001-01-30"

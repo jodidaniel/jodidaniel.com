@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Press Coverage"
 title: "ONC Brings in Private-Sector Innovators to Tackle Patient Data Matching Issues"
 sort_date: "2014-11-10"

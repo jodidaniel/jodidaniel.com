@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "North Dakota HIT Summit Keynote"
 sort_date: "2006-04-16"

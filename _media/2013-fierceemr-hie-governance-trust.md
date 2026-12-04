@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Press Coverage"
 title: "ONC: HIE governance framework puts emphasis on trust"
 sort_date: "2013-09-18"

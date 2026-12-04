@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "Blockchain Technology Holds Promise for Health IT"
 sort_date: "2016-09-20"

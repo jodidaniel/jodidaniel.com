@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "Health IT Privacy and Security: A Federal Perspective"
 sort_date: "2008-04-02"

@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Press Coverage"
 title: "Why the Feds Want Better Patient Records Access"
 sort_date: "2016-01-11"

@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Press Coverage"
 title: "Fostering feedback"
 sort_date: "2010-11-24"

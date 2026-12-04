@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Press Coverage"
 title: "ONC Policy Director Jodi Daniel to Leave Post"
 sort_date: "2015-09-21"

@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Press Coverage"
 title: "Patient advocates react cautiously to OCR HIPAA access guidance"
 sort_date: "2016-01-08"

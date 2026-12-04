@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "Health Information Issues"
 sort_date: "2006-02-26"

@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "Digital Health Tools—Run Forward or Step Back? The Role of Due Diligence in Assessing M&A and Investment Opportunities in Digital Health"
 sort_date: "2016-04-08"

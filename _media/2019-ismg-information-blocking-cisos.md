@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Podcasts & Interviews"
 title: "Information Blocking Rules: What They Would Mean for CISOs"
 sort_date: "2019-02-22"

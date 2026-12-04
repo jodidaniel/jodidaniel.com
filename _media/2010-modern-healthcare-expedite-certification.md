@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Press Coverage"
 title: "ONC to expedite EHR certification"
 sort_date: "2010-03-03"

@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Press Coverage"
 title: "Price transparency advocates try a new tactic: Cures Act"
 sort_date: "2018-11-28"

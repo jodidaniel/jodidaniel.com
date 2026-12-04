@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "Implementing Medical Privacy and Security"
 sort_date: "2004-10-22"

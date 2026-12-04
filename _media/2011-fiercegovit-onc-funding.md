@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Press Coverage"
 title: "Omnibus uses workaround to keep ONC funding steady"
 sort_date: "2011-12-22"

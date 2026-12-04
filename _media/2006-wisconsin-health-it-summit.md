@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "Federal Health Information Technology Initiatives"
 sort_date: "2006-05-05"

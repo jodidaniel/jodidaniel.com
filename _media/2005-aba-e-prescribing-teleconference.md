@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "E-Prescribing Teleconference"
 sort_date: "2005-01-27"

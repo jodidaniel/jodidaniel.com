@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "Will the Law Catch Up To or Delay E-Prescribing?"
 sort_date: "2005-06-28"

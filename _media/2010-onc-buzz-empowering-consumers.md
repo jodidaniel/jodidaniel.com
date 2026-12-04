@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "Health IT Strategy for Empowering Consumers"
 sort_date: "2010-11-01"

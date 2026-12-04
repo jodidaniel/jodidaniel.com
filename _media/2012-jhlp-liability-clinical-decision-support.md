@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "Addressing Liability and Clinical Decision Support: A Federal Government Role"
 sort_date: "2012-06-01"

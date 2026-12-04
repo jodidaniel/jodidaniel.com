@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Press Coverage"
 title: "Health 2.0: Searching for Meaning in Health Data"
 sort_date: "2012-10-12"

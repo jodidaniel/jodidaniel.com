@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "Health Information Technology and Privacy: Is There a Path to Consensus?"
 sort_date: "2008-02-29"

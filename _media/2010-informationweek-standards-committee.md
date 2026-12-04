@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Press Coverage"
 title: "Guerra On Healthcare: EMR Standards Committee Struggles"
 sort_date: "2010-02-01"

@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Press Coverage"
 title: "ONC Vet Jodi Daniel to Step Down in October"
 sort_date: "2015-09-23"

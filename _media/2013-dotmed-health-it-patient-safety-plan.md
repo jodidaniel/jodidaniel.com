@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Press Coverage"
 title: "ONC releases draft of Health IT Patient Safety Plan"
 sort_date: "2013-01-01"

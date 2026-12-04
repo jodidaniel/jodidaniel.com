@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Press Coverage"
 title: "ONC tables regulation of Nationwide Health Information Network"
 sort_date: "2012-09-07"

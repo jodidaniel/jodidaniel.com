@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Press Coverage"
 title: "More electronic health record systems than you imagined"
 sort_date: "2012-07-20"

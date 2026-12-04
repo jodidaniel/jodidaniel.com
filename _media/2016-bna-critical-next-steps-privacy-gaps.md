@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "Critical Next Steps: Addressing Health Privacy and Security Gaps Identified by ONC"
 sort_date: "2016-08-08"

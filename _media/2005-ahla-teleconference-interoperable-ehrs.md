@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "Interoperable Electronic Health Records"
 sort_date: "2005-02-01"

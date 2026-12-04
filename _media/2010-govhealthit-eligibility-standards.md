@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Press Coverage"
 title: "ONC picks team for eligibility standards quest"
 sort_date: "2010-05-01"

@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "The Quest for Interoperable Electronic Health Records"
 sort_date: "2005-06-28"

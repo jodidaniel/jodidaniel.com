@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Talks & Panels"
 title: "Views From the Top: Privacy & Security Solutions in Healthcare IT"
 sort_date: "2006-02-13"

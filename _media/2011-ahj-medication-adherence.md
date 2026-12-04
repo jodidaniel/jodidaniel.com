@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "Medication Adherence: A Call for Action"
 sort_date: "2011-09-01"

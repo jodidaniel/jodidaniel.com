@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Press Coverage"
 title: "Providers, vendors both to blame for information blocking"
 sort_date: "2015-04-10"
