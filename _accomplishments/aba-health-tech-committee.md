@@ -1,6 +1,6 @@
 ---
 published: false
-title: "American Bar Association Health Tech Committee"
-text: "Appointed co-chair of the American Bar Association's Health Tech Committee (2016)"
+title: "American Bar Association Healthcare Technology Committee"
+text: "Co-chair of the Healthcare Technology committee of the American Bar Association's Section of Science & Technology Law (2016 to 2019)"
 weight: 19
 ---
