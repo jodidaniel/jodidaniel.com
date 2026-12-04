@@ -2168,3 +2168,26 @@ body:has(.media-list li:target) .portrait figcaption {
 .rh-nav a[hidden] {
     display: none;
 }
+
+/* === Design preview: "D. Now, loosened" (not for merge) === */
+/* D. The current site, loosened: only one exact tell left (the green disc behind the photo, now still). */
+/* no scroll reveal: the 'js' class is not set, so everything is present at load */
+.disc{translate:none!important}
+.hero-field{border-radius:0}
+.sec-ink,.sec-contact{margin:0;border-radius:0}
+.sec-contact::before{display:none}
+.expertise-card,.media-category,.education-card{background:none;box-shadow:none;border-radius:0;padding-left:0;padding-right:0}
+.expertise-grid{column-gap:2.5rem;row-gap:1.5rem}
+.media-category{padding-top:0}
+.education-card{padding-top:0}
+.education-card .degree{color:var(--navy)}
+.bio-para.is-dense::before{display:none}
+.bio-para.is-dense{padding-left:0}
+/* the highlighter now marks one heading, the HIPAA line, plus bold bio phrases; other headings are plain */
+.section-title .mark{background:none!important}
+.timeline-item:first-child{background:none;box-shadow:none}
+.hero-field,.name-leads .hero-field{border-radius:0!important}
+.name-leads .hero-field{clip-path:inset(-40rem 0 0 0)!important}
+/* no name card: her title is plain text under the photo */
+.portrait figcaption{position:static!important;rotate:none!important;transform:none!important;translate:none!important;animation:none!important;background:none!important;box-shadow:none!important;padding:0!important;margin-top:.8rem!important;border-radius:0!important;width:auto!important;max-width:none!important;color:var(--navy)}
+.portrait{padding-bottom:1.5rem}
