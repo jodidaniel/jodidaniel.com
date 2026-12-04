@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "Putting Patients at the Center of Their Health Care"
 source: "Health IT Buzz blog, ONC"

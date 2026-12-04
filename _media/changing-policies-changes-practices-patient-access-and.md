@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "Changing Policies Changes Practices: Patient Access and Input to Their Health Record"
 source: "Health IT Buzz blog, ONC"

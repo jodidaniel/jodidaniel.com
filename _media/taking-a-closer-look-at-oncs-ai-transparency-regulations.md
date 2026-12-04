@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "Taking a Closer Look at ONC’s AI Transparency Regulations"
 source: "Crowell Health Solutions blog, Trends in Transformation (with Lidia Niecko-Najjum and Allison Kwon)"

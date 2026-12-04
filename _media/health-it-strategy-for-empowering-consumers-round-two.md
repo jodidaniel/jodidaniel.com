@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "Health IT Strategy for Empowering Consumers Round Two"
 source: "Health IT Buzz blog, ONC"

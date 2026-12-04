@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "World Bank Issues Digital Health Recommendations in Report"
 source: "Crowell Health Solutions blog, Trends in Transformation (with Adrienne Mendenhall and Allison Kwon)"

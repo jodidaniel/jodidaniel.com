@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "Health Information Blocking Leads to New Requirements and May Lead to Enforcement Actions"
 source: "Crowell & Moring Health Law Blog (with Roma Sharma)"

@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "Balancing the New Interoperability Rules with Existing Privacy Laws: Challenges for Payers"
 source: "AHLA Health Law Connection (with Alice Hall-Partyka)"

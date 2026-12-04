@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "CMS Issues Proposed Rule to Standardize Electronic Health Care Attachments Transactions and Electronic Signature under HIPAA"
 source: "Crowell & Moring Health Law Blog (with Allison Kwon)"

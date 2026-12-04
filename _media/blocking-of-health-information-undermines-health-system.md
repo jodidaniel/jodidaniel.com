@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "Blocking of health information undermines health system interoperability and delivery reform"
 source: "Health IT Buzz blog, ONC (with Karen B. DeSalvo)"

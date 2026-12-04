@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "HHS-OIG Releases Final Rule Implementing Information Blocking Penalties"
 source: "Crowell & Moring Health Law Blog (with Lidia Niecko-Najjum and Allison Kwon)"

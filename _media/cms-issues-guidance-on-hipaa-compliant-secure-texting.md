@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "CMS Issues Guidance on HIPAA-Compliant Secure Texting Platforms"
 source: "Crowell Health Solutions blog, Trends in Transformation (with Brandon C. Ge and Allison Kwon)"

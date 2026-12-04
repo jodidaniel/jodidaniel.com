@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "WHO Announces Global Initiative Focused on Digital Health"
 source: "Crowell Health Solutions blog, Trends in Transformation (with Adrienne Mendenhall and Allison Kwon)"

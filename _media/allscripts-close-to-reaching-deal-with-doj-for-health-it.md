@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "Allscripts Close to Reaching Deal with DOJ for Health IT Certification, Anti-Kickback Statute, and HIPAA Issues"
 source: "Crowell & Moring Health Law Blog (with Stephanie Willis and Maya Uppaluru)"

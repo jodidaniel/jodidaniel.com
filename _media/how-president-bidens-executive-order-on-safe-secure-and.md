@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "How President Biden’s Executive Order on Safe, Secure, and Trustworthy Artificial Intelligence Addresses Health Care"
 source: "Crowell Health Solutions blog, Trends in Transformation (with Lidia Niecko-Najjum, Roma Sharma and Allison Kwon)"

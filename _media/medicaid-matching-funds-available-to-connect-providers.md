@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "Medicaid Matching Funds Available to Connect Providers Eligible for Meaningful Use with other Providers"
 source: "Crowell & Moring Health Law Blog"

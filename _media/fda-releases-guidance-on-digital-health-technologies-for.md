@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "FDA Releases Guidance on Digital Health Technologies for Clinical Investigations"
 source: "Crowell Health Solutions blog, Trends in Transformation (with Cara Tenenbaum)"

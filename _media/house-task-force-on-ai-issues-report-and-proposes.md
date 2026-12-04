@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "House Task Force on AI Issues Report and Proposes Healthcare Recommendations"
 source: "Crowell Health Solutions blog, Trends in Transformation (with Stephen Holland and Allison Kwon)"

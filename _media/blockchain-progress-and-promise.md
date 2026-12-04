@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "Blockchain – Progress and Promise"
 source: "Crowell & Moring Regulatory Forecast (with Maarten Stassen, Jeffrey Snyder, Laura Foggan, Matthew Welling, Jenny Cieplak and Mitchell Rabinowitz)"

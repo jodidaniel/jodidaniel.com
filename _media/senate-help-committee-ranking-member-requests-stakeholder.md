@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "Senate HELP Committee Ranking Member Requests Stakeholder Feedback on AI and Health Data Privacy and Security Policies"
 source: "Crowell Health Solutions blog, Trends in Transformation (with Jim Flood, Aaron Cummings and Allison Kwon)"

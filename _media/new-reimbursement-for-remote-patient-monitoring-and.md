@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "New Reimbursement for Remote Patient Monitoring and Telemedicine"
 source: "Crowell & Moring Health Law Blog (with Maya Uppaluru)"

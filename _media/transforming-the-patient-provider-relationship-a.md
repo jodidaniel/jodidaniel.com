@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "Transforming the Patient-Provider Relationship: A Comprehensive Approach to Patient Access and Patient-Generated Health Data"
 source: "Crowell & Moring Health Law Blog"

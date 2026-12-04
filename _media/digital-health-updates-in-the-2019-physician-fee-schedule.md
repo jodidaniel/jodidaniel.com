@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "Digital Health Updates in the 2019 Physician Fee Schedule (PFS) Rule"
 source: "Crowell & Moring Health Law Blog (with Stephanie D. Willis and Maya Uppaluru)"

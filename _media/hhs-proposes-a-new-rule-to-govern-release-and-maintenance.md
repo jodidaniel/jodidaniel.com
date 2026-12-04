@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "HHS Proposes a New Rule to Govern Release and Maintenance of Agency’s Guidance Documents"
 source: "Crowell & Moring Health Law Blog (with Lidia Niecko-Najjum)"

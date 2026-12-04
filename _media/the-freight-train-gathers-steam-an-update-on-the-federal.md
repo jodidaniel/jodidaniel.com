@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "The Freight Train Gathers Steam: An Update on the Federal Response to the Opioid Crisis"
 source: "Crowell & Moring Health Law Blog (with Ashley N. Southerland, Traci Vitek and Payal Nanavati)"

@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "The AMA Takes a Position on Mobile Health Applications"
 source: "Crowell & Moring Health Law Blog (with Elliot Golding and Adeoye Johnson)"

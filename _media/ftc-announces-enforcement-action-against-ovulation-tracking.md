@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "FTC Announces Enforcement Action Against Ovulation Tracking App Premom"
 source: "Crowell & Moring Health Law Blog (with Brandon C. Ge and Allison Kwon)"

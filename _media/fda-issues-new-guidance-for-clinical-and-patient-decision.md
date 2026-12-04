@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "FDA Issues New Guidance for Clinical and Patient Decision Support Software"
 source: "Crowell & Moring Health Law Blog (with Maya Uppaluru)"

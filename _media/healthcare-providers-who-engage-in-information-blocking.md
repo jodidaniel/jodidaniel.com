@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "Healthcare Providers Who Engage in Information Blocking Will Face Disincentives Described in an HHS Final Rule"
 source: "Crowell & Moring Health Law Blog (with Lidia Niecko-Najjum, Donna Reuter and Tai Williams)"

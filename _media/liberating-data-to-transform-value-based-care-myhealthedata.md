@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "Liberating Data to Transform Value-Based Care: MyHealthEData, Blue Button 2.0, and Price Transparency"
 source: "Crowell & Moring Health Law Blog (with Ashley N. Southerland and Payal Nanavati)"

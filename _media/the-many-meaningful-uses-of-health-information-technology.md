@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "The Many Meaningful Uses of Health Information Technology"
 source: "Health IT Buzz blog, ONC (with Emily Hogin)"

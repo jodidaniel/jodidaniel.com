@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "President Obama Addresses Precision Medicine, Health IT, Data Access, and Security"
 source: "Crowell & Moring Health Law Blog"

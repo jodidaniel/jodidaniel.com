@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "Scope of FTC's Health Info Enforcement May Expand"
 source: "Law360 (with Brandon Ge)"

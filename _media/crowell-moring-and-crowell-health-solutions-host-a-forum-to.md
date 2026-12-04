@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "Crowell & Moring and Crowell Health Solutions Host a Forum to Discuss Trends in Value-Based Care and Health Technology Innovation"
 source: "Crowell & Moring Health Law Blog (with Troy A. Barsky and Allison Kwon)"

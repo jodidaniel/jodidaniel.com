@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "CMS Finalizes CY 2024 Outpatient Prospective Payment and Ambulatory Surgical Center Payment Systems Rule"
 source: "Crowell Health Solutions blog, Trends in Transformation (with Troy A. Barsky, Tara Singh and Allison Kwon)"

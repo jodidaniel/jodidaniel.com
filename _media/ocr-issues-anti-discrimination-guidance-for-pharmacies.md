@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "OCR Issues Anti-Discrimination Guidance for Pharmacies Related to Reproductive Health Care Services"
 source: "Crowell & Moring Health Law Blog (with Lidia Niecko-Najjum and Sarah Rippy)"

@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "HHS Reorganizes ONC and Bolsters AI Leadership"
 source: "Crowell Health Solutions blog, Trends in Transformation (with Jason Johnson and Allison Kwon)"

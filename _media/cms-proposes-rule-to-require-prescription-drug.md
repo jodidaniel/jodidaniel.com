@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "CMS Proposes Rule to Require Prescription Drug Manufacturers to Disclose Drug Prices in TV Ads"
 source: "Crowell & Moring Health Law Blog (with Barbara H. Ryland, Maya Uppaluru and Shaina Vinayek)"

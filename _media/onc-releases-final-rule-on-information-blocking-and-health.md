@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "ONC Releases Final Rule on Information Blocking and Health IT Certification Program Updates, Including Requirements Related to AI"
 source: "Crowell & Moring Health Law Blog (with Lidia Niecko-Najjum and Allison Kwon)"

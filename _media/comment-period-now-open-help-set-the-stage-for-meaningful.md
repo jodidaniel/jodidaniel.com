@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "Comment Period Now Open: Help Set the Stage for Meaningful Use Stage 3"
 source: "Health IT Buzz blog, ONC"

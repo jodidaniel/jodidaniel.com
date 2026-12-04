@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "New Proposed Rules on Confidentiality of Substance Use Disorder Data Would Address Care Coordination and Law Enforcement Challenges"
 source: "Crowell & Moring Health Law Blog (with Stephanie Willis, Brandon C. Ge and Maya Uppaluru)"

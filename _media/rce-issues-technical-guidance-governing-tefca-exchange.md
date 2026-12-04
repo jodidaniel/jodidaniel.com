@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "RCE Issues Technical Guidance Governing TEFCA Exchange"
 source: "Crowell Health Solutions blog, Trends in Transformation (with Tai Williams and Allison Kwon)"

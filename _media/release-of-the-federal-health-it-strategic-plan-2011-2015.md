@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "Release of the Federal Health IT Strategic Plan 2011 – 2015"
 source: "Health IT Buzz blog, ONC (with Seth Pazinski)"

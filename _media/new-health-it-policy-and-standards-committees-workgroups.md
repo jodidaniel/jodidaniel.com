@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "New Health IT Policy and Standards Committees’ Workgroups Help ONC Achieve Goals"
 source: "Health IT Buzz blog, ONC"

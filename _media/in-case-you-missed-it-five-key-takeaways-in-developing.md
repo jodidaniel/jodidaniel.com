@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "In Case You Missed It . . . Five Key Takeaways in Developing Digital Health Platforms"
 source: "Crowell & Moring Health Law Blog (with Marisa E. Adelson)"

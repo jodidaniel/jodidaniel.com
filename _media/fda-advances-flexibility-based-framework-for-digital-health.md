@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "FDA Advances Flexibility-Based Framework for Digital Health and AI"
 source: "Crowell & Moring Health Law Blog (with Ashley N. Southerland and Maya Uppaluru)"

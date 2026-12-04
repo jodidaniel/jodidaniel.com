@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "OCR Announces First Enforcement Action Under Its Right to Access Initiative"
 source: "Crowell & Moring Health Law Blog (with Brandon C. Ge)"

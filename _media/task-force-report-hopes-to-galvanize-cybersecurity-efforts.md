@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "Task Force Report Hopes to Galvanize Cybersecurity Efforts in the Health Care Industry"
 source: "Westlaw (with Brandon C. Ge)"

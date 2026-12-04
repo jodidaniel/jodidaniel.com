@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "FDA Publishes Principles for AI and ML in Medical Devices"
 source: "Crowell & Moring Health Law Blog"

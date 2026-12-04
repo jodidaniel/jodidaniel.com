@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "New CMS Incentives for Remote Patient Monitoring and Patient Access"
 source: "Crowell & Moring Health Law Blog (with Maya Uppaluru)"

@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "Using Health IT to Integrate Behavioral Health and Primary Care Information"
 source: "Health IT Buzz blog, ONC"

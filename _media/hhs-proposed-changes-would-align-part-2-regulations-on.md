@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "HHS Proposed Changes Would Align Part 2 Regulations on Substance Use Disorder Records with HIPAA"
 source: "Crowell & Moring Health Law Blog (with Arielle Carani)"

@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "Tell HHS How to Measure Interoperability"
 source: "Crowell & Moring Health Law Blog (with Jennifer Williams)"

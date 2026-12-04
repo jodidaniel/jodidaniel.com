@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "Increased Cyber Risk for Health Care Organizations Due to the Russia-Ukraine Conflict"
 source: "Crowell & Moring Health Law Blog (with Brandon C. Ge)"

@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "The 21st Century Cures Act and electronic health records one year later: will patients see the benefits?"
 source: "Journal of the American Medical Informatics Association (with Carolyn T. Lye, Howard P. Forman and Harlan M. Krumholz)"

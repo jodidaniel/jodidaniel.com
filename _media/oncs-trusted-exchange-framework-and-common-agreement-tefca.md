@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "ONC’s Trusted Exchange Framework and Common Agreement (TEFCA) Announces First Cohort of Participants"
 source: "Crowell & Moring Health Law Blog (with Eunice Lalanne and Arielle Carani)"

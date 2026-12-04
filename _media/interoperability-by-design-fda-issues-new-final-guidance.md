@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "Interoperability by Design: FDA Issues New Final Guidance for Connected Medical Devices"
 source: "Crowell & Moring Health Law Blog (with Maya Uppaluru)"

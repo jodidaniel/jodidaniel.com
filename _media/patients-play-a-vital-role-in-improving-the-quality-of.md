@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "Patients Play a Vital Role in Improving the Quality of Information in their Medical Records"
 source: "Health IT Buzz blog, ONC (with Erin Poetter Siminerio)"

@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "Blocking Access to Health Information May Violate HIPAA"
 source: "Crowell & Moring Health Law Blog (with Elliot Golding and Stephanie Willis)"

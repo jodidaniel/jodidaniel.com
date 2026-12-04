@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "FTC Enforcement Against Sharing Consumer Health Information Continues"
 source: "Crowell & Moring Health Law Blog (with Brandon C. Ge and Savanna Williams)"

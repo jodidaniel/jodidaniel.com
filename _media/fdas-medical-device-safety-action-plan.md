@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "FDA’s Medical Device Safety Action Plan"
 source: "Crowell & Moring Health Law Blog (with Maya Uppaluru, Traci Vitek and Payal Nanavati)"

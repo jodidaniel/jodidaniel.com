@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "Privacy & Cybersecurity Weekly News Update – Week of September 12"
 source: "Crowell & Moring Data Law Insights (with Danielle Rowan, Frederik Van Remoortel and Lisa Weinert)"

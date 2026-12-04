@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "Medicaid Redetermination Flexibilities and Data Sharing Under HIPAA"
 source: "Crowell Health Solutions blog, Trends in Transformation (with Eunice Lalanne)"

@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "HHS Releases Voluntary Cybersecurity Practices Guidance"
 source: "Crowell & Moring Health Law Blog (with Amber Mulcare)"

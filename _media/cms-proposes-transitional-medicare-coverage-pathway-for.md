@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "CMS Proposes Transitional Medicare Coverage Pathway for Emerging Technologies"
 source: "Crowell Health Solutions blog, Trends in Transformation (with Troy A. Barsky, Lidia Niecko-Najjum and Allison Kwon)"

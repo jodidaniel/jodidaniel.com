@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "HHS OCR Issues a Bulletin on HIPAA Requirements for Tracking Health Information When Using Online Technologies"
 source: "Crowell & Moring Health Law Blog (with Brandon C. Ge and Allison Kwon)"

@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "Continuing ONC’s non-regulatory approach to governance of the nationwide health information network"
 source: "Health IT Buzz blog, ONC"

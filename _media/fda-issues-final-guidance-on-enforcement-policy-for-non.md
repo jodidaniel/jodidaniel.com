@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "FDA Issues Final Guidance on Enforcement Policy for Non-Invasive Remote Monitoring Devices Used to Support Patient Monitoring"
 source: "Crowell Health Solutions blog, Trends in Transformation (with Allison Kwon)"

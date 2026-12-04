@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "Congress Remains Focused on Electronic Health Records"
 source: "Crowell & Moring Health Law Blog (with Amber Mulcare)"

@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "U.S. Department of Health and Human Services Proposes Using Procurement Policy to Push Health Information Technology Standards"
 source: "Pratt's Government Contracting Law Report (with Lorraine M. Campos)"

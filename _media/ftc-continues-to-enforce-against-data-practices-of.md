@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "FTC Continues to Enforce Against Data Practices of Healthcare Apps"
 source: "Crowell Health Solutions blog, Trends in Transformation (with Brandon C. Ge and Allison Kwon)"

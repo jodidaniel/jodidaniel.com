@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "National Health Information Exchange Governance Forum Announced"
 source: "Health IT Buzz blog, ONC"

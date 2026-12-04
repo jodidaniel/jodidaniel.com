@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "CMS Announces Creation of Health Tech Ecosystem for Improving Access to Patient Data"
 source: "Wilson Sonsini Alert (with Lidia Niecko-Najjum and Seamus Taylor)"

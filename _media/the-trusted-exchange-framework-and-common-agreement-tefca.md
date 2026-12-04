@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "The Trusted Exchange Framework and Common Agreement (TEFCA) and State Data Exchange is Moving Forward in 2024"
 source: "Crowell Health Solutions blog, Trends in Transformation (with Lidia Niecko-Najjum and Eunice Lalanne)"

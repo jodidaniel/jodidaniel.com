@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "HHS Proposes Significant Amendments to Part 2 Regulations Governing the Confidentiality of Substance Use Disorder Records"
 source: "Crowell & Moring Health Law Blog (with Brandon C. Ge)"

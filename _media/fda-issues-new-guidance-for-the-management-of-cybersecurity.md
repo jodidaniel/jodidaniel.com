@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "FDA Issues New Guidance for the Management of Cybersecurity in Medical Devices"
 source: "Crowell & Moring Health Law Blog (with John Fuson, Brandon C. Ge and Amber Mulcare)"

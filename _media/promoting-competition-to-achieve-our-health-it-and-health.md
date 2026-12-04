@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "Promoting Competition to Achieve Our Health IT and Health Care Goals"
 source: "Health IT Buzz blog, ONC (with Karson Mahler)"

@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "Help Shape Federal Policy on the Internet of Things"
 source: "Crowell & Moring Health Law Blog"

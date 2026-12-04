@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "ONC’s Thoughts on Patents, Health IT, and Meaningful Use"
 source: "Health IT Buzz blog, ONC (with Steven Posnack and Michael Lipinski)"

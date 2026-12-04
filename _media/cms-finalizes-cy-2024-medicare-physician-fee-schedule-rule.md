@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "CMS Finalizes CY 2024 Medicare Physician Fee Schedule Rule"
 source: "Crowell Health Solutions blog, Trends in Transformation (with Eunice Lalanne)"

@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "HHS-OCR Announces First Settlement Involving Medical Device Security Issues"
 source: "Crowell & Moring Data Law Insights (with Elliot Golding and Stephanie D. Willis)"

@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "End of Year Regulations on Interoperability"
 source: "Crowell Health Solutions blog, Trends in Transformation (with Jennifer Mika, Tai Williams and Eunice Lalanne)"

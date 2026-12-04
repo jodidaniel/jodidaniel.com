@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "Vaccine Passport Success Rests on True Privacy, Equity, Security"
 source: "Bloomberg Law (with Nicholas J. Diamond and Roma Sharma)"

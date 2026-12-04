@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "New Payment Models and Data: Changes and Themes to Watch"
 source: "Crowell & Moring Health Law Blog (with Roma Sharma)"

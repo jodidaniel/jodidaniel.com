@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "CMS Issues First FAQs on the CMS Interoperability and Patient Access Rule"
 source: "Crowell & Moring Health Law Blog (with Lidia Niecko-Najjum)"

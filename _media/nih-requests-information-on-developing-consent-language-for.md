@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "NIH Requests Information on Developing Consent Language for Research Using Digital Health Technologies"
 source: "Crowell Health Solutions blog, Trends in Transformation (with Allison Kwon)"

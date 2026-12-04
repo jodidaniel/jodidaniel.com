@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "Avoiding a Cautionary Tale: Policy Considerations for Artificial Intelligence in Health Care"
 source: "Crowell & Moring Health Law Blog (with Aaron Cummings)"

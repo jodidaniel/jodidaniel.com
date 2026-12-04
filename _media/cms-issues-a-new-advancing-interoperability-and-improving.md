@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "CMS Issues a New “Advancing Interoperability and Improving Prior Authorization Processes” Proposed Rule"
 source: "Crowell & Moring Health Law Blog (with Lidia Niecko-Najjum, Tara Singh and Allison Kwon)"

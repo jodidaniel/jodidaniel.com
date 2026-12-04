@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "HIPAA Spring Cleaning! Tidying Up Penalty Limits and FAQs on Patients’ Right of Access"
 source: "Crowell & Moring Health Law Blog (with Stephanie Willis)"

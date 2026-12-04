@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "6 Trends in the Health Care Economy’s Internet of Things"
 source: "Crowell & Moring Health Law Blog (with Jennifer Williams)"

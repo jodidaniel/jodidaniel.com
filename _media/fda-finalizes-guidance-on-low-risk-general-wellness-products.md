@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "FDA Finalizes Guidance on Low Risk “General Wellness Products”"
 source: "Crowell & Moring Health Law Blog (with Jennifer Williams)"

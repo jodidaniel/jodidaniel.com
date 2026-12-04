@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "FTC’s New Online Quiz: Which Federal Laws Apply to Your App?"
 source: "Crowell & Moring Data Law Insights (with Elliot Golding and Danielle Rowan)"

@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "Recent Policy Changes in Health Data Privacy: Federal and State Policymakers Scrutinize Non-HIPAA Health Data Use"
 source: "Westlaw Today (with Allison Kwon)"

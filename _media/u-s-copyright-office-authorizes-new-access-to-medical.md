@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "U.S. Copyright Office Authorizes New Access to Medical Device Programs and Data under Digital Millennium Copyright Act"
 source: "Crowell & Moring Health Law Blog (with Marisa E. Adelson and Lisa A. Adelson)"

@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "HHS Announces Increased Resources to Enforce Information Blocking Prohibition"
 source: "Wilson Sonsini Alert (with Lidia Niecko-Najjum)"

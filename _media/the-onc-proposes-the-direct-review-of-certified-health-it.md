@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "The ONC Proposes the Direct Review of Certified Health IT in Oversight Rule"
 source: "Crowell & Moring Health Law Blog (with Stephanie D. Willis)"

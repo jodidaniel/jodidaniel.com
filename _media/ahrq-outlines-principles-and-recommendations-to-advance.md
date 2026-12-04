@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "AHRQ Outlines Principles and Recommendations to Advance Digital Healthcare Equity"
 source: "Crowell Health Solutions blog, Trends in Transformation (with Allison Kwon and Eunice Lalanne)"

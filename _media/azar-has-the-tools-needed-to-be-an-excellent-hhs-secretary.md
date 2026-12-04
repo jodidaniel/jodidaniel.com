@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "Azar Has the Tools Needed to Be an Excellent HHS Secretary"
 source: "The Hill, Congress Blog"

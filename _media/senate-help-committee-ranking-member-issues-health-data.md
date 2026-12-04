@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "Senate HELP Committee Ranking Member Issues Health Data Privacy Policy Recommendations"
 source: "Crowell Health Solutions blog, Trends in Transformation (with Cara Tenenbaum and Allison Kwon)"

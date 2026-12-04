@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "ONC Seeks Public Comment on RFI on Governance of the Nationwide Health Information Network"
 source: "Health IT Buzz blog, ONC"

@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "Recent FTC Guidance on the Use of Artificial Intelligence and Algorithms in the Age of COVID-19"
 source: "The Computer & Internet Lawyer (with Monty Cooper, Kate M. Growley and Natalie O. Ludaway)"

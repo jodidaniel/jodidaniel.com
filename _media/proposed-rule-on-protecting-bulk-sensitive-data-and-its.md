@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "Proposed Rule on Protecting Bulk Sensitive Data and Its Impact on Health Care"
 source: "Westlaw Today (with Linda Malek, Jason Johnson and Evan Y. Chuck)"

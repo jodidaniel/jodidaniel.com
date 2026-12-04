@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "The FDA Releases New Draft Guidance on Considering Health Care Disparities When Reviewing Proposed Devices"
 source: "Crowell & Moring Health Law Blog (with Eunice Lalanne)"

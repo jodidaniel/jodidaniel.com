@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "Privacy & Cybersecurity Weekly News Update – Week of Oct 8"
 source: "Crowell & Moring Data Law Insights (with Charles Austin and Elliot Golding)"

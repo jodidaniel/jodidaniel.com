@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "Biden Acts to Protect Reproductive Health Care Services: Executive Order and Privacy Guidance"
 source: "Crowell & Moring Health Law Blog (with Brandon C. Ge)"

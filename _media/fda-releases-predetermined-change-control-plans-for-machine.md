@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "FDA Releases Predetermined Change Control Plans for Machine Learning-Enabled Medical Devices: Guiding Principles"
 source: "Crowell Health Solutions blog, Trends in Transformation (with Allison Kwon)"

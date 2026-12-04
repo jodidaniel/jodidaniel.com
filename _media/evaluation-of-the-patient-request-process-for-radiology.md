@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "Evaluation of the Patient Request Process for Radiology Imaging in U.S. Hospitals"
 source: "Radiology (with Carolyn T. Lye, Harlan M. Krumholz, Howard P. Forman and others)"

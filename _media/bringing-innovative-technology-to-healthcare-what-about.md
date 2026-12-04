@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "Bringing Innovative Technology to Healthcare…What about HIPAA?"
 source: "Crowell & Moring Health Law Blog"

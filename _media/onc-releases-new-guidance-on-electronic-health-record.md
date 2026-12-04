@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "ONC Releases New Guidance on Electronic Health Record Vendor Contracting"
 source: "Crowell & Moring Health Law Blog (with Ashley N. Southerland)"

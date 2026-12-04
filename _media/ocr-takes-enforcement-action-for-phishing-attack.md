@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "OCR Takes Enforcement Action for Phishing Attack"
 source: "Crowell & Moring Health Law Blog (with Brandon C. Ge)"

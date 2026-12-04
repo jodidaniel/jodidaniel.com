@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 category: "Articles & Commentary"
 title: "Health IoT: Trends and Legal Issues"
 source: "Chapter 2 in Internet of Things (IoT): Legal Issues, Policy, and Practical Strategies, American Bar Association (with Maya Uppaluru)"
