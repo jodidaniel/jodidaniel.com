@@ -120,21 +120,11 @@ updates:
       bundler-security:
         applies-to: security-updates
         patterns: ["*"]
-  - package-ecosystem: pip
-    directory: "/scripts"
-    schedule:
-      interval: weekly
-    cooldown:
-      default-days: 7
-      semver-major-days: 30
-    groups:
-      pip-minor-patch:
-        applies-to: version-updates
-        patterns: ["*"]
-        update-types: ["minor", "patch"]
-      pip-security:
-        applies-to: security-updates
-        patterns: ["*"]
+  # No pip entry on purpose: scripts/*.py are run by hand and install their
+  # own packages (see archive-article-pdf.py's header), so no requirements
+  # file exists for Dependabot to read, and an entry whose directory has no
+  # manifest makes Dependabot error. Add one back together with a pinned
+  # requirements.txt.
   - package-ecosystem: npm
     directory: "/.githooks/dated-phrasing"
     schedule:
