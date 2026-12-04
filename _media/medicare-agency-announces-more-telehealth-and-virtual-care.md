@@ -6,4 +6,6 @@ source: "Crowell & Moring Health Law Blog (with Stephanie Willis and Shaina Vina
 sort_date: "2020-05-19"
 article_url: "https://www.cmhealthlaw.com/2020/05/medicare-agency-announces-more-telehealth-and-virtual-care-service-expansions-in-second-round-of-federal-waivers-and-rule-changes/"
 link_label: "Read the post"
+pdf_archive_file: "medicare-agency-announces-more-telehealth-and-virtual-care.pdf"
+pdf_public: false
 ---

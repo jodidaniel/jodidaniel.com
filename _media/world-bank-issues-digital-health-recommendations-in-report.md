@@ -6,4 +6,6 @@ source: "Crowell Health Solutions blog, Trends in Transformation (with Adrienne 
 sort_date: "2023-12-04"
 article_url: "https://www.cmhealthlaw.com/2023/12/world-bank-issues-digital-health-recommendations-in-report/"
 link_label: "Read the post"
+pdf_archive_file: "world-bank-issues-digital-health-recommendations-in-report.pdf"
+pdf_public: false
 ---

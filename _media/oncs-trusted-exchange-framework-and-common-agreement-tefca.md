@@ -6,4 +6,6 @@ source: "Crowell & Moring Health Law Blog (with Eunice Lalanne and Arielle Caran
 sort_date: "2023-04-28"
 article_url: "https://www.cmhealthlaw.com/2023/04/oncs-trusted-exchange-framework-and-common-agreement-tefca-announces-first-cohort-of-participants/"
 link_label: "Read the post"
+pdf_archive_file: "oncs-trusted-exchange-framework-and-common-agreement-tefca.pdf"
+pdf_public: false
 ---
