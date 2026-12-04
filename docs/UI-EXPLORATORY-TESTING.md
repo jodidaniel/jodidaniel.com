@@ -527,13 +527,12 @@ know what to do without calling her son?
    Does anything warn you? Can you lose work silently? Then discard/recover
    per whatever the UI offers.
 5. **Add a new Expertise card**: create one titled `Test Area — DELETE ME`,
-   any short description. The "Order" field: as Jodi, what number do you
-   put, and why — does the UI tell you, or do you have to already know? Put
-   `99`. Save; verify where it appears on the site (position = expectation?).
-6. **Reorder by weight**: change your test card's Order to `1`. Save.
-   Verify it moved on the site. In persona: is number-based ordering
-   workable for you, or did you expect drag-and-drop? Did the admin LIST
-   reorder to match?
+   any short description. The "Position in the list" field: does it make
+   clear where the new card will appear (it starts at the bottom)? Save;
+   verify where it appears on the site (position = expectation?).
+6. **Reorder**: move your test card to the top with the up arrow. Save.
+   Verify it moved on the site, in the order the picker showed. In persona:
+   are the arrows workable for you, and did the list make sense?
 7. **Delete flows**: delete the test Expertise card (find the way; note
    how discoverable and how scary/safe it feels — confirmation?). Verify
    it's gone from the site.
@@ -650,10 +649,9 @@ corner, pastes real-world text, and makes the mistakes busy people make.
    probe. There is no upload control any more: the PDF bytes live in a
    private S3 archive, never in this public repo, and the field names an
    object there. See docs/CONTENT-MODEL.md, "Archived PDFs".)
-9. **Number-field mischief**: Set an Education entry's Order to `0`, save,
-   observe placement on site; then try clearing the Order field entirely
-   and saving — does the admin allow it, and what happens on the site's
-   ordering? Restore the original number, save, verify.
+9. **Position mischief**: move an Education entry to the top and back down
+   with the arrows, save, and check the site lists Education in the order
+   the picker showed. Then move it back to where it was, save, verify.
 10. **Phone admin**: new context at 390×844 (touch): open the admin, get to
     Writing, talks & press, open an entry, make a trivial edit (add and remove a
     character), Save. Judge honestly: could Jodi fix a typo from her phone

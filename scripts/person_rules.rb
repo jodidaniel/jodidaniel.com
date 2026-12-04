@@ -20,9 +20,10 @@ module PersonRules
     YAML.safe_load(read(File.join(root, "_data", name)), permitted_classes: [Date, Time]) || {}
   end
 
-  # Front matter of every `<root>/<dir>/*.md`, ordered by weight like Liquid's
-  # `sort: "weight"`. Equal weights have no guaranteed order there, so content
-  # gives every item its own weight; ties here fall back to file name.
+  # Front matter of every `<root>/<dir>/*.md`, ordered like the layouts'
+  # `sort_by_weight` (_plugins/weight_order.rb): by weight, which may be a
+  # fraction (the /admin picker writes midpoints), a tie broken on file name,
+  # items with no weight last.
   #
   # A missing or null `title:` is not blank to Jekyll: it fills one in from the
   # file name ("2-health-data-privacy.md" -> "2 Health Data Privacy", Jekyll's
@@ -34,7 +35,10 @@ module PersonRules
       fm = m && YAML.safe_load(m[1], permitted_classes: [Date, Time])
       fm["title"] ||= File.basename(f, ".*").split("-").map(&:capitalize).join(" ") if fm.is_a?(Hash)
       fm
-    end.compact.each_with_index.sort_by { |fm, i| [fm["weight"].to_i, i] }.map(&:first)
+    end.compact.each_with_index.sort_by do |fm, i|
+      w = Float(fm["weight"].to_s, exception: false)
+      [w.nil? ? 1 : 0, w || 0.0, i]
+    end.map(&:first)
   end
 
   def present(value)

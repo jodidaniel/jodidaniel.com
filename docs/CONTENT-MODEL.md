@@ -122,12 +122,12 @@ disposable build with coming-soon mode forced off, where a skip is a failure.
 
 Declared in `_config.yml` `collections:` with **`output: false`** (editable
 content, NOT standalone published pages) — **except `media`, which is
-`output: true`**; see "Media items are real pages" below. The layout reads each
-as `site.<collection> | sort: 'weight'` — **except `events`, sorted by
-`start_date`**, and **`media`, ordered by `sort_date`** (newest first); see
-"Upcoming Events are ordered by `start_date`, not `weight`" and "Writing, talks
-& press is ordered by date"
-below.
+`output: true`**; see "Media items are real pages" below. The layout reads
+Expertise, Experience, Accomplishments and Education as
+`site.<collection> | sort_by_weight` (see "Position in the list" below),
+**`media` by `sort_date`** (newest first) and **`events` by `start_date`**;
+see "Writing, talks & press is ordered by date" and "Upcoming Events are
+ordered by `start_date`, not `weight`" below.
 
 | Collection | Directory | Per-item fields |
 |------------|-----------|-----------------|
@@ -159,11 +159,13 @@ item without it would be hidden the first time someone saves it.
 published items only, and checks drafts separately (source rules hold, no built
 page, title absent from the home page).
 
-Each item is a front-matter-only `.md` file slugged `{{weight}}-{{slug}}`
-(e.g. `_expertise/1-digital-health-ai.md`). `weight` controls render order.
-**`events` is the one exception**: it is slugged `{{start_date}}-{{slug}}`
-instead, because there is no `weight` field to slug from — see below. New
-`media` items are slugged `{{slug}}` (no number) for the same reason.
+Each item is a front-matter-only `.md` file. **`events`** are slugged
+`{{start_date}}-{{slug}}`, and new media, Expertise, Experience,
+Accomplishments and Education items `{{slug}}` alone (Education names its
+file from the degree). Existing files keep their number prefix (e.g.
+`_expertise/1-digital-health-ai.md`); it no longer says where the item sits,
+and renaming one is not needed (for media, the file name is the live
+`/media/<slug>/` address).
 
 ### Writing, talks & press is ordered by date (cms-platform#1178)
 
@@ -197,6 +199,30 @@ added, and two adds in one category cannot collide.
 - **The 44 items migrated on 2026-12-04 kept their order exactly.** Where the
   day was not known, a day inside the stated month (or year) was picked; the
   PR that migrated them lists each date and its source.
+
+### Position in the list: Expertise, Experience, Accomplishments, Education (cms-platform#1179)
+
+These four sections are ordered in `/admin` with the platform's `position`
+picker ("Position in the list"), not a typed number. The editor sees the
+section's items in site order, with the one being edited highlighted, and
+moves it with the up and down arrows. What it saves is still `weight`: a move
+writes a number halfway between the new neighbors (so it can be a fraction,
+such as `2.5`), the top is the first item's number minus 1, the bottom the
+last plus 1. Only the edited file changes, and the picker never saves a number
+another item in the section has. A new item starts at the bottom. Education
+lists items by degree (it has no title field).
+
+Two backstops for a commit made outside `/admin`:
+
+- **A fixed order on a tie.** The layouts (`_layouts/home.html`,
+  `_includes/home-seo.html`) sort these sections with `sort_by_weight`
+  (`_plugins/weight_order.rb`): by weight, a tie broken on file name, items
+  with no weight last. Liquid's `sort` promises no order for equal weights.
+  `scripts/person_rules.rb` orders the same way. Tests:
+  `ruby scripts/test-weight-order.rb` (including two equal weights).
+- **A check.** `scripts/verify-build-artifacts.rb` fails when two items in one
+  of the four folders share a `weight`, naming both files. Hidden items (Show on
+  site off) count: the picker lists them too.
 
 ### Upcoming Events are ordered by `start_date`, not `weight` (Jodi's 2026-08-30 feedback)
 
