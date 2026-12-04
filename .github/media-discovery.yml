@@ -59,3 +59,8 @@ search_hints:
   - Jodi Daniel podcast
   - Jodi Daniel quoted health policy
   - Jodi Daniel former ONC director
+
+collections:
+  media:
+    # Date-ordered (cms-platform#1178): New mentions writes sort_date, no weight.
+    order_by: sort_date

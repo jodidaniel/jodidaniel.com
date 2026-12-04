@@ -10,6 +10,7 @@
 # Jekyll upgrade that changes `:slug` fails here rather than as a mystery 404 on a PR.
 
 require "minitest/autorun"
+require "date"
 require "tmpdir"
 require "fileutils"
 require_relative "media_rules"
@@ -20,7 +21,7 @@ class MediaRulesTest < Minitest::Test
   # --- #338: a blank optional field is an absent key ------------------------------------
 
   def test_missing_optional_fields_read_as_empty
-    fm = { "category" => "Press Coverage", "title" => "T", "weight" => 99 }
+    fm = { "category" => "Press Coverage", "title" => "T", "sort_date" => "2026-01-01" }
     %w[date_display link_label pdf_archive_file pdf_label].each do |key|
       assert_equal "", MediaRules.optional_text(fm, key), "#{key} absent should read as empty"
     end
@@ -31,6 +32,22 @@ class MediaRulesTest < Minitest::Test
     assert_equal "April 2025", MediaRules.optional_text(fm, "date_display")
     assert_equal "", MediaRules.optional_text(fm, "pdf_label")
     assert_equal "", MediaRules.optional_text(fm, "link_label")
+  end
+
+  # --- cms-platform#1178: the date orders media -----------------------------------------
+
+  def test_sort_date_may_be_blank_quoted_or_the_pickers_unquoted_date
+    [{}, { "sort_date" => "" }, { "sort_date" => nil }, { "sort_date" => "2026-05-14" },
+     { "sort_date" => Date.new(2026, 5, 14) }].each do |fm|
+      assert_nil MediaRules.sort_date_problem(fm), fm.inspect
+    end
+    assert_equal Date.new(2026, 5, 14), MediaRules.sort_date("sort_date" => "2026-05-14")
+  end
+
+  def test_a_sort_date_that_is_not_a_real_day_is_a_problem
+    ["2026-02-30", "May 2026", "2026-5-1", 2026].each do |bad|
+      refute_nil MediaRules.sort_date_problem("sort_date" => bad), bad.inspect
+    end
   end
 
   def test_front_matter_without_date_display_passes_the_date_rule

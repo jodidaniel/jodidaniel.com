@@ -124,16 +124,17 @@ Declared in `_config.yml` `collections:` with **`output: false`** (editable
 content, NOT standalone published pages) — **except `media`, which is
 `output: true`**; see "Media items are real pages" below. The layout reads
 Expertise, Experience, Accomplishments and Education as
-`site.<collection> | sort_by_weight` (see "Position in the list" below), media
-as `site.media | sort: 'weight'`, and **`events` by `start_date`**; see
-"Upcoming Events are ordered by `start_date`, not `weight`" below.
+`site.<collection> | sort_by_weight` (see "Position in the list" below),
+**`media` by `sort_date`** (newest first) and **`events` by `start_date`**;
+see "Writing, talks & press is ordered by date" and "Upcoming Events are
+ordered by `start_date`, not `weight`" below.
 
 | Collection | Directory | Per-item fields |
 |------------|-----------|-----------------|
 | `expertise`       | `_expertise/`       | `title`, `description`, `weight` |
 | `experience`      | `_experience/`      | `title`, `org`, `period`, `description`, `weight` |
 | `accomplishments` | `_accomplishments/` | `published` ("Show on site", first), `title`, `text`, `weight` |
-| `media`           | `_media/`           | `published` ("Show on site", first), `category`, `title`, `source`, `date_display` (optional), `article_url`, `link_label` (optional), `pdf_archive_file` (optional), `pdf_public` ("Let visitors download this PDF", default `false`), `pdf_label` (optional), `weight` |
+| `media`           | `_media/`           | `published` ("Show on site", first), `category`, `title`, `sort_date` ("Date", optional), `date_display` ("Show the date as", optional), `source`, `article_url`, `link_label` (optional), `pdf_archive_file` (optional), `pdf_public` ("Let visitors download this PDF", default `false`), `pdf_label` (optional) |
 | `education`       | `_education/`       | `degree`, `field`, `school`, `weight` |
 | `events`          | `_events/`          | `published` ("Show on site", first), `title`, `org`, `start_date`, `end_date` (optional), `date_display`, `location`, `session` (optional), `event_url` (optional) |
 
@@ -158,13 +159,46 @@ item without it would be hidden the first time someone saves it.
 published items only, and checks drafts separately (source rules hold, no built
 page, title absent from the home page).
 
-Each item is a front-matter-only `.md` file. `weight` controls render order.
-Media items are slugged `{{weight}}-{{slug}}`, **`events`**
-`{{start_date}}-{{slug}}` (there is no `weight` field to slug from — see
-below), and new Expertise, Experience, Accomplishments and Education items
-`{{slug}}` alone (Education names its file from the degree). Existing files
-keep their number prefix (e.g. `_expertise/1-digital-health-ai.md`); it no
-longer says where the item sits, and renaming one is not needed.
+Each item is a front-matter-only `.md` file. **`events`** are slugged
+`{{start_date}}-{{slug}}`, and new media, Expertise, Experience,
+Accomplishments and Education items `{{slug}}` alone (Education names its
+file from the degree). Existing files keep their number prefix (e.g.
+`_expertise/1-digital-health-ai.md`); it no longer says where the item sits,
+and renaming one is not needed (for media, the file name is the live
+`/media/<slug>/` address).
+
+### Writing, talks & press is ordered by date (cms-platform#1178)
+
+Media joins events as date-ordered. Each category lists **newest `sort_date`
+first, undated last, and ties by file name (A to Z)**, through the
+`newest_first` filter in `_plugins/media_order.rb` (`ruby
+scripts/test-media-order.rb`). Liquid's own `sort` does not promise to keep
+equal items in place, which is why it is a plugin. There is no order number,
+so there is nothing to keep unique and nothing to renumber when an item is
+added, and two adds in one category cannot collide.
+
+- **`sort_date`, never `date`.** Jekyll gives `date` its own meaning on a
+  document. It is "YYYY-MM-DD": the weekly search and hand edits write it
+  quoted; the `/admin` date picker saves it unquoted, which YAML reads as a
+  Date. Both mean the same day: the plugin, `scripts/media_rules.rb` and
+  `scripts/test-content-copy.rb` accept both, and anything else fails the
+  build. (Unlike `start_date`, a string widget would need the owner to type
+  the date; the picker is the point.)
+- **Only something ongoing has no date** (the Data Advisor blog, "Ongoing"),
+  and it is listed last. `scripts/test-content-copy.rb` fails on any other
+  undated item.
+- **`date_display` is an optional override**, labeled "Show the date as".
+  Blank prints the month and year of `sort_date` (the `media_when` filter);
+  it is kept only where the text is not "Month YYYY" ("2018", "1997",
+  "Ongoing"). A typed month or year must agree with the date
+  (`scripts/test-content-copy.rb`).
+- **The weekly search and New mentions write the same shape**: the site sets
+  `collections.media.order_by: sort_date` in `.github/media-discovery.yml`,
+  so a find is added as one file with its date and no neighbor is touched
+  (cms-platform `docs/MEDIA-DISCOVERY.md`).
+- **The 44 items migrated on 2026-12-04 kept their order exactly.** Where the
+  day was not known, a day inside the stated month (or year) was picked; the
+  PR that migrated them lists each date and its source.
 
 ### Position in the list: Expertise, Experience, Accomplishments, Education (cms-platform#1179)
 
@@ -240,9 +274,8 @@ the panel stays on the record. An event she only attended (blank "Your
 session", per its `/admin` hint) has no talk to record, so it can simply be
 deleted, or left to drop off on its own (confirm with her first: she may have
 spoken anyway). The DHNY
-Summit was removed this way; ADAPT moved to Talks & Panels on 2026-10-31 and DirectTrust on 2026-11-04. Talks & Panels lists newest first, so give the
-moved item the lowest `weight` and bump the others (`scripts/test-content-copy.rb`
-checks the order). An in-browser
+Summit was removed this way; ADAPT moved to Talks & Panels on 2026-10-31 and DirectTrust on 2026-11-04. Talks & Panels lists newest first by
+its Date, so give the moved item the talk's date. An in-browser
 upcoming/past split on one Speaking list is planned for the restructure and
 is not built yet.
 
@@ -276,16 +309,12 @@ each GROUP's category blocks in their own `.media-grid` under a group
 heading — Group A renders before Group B, so authored work always lists
 above appearances/coverage.
 
-**Re-filing an item into the new taxonomy means changing `category` (and
-sometimes `weight`), never the filename.** Item files are slugged
-`{{weight}}-{{slug}}.md` at creation time, but the slug is not re-derived
-when `weight` changes later — **renaming a `_media/*.md` file breaks the
-live URL it already publishes at** (see "Media items are real pages" below),
-so the split above was done by editing front matter only. The result: a
-file's numeric prefix no longer necessarily matches its current `weight` —
-this already had precedent before the split
-(`1-fda-introduces-….md` has always carried `weight: 0`) and is expected,
-not a bug to "fix" by renaming.
+**Re-filing an item into the new taxonomy means changing `category`, never
+the filename.** **Renaming a `_media/*.md` file breaks the live URL it already
+publishes at** (see "Media items are real pages" below). Items made before
+2026-12-04 keep the number prefix they were created with (`8-directtrust-…`);
+it means nothing now and is not a bug to "fix" by renaming. New items get no
+prefix.
 
 **Media item `.md` files live FLAT in `_media/` (no subdirectories).** They
 used to be organized into category subfolders (`_media/policy/` etc.), but a
@@ -293,8 +322,7 @@ Decap **folder collection reads its `folder:` NON-recursively** — so the neste
 files were invisible in `/admin` (the collection showed zero entries) even
 though Jekyll's `site.media` reads them recursively and the live page rendered
 fine. Grouping is by the `category` FIELD, never the path, so flattening is
-loss-free; keep new items flat (Decap writes `{{weight}}-{{slug}}.md` into
-`_media/`).
+loss-free; keep new items flat (Decap writes `{{slug}}.md` into `_media/`).
 
 ### Media items are real pages, and NEVER use a front-matter `url:`
 

@@ -280,7 +280,12 @@
         {%- endcomment -%}
         {%- assign media_authored_cats = "Articles & Commentary|Briefs, Testimony & Reports" | split: "|" -%}
         {%- assign media_coverage_cats = "Talks & Panels|Podcasts & Interviews|Press Coverage" | split: "|" -%}
-        {%- assign all_media_sorted = site.media | sort: 'weight' -%}
+        {%- comment -%}
+          Each category lists newest date first, undated last, ties by file
+          name: the `newest_first` filter in _plugins/media_order.rb, not a
+          typed number (cms-platform#1178).
+        {%- endcomment -%}
+        {%- assign all_media_sorted = site.media -%}
         {%- if all_media_sorted and all_media_sorted != empty -%}
         <section id="media" class="sec sec-index" data-reveal>
             <div class="wrap sec-grid">
@@ -316,7 +321,7 @@
             {%- endif -%}
             <div class="media-grid">
                 {%- for category in group_cats -%}
-                  {%- assign category_items = all_media_sorted | where: "category", category -%}
+                  {%- assign category_items = all_media_sorted | where: "category", category | newest_first -%}
                   {%- if category_items and category_items != empty -%}
                   <details class="media-category" open>
                       <summary><h3><span class="cat-name">{{ category | escape }}</span><span class="cat-count">{{ category_items.size | escape }}</span></h3></summary>
@@ -327,7 +332,8 @@
                               <a href="{{ item.url | relative_url | escape }}">
                                   <span class="m-title">{{ item.title | escape }}</span>
                                   <span class="m-meta"><span class="source">{{ item.source | escape }}</span>
-                                  {%- if item.date_display and item.date_display != "" %} <span class="m-date">{{ item.date_display | escape }}</span>{%- endif -%}
+                                  {%- assign item_when = item | media_when -%}
+                                  {%- if item_when != "" %} <span class="m-date">{{ item_when | escape }}</span>{%- endif -%}
                                   </span>
                               </a>
                           </li>
