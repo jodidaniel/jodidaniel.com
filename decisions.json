@@ -55,6 +55,17 @@
       },
       "kind": "past_talk",
       "live": true
+    },
+    "c20dfaec478db3df": {
+      "decision": "added",
+      "at": "2026-12-04T17:13:24.932Z",
+      "by": "Adam-S-Daniel",
+      "draft": {
+        "number": 660,
+        "branch": "cms/media/2026-year-in-preview-ai-regulatory-developments-for"
+      },
+      "kind": "authored_article",
+      "live": true
     }
   }
 }
