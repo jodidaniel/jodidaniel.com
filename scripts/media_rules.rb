@@ -69,11 +69,32 @@ module MediaRules
     name.gsub(SLUGIFY_FALLBACK_RE, "-").gsub(/\A-+|-+\z/, "").downcase
   end
 
+  # The `item.slug` Liquid sees for a `_media/<name>.md` file, as Jekyll 4.4.1's
+  # Document#populate_title sets it: a front-matter `slug` wins; otherwise the file
+  # name, minus a leading YYYY-MM-DD- date and any trailing dots. Not slugified, unlike
+  # the page address `page_slug` gives.
+  def item_slug(source_path, front_matter = nil)
+    override = front_matter.is_a?(Hash) ? front_matter["slug"] : nil
+    return override.to_s unless override.nil?
+
+    name = File.basename(source_path, ".md")
+    dated = name.match(/\A\d{2,4}-\d{1,2}-\d{1,2}-(.*)\z/)
+    (dated ? dated[1] : name).sub(/\.*\z/, "")
+  end
+
+  # True when the home page renders this `_media` item's row: _layouts/home.html gives
+  # each row `id="media-{{ item.slug | escape }}"`. The id names one file, so a hidden
+  # item that shares its title with a shown one (the same talk given twice) is not
+  # mistaken for it, as a title match would be.
+  def row_rendered?(html, source_path, front_matter = nil)
+    html.include?(%(id="media-#{CGI.escapeHTML(item_slug(source_path, front_matter))}"))
+  end
+
   # True when the home page renders an item with exactly this title. The home layout
-  # prints each title as the whole text of one element (`<span class="m-title">` for
-  # media, `<h3>` for accomplishments), Liquid-escaped, so the title is matched between
-  # `>` and `<`. A plain substring test would flag a hidden "Medical Privacy" whenever a
-  # shown item's title merely contains those words, and fail the owner's publish.
+  # prints each title as the whole text of one element (`<h3>` for accomplishments),
+  # Liquid-escaped, so the title is matched between `>` and `<`. A plain substring test
+  # would flag a hidden "Medical Privacy" whenever a shown item's title merely contains
+  # those words, and fail the owner's publish.
   def title_rendered?(html, title)
     return false if title.to_s.empty?
 

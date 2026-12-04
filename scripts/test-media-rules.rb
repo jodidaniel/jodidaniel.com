@@ -148,6 +148,22 @@ class MediaRulesTest < Minitest::Test
     end
   end
 
+  # --- a hidden media item is found by its row id, so a shared title is not a leak ---
+
+  def test_item_slug_follows_jekyll_populate_title
+    assert_equal "2005-ahla-teleconference", MediaRules.item_slug("/repo/_media/2005-ahla-teleconference.md")
+    assert_equal "talk", MediaRules.item_slug("/repo/_media/2005-02-01-talk.md"), "a dated name loses its date"
+    assert_equal "a.b", MediaRules.item_slug("/repo/_media/a.b...md")
+    assert_equal "Custom", MediaRules.item_slug("/repo/_media/x.md", { "slug" => "Custom" })
+  end
+
+  def test_row_rendered_tells_apart_two_items_with_one_title
+    html = %(<li id="media-2005-ahla-annual"><span class="m-title">Interoperable Electronic Health Records</span></li>)
+    assert MediaRules.row_rendered?(html, "/repo/_media/2005-ahla-annual.md")
+    refute MediaRules.row_rendered?(html, "/repo/_media/2005-ahla-teleconference.md"), "same title, different file"
+    assert MediaRules.row_rendered?(%(<li id="media-a&amp;b">), "/repo/_media/a&b.md"), "escaped as Liquid writes it"
+  end
+
   # --- a hidden item's title is matched as a whole rendered title, not a substring ---
 
   def test_title_rendered_matches_whole_title_element_only
