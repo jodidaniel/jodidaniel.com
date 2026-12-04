@@ -1588,6 +1588,51 @@ check(failures, "no admin label/hint/validation message uses developer vocabular
 end
 jargon_offenders.each { |(kind, text)| puts "       ^ #{kind}: #{text}" }
 
+# "Publish" and "Draft" each mean ONE thing in /admin (cms-platform#1177):
+# Publish is the button, Draft is saved changes not yet published, and the
+# "Show on site" switch is shown/hidden. The owner read the button and the
+# switch as the same action while "draft" named a switched-off item and
+# "publish" named the PDF switch. The platform runs the same two rules on its
+# own YAML (e2e/publish-words-lint.test.js); this runs them on the seam plus
+# the resolved PDF fields.
+publish_offenders = []
+draft_offenders = []
+walk_fields = lambda do |node|
+  case node
+  when Hash
+    is_field = node["name"].is_a?(String) && node["widget"].is_a?(String)
+    if is_field && node["label"].is_a?(String) && node["label"] =~ /publish/i && node["name"] != "publish_date"
+      publish_offenders << "#{node["name"]}: #{node["label"]}"
+    end
+    if is_field && node["name"] == "published"
+      %w[label hint].each { |k| draft_offenders << "published #{k}: #{node[k]}" if node[k].is_a?(String) && node[k] =~ /draft/i }
+    end
+    Array(node["view_filters"]).each do |vf|
+      next unless vf.is_a?(Hash) && vf["label"].is_a?(String)
+      publish_offenders << "list filter: #{vf["label"]}" if vf["label"] =~ /publish/i
+      draft_offenders << "list filter: #{vf["label"]}" if vf["field"] == "published" && vf["label"] =~ /draft/i
+    end
+    if node["summary"].is_a?(String)
+      node["summary"].scan(/\{\{[^}]*\}\}/).each do |clause|
+        draft_offenders << "summary: #{clause}" if clause =~ /\bpublished\b/ && clause =~ /draft/i
+      end
+    end
+    node.each_value { |v| walk_fields.call(v) }
+  when Array
+    node.each { |v| walk_fields.call(v) }
+  end
+end
+walk_fields.call(seam_yaml)
+%w[pdf_archive_file pdf_public pdf_label].each { |name| walk_fields.call(media_admin_fields[name]) }
+check(failures, "no admin field label says \"publish\" except Publish Date (the button owns the word)") do
+  publish_offenders.empty?
+end
+publish_offenders.each { |text| puts "       ^ #{text}" }
+check(failures, "no Show on site label, hint, filter or summary says \"draft\" (draft means unpublished changes)") do
+  draft_offenders.empty?
+end
+draft_offenders.each { |text| puts "       ^ #{text}" }
+
 # ---------------------------------------------------------------------------
 # Share titles + Person data (audit #4/#5). The Person facts, the share titles
 # and the media pages' schema only exist once coming-soon mode is off (coming-soon-off pass);

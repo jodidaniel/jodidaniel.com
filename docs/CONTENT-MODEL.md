@@ -133,15 +133,26 @@ below.
 |------------|-----------|-----------------|
 | `expertise`       | `_expertise/`       | `title`, `description`, `weight` |
 | `experience`      | `_experience/`      | `title`, `org`, `period`, `description`, `weight` |
-| `accomplishments` | `_accomplishments/` | `title`, `text`, `published` ("Show on site"), `weight` |
-| `media`           | `_media/`           | `category`, `title`, `sort_date` ("Date", optional), `date_display` ("Show the date as", optional), `source`, `article_url`, `link_label` (optional), `pdf_archive_file` (optional), `pdf_public` (default `false`), `pdf_label` (optional), `published` ("Show on site") |
+| `accomplishments` | `_accomplishments/` | `published` ("Show on site", first), `title`, `text`, `weight` |
+| `media`           | `_media/`           | `published` ("Show on site", first), `category`, `title`, `sort_date` ("Date", optional), `date_display` ("Show the date as", optional), `source`, `article_url`, `link_label` (optional), `pdf_archive_file` (optional), `pdf_public` ("Let visitors download this PDF", default `false`), `pdf_label` (optional) |
 | `education`       | `_education/`       | `degree`, `field`, `school`, `weight` |
-| `events`          | `_events/`          | `title`, `org`, `start_date`, `end_date` (optional), `date_display`, `location`, `session` (optional), `event_url` (optional), `published` ("Show on site") |
+| `events`          | `_events/`          | `published` ("Show on site", first), `title`, `org`, `start_date`, `end_date` (optional), `date_display`, `location`, `session` (optional), `event_url` (optional) |
 
-**Drafts: `published` ("Show on site").** `accomplishments`, `media` and `events` carry
-Jekyll's own `published` key as a boolean in `/admin`. Off (`published: false`)
-keeps the item in the repo and in `/admin` but out of `site.<collection>`, so it
-renders nowhere and a media draft gets no `/media/<slug>/` page. Every committed
+**Hidden items: `published` ("Show on site").** `accomplishments`, `media`
+and `events` carry Jekyll's own `published` key as a boolean in `/admin`. Off
+(`published: false`) keeps the item in the repo and in `/admin` but out of
+`site.<collection>`, so it renders nowhere and a hidden media item gets no
+`/media/<slug>/` page.
+
+The words follow one model (cms-platform#1177): **Publish** is the button
+only, **Draft** means saved changes not yet published, and the switch's states
+are **shown** and **hidden**. So the switch's hint never says "draft"; it reads
+"You do not need to touch this to publish. Turn it off only to hide an item
+without deleting it." It is the FIRST field, directly under the status bar
+whose wording depends on it, and the platform's `switch-state-line.js` says its
+state in words beside it. `scripts/verify-build-artifacts.rb` fails a field
+label that says "publish" (other than a Publish Date) or a `published` label,
+hint, filter or summary that says "draft". Every committed
 item states the key explicitly: Decap shows a **missing** boolean as off, so an
 item without it would be hidden the first time someone saves it.
 `scripts/verify-build-artifacts.rb` runs its built-output media checks over the
@@ -435,11 +446,11 @@ verifier's withhold assertion checks that the built page contains no
 `/media-pdfs/` href **and not even the file name**, rather than just checking
 that no button rendered.
 
-**3. Opening the gate is an editor's explicit act.** Ticking *"Publish this PDF
-on jodidaniel.com"* in `/admin` is the whole opt-in. The shared platform hint
+**3. Opening the gate is an editor's explicit act.** Turning on *"Let visitors
+download this PDF"* in `/admin` is the whole opt-in. The shared platform hint
 keeps the rule site-neutral: publish only when the owner has permission, owns
 the rights, the work is in the public domain, or the publisher has cleared it.
-The hostname is filled from the routed admin host at runtime.
+The hint's hostname is filled from the routed admin host at runtime.
 
 The href is **derived, never authored** — `/media-pdfs/<pdf_archive_file>` — so
 an editor cannot type a URL that bypasses the gate.
@@ -509,7 +520,7 @@ CI never reads the private archive; only the deploy's
 object is missing. So on the coming-soon-off pass the verifier writes a stand-in file,
 where that script would put it, for **every** `pdf_public: true` entry in the
 copy's `_media`, real ones as well as the synthetic fixtures, whenever the
-deploy would accept the name. Ticking "Publish this PDF" on a real entry with a
+deploy would accept the name. Turning on "Let visitors download this PDF" on a real entry with a
 valid name therefore keeps `site-verify` green and the CMS pull request
 mergeable; if the object was never uploaded, the deploy is what stops it, by
 failing instead of shipping a "Download PDF" button that 404s. (An earlier
