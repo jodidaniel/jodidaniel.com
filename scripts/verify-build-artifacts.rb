@@ -42,6 +42,7 @@ require "tmpdir"
 require_relative "media_rules"
 require_relative "person_rules"
 require_relative "a11y_rules"
+require_relative "../_plugins/weight_order"
 # After a11y_rules, which may put the bundle on the load path: a `require "json"` before it
 # activates the default json gem, and `bundler/setup` then dies on the Gemfile.lock pin.
 require "json"
@@ -187,6 +188,25 @@ unless OPEN_PASS
   $stdout.flush
   inline_css_passed = system(RbConfig.ruby, File.join(__dir__, "test-inline-css.rb"))
   check(failures, "scripts/test-inline-css.rb passes (output above)") { inline_css_passed == true }
+
+  puts "== unit tests: scripts/test-weight-order.rb =="
+  $stdout.flush
+  # The four weight-ordered sections build in a fixed order (_plugins/weight_order.rb).
+  weight_order_passed = system(RbConfig.ruby, File.join(__dir__, "test-weight-order.rb"))
+  check(failures, "scripts/test-weight-order.rb passes (output above)") { weight_order_passed == true }
+
+  # cms-platform#1179: /admin's position picker never saves a weight another
+  # item in the section has, but a hand edit or an agent's commit can. The
+  # layouts still build a fixed order (a tie goes to the file name), yet the
+  # editor's list and the page would disagree about which comes first, so a
+  # shared weight fails here, naming both files.
+  puts "== Expertise, Experience, Accomplishments, Education: no two items share a position =="
+  JodiWeightOrder.duplicates(File.expand_path("..", __dir__)).each do |folder, weight, a, b|
+    check(failures, "#{folder}: #{a} and #{b} share weight #{format("%g", weight)}; give one of them its own place in /admin") { false }
+  end
+  check(failures, "every item in the four sections has its own weight") do
+    JodiWeightOrder.duplicates(File.expand_path("..", __dir__)).empty?
+  end
 end
 
 def read(path)

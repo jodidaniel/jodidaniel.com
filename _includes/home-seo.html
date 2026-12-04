@@ -31,7 +31,7 @@
 
 {%- comment -%} Current role: the first Experience item (by weight) whose period says "present", any case. {%- endcomment -%}
 {%- assign current_job = nil -%}
-{%- assign experience_sorted = site.experience | sort: "weight" -%}
+{%- assign experience_sorted = site.experience | sort_by_weight -%}
 {%- for job in experience_sorted -%}
   {%- assign period_lc = job.period | downcase -%}
   {%- if current_job == nil and period_lc contains "present" -%}{%- assign current_job = job -%}{%- endif -%}
@@ -46,12 +46,12 @@
 {%- assign same_as = same_as | uniq -%}
 {%- comment -%} Names only: an item left blank in /admin is skipped, never emitted as null. {%- endcomment -%}
 {%- assign schools = "" | split: "," -%}
-{%- assign education_sorted = site.education | sort: "weight" -%}
+{%- assign education_sorted = site.education | sort_by_weight -%}
 {%- for item in education_sorted -%}
   {%- if item.school and item.school != "" -%}{%- assign schools = schools | push: item.school -%}{%- endif -%}
 {%- endfor -%}
 {%- assign areas = "" | split: "," -%}
-{%- assign expertise_sorted = site.expertise | sort: "weight" -%}
+{%- assign expertise_sorted = site.expertise | sort_by_weight -%}
 {%- for item in expertise_sorted -%}
   {%- if item.title and item.title != "" -%}{%- assign areas = areas | push: item.title -%}{%- endif -%}
 {%- endfor -%}
