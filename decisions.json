@@ -11,6 +11,17 @@
       },
       "kind": "press",
       "live": true
+    },
+    "7ea1ef7b165594bb": {
+      "decision": "added",
+      "at": "2026-12-04T17:12:02.695Z",
+      "by": "Adam-S-Daniel",
+      "draft": {
+        "number": 656,
+        "branch": "cms/media/ocr-finalizes-long-awaited-hipaa-privacy-rule-changes"
+      },
+      "kind": "authored_article",
+      "live": true
     }
   }
 }
