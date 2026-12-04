@@ -4,6 +4,7 @@
 # file of their own so scripts/test-media-rules.rb can test them without a Jekyll build.
 # `scripts/` is excluded from the Jekyll build (_config.yml), so this is never published.
 
+require "cgi"
 require_relative "../_plugins/media_order"
 
 module MediaRules
@@ -66,6 +67,17 @@ module MediaRules
   # leading/trailing "-" are stripped, then lower-cased.
   def fallback_slug(name)
     name.gsub(SLUGIFY_FALLBACK_RE, "-").gsub(/\A-+|-+\z/, "").downcase
+  end
+
+  # True when the home page renders an item with exactly this title. The home layout
+  # prints each title as the whole text of one element (`<span class="m-title">` for
+  # media, `<h3>` for accomplishments), Liquid-escaped, so the title is matched between
+  # `>` and `<`. A plain substring test would flag a hidden "Medical Privacy" whenever a
+  # shown item's title merely contains those words, and fail the owner's publish.
+  def title_rendered?(html, title)
+    return false if title.to_s.empty?
+
+    [CGI.escapeHTML(title), title].uniq.any? { |form| html.include?(">#{form}<") }
   end
 
   # True when the item's own page shows a PDF button: the three conditions in

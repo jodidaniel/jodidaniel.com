@@ -147,4 +147,16 @@ class MediaRulesTest < Minitest::Test
       refute File.exist?(MediaRules.page_path(site, EM_DASH_FILE))
     end
   end
+
+  # --- a hidden item's title is matched as a whole rendered title, not a substring ---
+
+  def test_title_rendered_matches_whole_title_element_only
+    html = %(<li><span class="m-title">HIPAA Privacy Regulations: 2002 Modifications</span></li>) +
+           %(<h3>Health IT &amp; Privacy</h3><span class="m-title">It&#39;s &quot;Here&quot;</span>)
+    assert MediaRules.title_rendered?(html, "HIPAA Privacy Regulations: 2002 Modifications")
+    refute MediaRules.title_rendered?(html, "HIPAA Privacy Regulations"), "a shown title that merely contains a hidden one is not the hidden one"
+    assert MediaRules.title_rendered?(html, "Health IT & Privacy"), "escaped ampersand"
+    assert MediaRules.title_rendered?(html, %(It's "Here")), "escaped quotes, as Liquid's escape writes them"
+    refute MediaRules.title_rendered?(html, "")
+  end
 end

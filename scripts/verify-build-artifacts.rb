@@ -671,7 +671,7 @@ end
 home_for_drafts = read(File.join(SITE, "index.html")).to_s
 draft_titles.reject(&:empty?).each do |title|
   check(failures, "home page does not show the draft #{title.inspect}") do
-    !home_for_drafts.include?(CGI.escapeHTML(title)) && !home_for_drafts.include?(title)
+    !MediaRules.title_rendered?(home_for_drafts, title)
   end
 end
 
