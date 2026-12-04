@@ -2159,3 +2159,12 @@ body:has(.media-list li:target) .portrait figcaption {
         rotate: 0deg;
     }
 }
+
+/* upcoming-events.js hides past events, and the section and its nav pill
+   once none are left; [hidden] must win over their display rules. */
+.event-item[hidden],
+#events[hidden],
+.intro-nav li[hidden],
+.rh-nav a[hidden] {
+    display: none;
+}

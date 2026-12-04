@@ -7,5 +7,6 @@ article_url: "https://www.genome.gov/10002393/genetic-testing-reportexecutive-su
 link_label: "Read the report"
 pdf_archive_file: "7-genetic-testing.pdf"
 pdf_public: false
+published: true
 weight: 3
 ---

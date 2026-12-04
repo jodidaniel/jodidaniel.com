@@ -131,10 +131,20 @@ below.
 |------------|-----------|-----------------|
 | `expertise`       | `_expertise/`       | `title`, `description`, `weight` |
 | `experience`      | `_experience/`      | `title`, `org`, `period`, `description`, `weight` |
-| `accomplishments` | `_accomplishments/` | `title`, `text`, `weight` |
-| `media`           | `_media/`           | `category`, `title`, `source`, `date_display` (optional), `article_url`, `link_label` (optional), `pdf_archive_file` (optional), `pdf_public` (default `false`), `pdf_label` (optional), `weight` |
+| `accomplishments` | `_accomplishments/` | `title`, `text`, `published` ("Show on site"), `weight` |
+| `media`           | `_media/`           | `category`, `title`, `source`, `date_display` (optional), `article_url`, `link_label` (optional), `pdf_archive_file` (optional), `pdf_public` (default `false`), `pdf_label` (optional), `published` ("Show on site"), `weight` |
 | `education`       | `_education/`       | `degree`, `field`, `school`, `weight` |
-| `events`          | `_events/`          | `title`, `org`, `start_date`, `date_display`, `location`, `session` (optional), `event_url` (optional) |
+| `events`          | `_events/`          | `title`, `org`, `start_date`, `end_date` (optional), `date_display`, `location`, `session` (optional), `event_url` (optional) |
+
+**Drafts: `published` ("Show on site").** `accomplishments` and `media` carry
+Jekyll's own `published` key as a boolean in `/admin`. Off (`published: false`)
+keeps the item in the repo and in `/admin` but out of `site.<collection>`, so it
+renders nowhere and a media draft gets no `/media/<slug>/` page. Every committed
+item states the key explicitly: Decap shows a **missing** boolean as off, so an
+item without it would be hidden the first time someone saves it.
+`scripts/verify-build-artifacts.rb` runs its built-output media checks over the
+published items only, and checks drafts separately (source rules hold, no built
+page, title absent from the home page).
 
 Each item is a front-matter-only `.md` file slugged `{{weight}}-{{slug}}`
 (e.g. `_expertise/1-digital-health-ai.md`). `weight` controls render order.
@@ -171,19 +181,26 @@ each forced by what the section actually needs:
   from Liquid, so this collection's field is named `event_url` from the
   start rather than hitting that trap a second time.
 
-**Past events are not auto-hidden — deliberately.** The layout renders every
-event in `site.events`, with no date-based filter to drop ones that have
-already happened. Filtering on "today" would make the rendered page depend
-on the moment it was *built*, not on its content — exactly the
-non-determinism the platform's visual-regression lane and this repo's own
-test rules (AGENTS.md: "no reliance on wall-clock time") forbid. The owner
-moves a finished event out of Upcoming Events herself once it has passed:
-add it under Writing, talks & press as a "Talks & Panels" entry (event name or her
+**Past events drop off in the visitor's browser, not at build time.** The
+build still renders every event in `site.events`: filtering on "today" there
+would make the page depend on the moment it was *built*, the non-determinism
+the visual-regression lane and the repo's test rules forbid, and a finished
+event would linger until the next deploy anyway. Instead each `.event-item`
+carries `data-event-end` (`end_date`, else `start_date`), and
+`assets/js/upcoming-events.js` hides it once that day has passed in the
+visitor's time zone, then hides the section and its nav pill when none are
+left (`scripts/test-upcoming-events.mjs`, with the date injected). Set
+`end_date` on a multi-day event or it leaves after its first day. Without
+JavaScript every event still shows.
+
+Hiding is not recording: a talk she gave still belongs under Writing, talks &
+press. To keep one, add it as a "Talks & Panels" entry (event name or her
 session title, host, month and year, the event page as the link), then delete
 the event entry. UNIFY was moved this way on 2026-10-05 rather than deleted, so
 the panel stays on the record. An event she only attended (blank "Your
-session", per its `/admin` hint) has no talk to record, so it is deleted
-instead (confirm with her first: she may have spoken anyway). The DHNY
+session", per its `/admin` hint) has no talk to record, so it can simply be
+deleted, or left to drop off on its own (confirm with her first: she may have
+spoken anyway). The DHNY
 Summit was removed this way; ADAPT moved to Talks & Panels on 2026-10-31 and DirectTrust on 2026-11-04. Talks & Panels lists newest first, so give the
 moved item the lowest `weight` and bump the others (`scripts/test-content-copy.rb`
 checks the order). An in-browser

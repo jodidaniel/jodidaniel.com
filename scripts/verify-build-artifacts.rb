@@ -172,6 +172,11 @@ unless OPEN_PASS
   event_media_polish_passed = system(RbConfig.ruby, File.join(__dir__, "test-event-media-polish.rb"))
   check(failures, "scripts/test-event-media-polish.rb passes (output above)") { event_media_polish_passed == true }
 
+  puts "== unit tests: scripts/test-upcoming-events.mjs =="
+  $stdout.flush
+  upcoming_events_passed = system("node", "--test", File.join(__dir__, "test-upcoming-events.mjs"))
+  check(failures, "scripts/test-upcoming-events.mjs passes (output above)") { upcoming_events_passed == true }
+
   puts "== unit tests: scripts/test-photo-shape.rb =="
   $stdout.flush
   # The About photo's frame follows the uploaded file's shape (_plugins/photo_shape.rb).
@@ -369,8 +374,31 @@ puts "== media items resolve (no 404) =="
 # `output: false` that address was never written and all 15 links 404'd
 # (proven on preview-pr176 before the fix). The outbound article link now
 # lives in `article_url`, and each item renders a real page.
-media_src = Dir[File.join(ROOT, "_media", "*.md")].sort
+# Drafts (`published: false`, the "Show on site" switch in /admin) are dropped
+# from `site.media` by Jekyll, so every built-output check below runs over the
+# published entries only. The drafts get their own block right after: their
+# source rules still hold, and they must NOT reach the built site.
+media_src_all = Dir[File.join(ROOT, "_media", "*.md")].sort
+media_drafts = media_src_all.select { |src| media_front_matter(src)&.fetch("published", true) == false }
+media_src = media_src_all - media_drafts
 check(failures, "_media/ has entries to check") { !media_src.empty? }
+
+media_drafts.each do |src|
+  slug = File.basename(src, ".md")
+  fm = media_front_matter(src) || {}
+  check(failures, "draft _media/#{slug}.md has no built page") do
+    !File.exist?(MediaRules.page_path(SITE, src, fm))
+  end
+  check(failures, "draft _media/#{slug}.md uses `article_url:`, not the shadowed `url:`") do
+    fm.key?("article_url") && !fm.key?("url")
+  end
+  check(failures, "draft _media/#{slug}.md date_display is Month YYYY, a bare year, or \"Ongoing\"") do
+    MediaRules.date_display_problem(fm).nil?
+  end
+  check(failures, "draft _media/#{slug}.md source carries no 4-digit year") do
+    !MediaRules.optional_text(fm, "source").match?(/\b\d{4}\b/)
+  end
+end
 
 media_src.each do |src|
   slug = File.basename(src, ".md")
@@ -578,6 +606,20 @@ end
 check(failures, "jodidaniel.css skips the fade-in when a media item is the :target (issue #359)") do
   css = read(File.join(SITE, "assets", "css", "jodidaniel.css")).to_s
   css.match?(/body:has\(\.media-list li:target\)\s+\.animate-in\s*\{[^}]*animation:\s*none/)
+end
+
+# Drafts stay off the page. Meaningful on the coming-soon-off pass, where the
+# home page renders every section; on the committed pass it holds trivially.
+draft_titles = media_drafts.map { |src| (media_front_matter(src) || {})["title"].to_s }
+draft_titles += Dir[File.join(ROOT, "_accomplishments", "*.md")].filter_map do |src|
+  fm = media_front_matter(src)
+  fm["title"].to_s if fm && fm["published"] == false
+end
+home_for_drafts = read(File.join(SITE, "index.html")).to_s
+draft_titles.reject(&:empty?).each do |title|
+  check(failures, "home page does not show the draft #{title.inspect}") do
+    !home_for_drafts.include?(CGI.escapeHTML(title)) && !home_for_drafts.include?(title)
+  end
 end
 
 # Every media link the home page actually renders must resolve to a built file.
@@ -1001,6 +1043,12 @@ media_src.each do |src|
     KNOWN_MEDIA_CATEGORIES.include?(category)
   end
 end
+media_drafts.each do |src|
+  category = (media_front_matter(src) || {})["category"]
+  check(failures, "draft _media/#{File.basename(src, ".md")}.md category #{category.inspect} is one of the five known values") do
+    KNOWN_MEDIA_CATEGORIES.include?(category)
+  end
+end
 
 # Leg 1 (the seam) vs leg 2 (the layout): the seam's `category` options must
 # equal the UNION of _layouts/home.html's two category lists. The seam is
@@ -1129,6 +1177,15 @@ events_src.each do |src|
     # entry drifts.
     fm["start_date"].is_a?(String) && fm["start_date"].match?(EVENT_DATE_RE)
   end
+  # end_date is optional; when set it must be the same quoted ISO shape (the
+  # browser compares it as a string to drop a finished event) and not before
+  # the start, or the event would vanish before it began.
+  if fm.key?("end_date") && !(fm["end_date"].nil? || fm["end_date"] == "")
+    check(failures, "_events/#{slug}.md end_date is a String \"YYYY-MM-DD\" on or after start_date") do
+      fm["end_date"].is_a?(String) && fm["end_date"].match?(EVENT_DATE_RE) &&
+        fm["start_date"].is_a?(String) && fm["end_date"] >= fm["start_date"]
+    end
+  end
   check(failures, "_events/#{slug}.md has a non-empty title") do
     fm["title"].is_a?(String) && !fm["title"].strip.empty?
   end
@@ -1153,12 +1210,20 @@ if home_html_for_events && home_html_for_events.include?('<section id="events"')
     check(failures, "built home page includes event title #{title.inspect}") do
       home_html_for_events.include?(title)
     end
+    event_end = fm["end_date"].to_s.empty? ? fm["start_date"].to_s : fm["end_date"].to_s
+    check(failures, "built home page marks #{title.inspect} with data-event-end=\"#{event_end}\" (drops off once it ends)") do
+      home_html_for_events.include?(%(data-event-end="#{event_end}"))
+    end
     date_display = fm["date_display"].to_s
     next if date_display.empty? # guarded {% if %} in the layout; nothing to find
 
     check(failures, "built home page includes event date_display #{date_display.inspect}") do
       home_html_for_events.include?(date_display)
     end
+  end
+
+  check(failures, "built home page loads assets/js/upcoming-events.js after the events section") do
+    home_html_for_events.include?('<script src="/assets/js/upcoming-events.js"></script>')
   end
 
   expected_order = events_by_slug.values.sort_by { |fm| fm["start_date"].to_s }.map { |fm| fm["title"].to_s }
@@ -1336,7 +1401,7 @@ end
 events_seam = seam_yaml.is_a?(Array) ? seam_yaml.find { |c| c.is_a?(Hash) && c["name"] == "events" } : nil
 check(failures, "admin seam has an `events` folder collection") { !events_seam.nil? }
 events_seam_field_names = (events_seam && events_seam["fields"]).to_a.filter_map { |f| f["name"] if f.is_a?(Hash) }.sort
-expected_event_fields = %w[date_display event_url location org session start_date title].sort
+expected_event_fields = %w[date_display end_date event_url location org session start_date title].sort
 check(
   failures,
   "admin seam's events fields == what the layout reads -- seam has #{events_seam_field_names.inspect}, " \

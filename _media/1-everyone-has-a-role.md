@@ -5,5 +5,6 @@ source: "Fierce Healthcare"
 date_display: ""
 article_url: "https://www.fiercehealthcare.com/mobile/crowell-moring-partner-jodi-daniel-talks-mhealth-security-and-privacy-and-what-needs-to-be"
 link_label: "Read the interview"
-weight: 2
+published: true
+weight: 4
 ---
