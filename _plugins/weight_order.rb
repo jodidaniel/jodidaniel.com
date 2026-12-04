@@ -53,8 +53,8 @@ module JodiWeightOrder
 
   # Pairs of files in one section folder that share a weight, as
   # [[folder, weight, file_a, file_b], ...], file names relative to root.
-  # Read from the source front matter, so a draft (`published: false`) counts
-  # too: the picker lists it, and it would collide on the day it is shown.
+  # Read from the source front matter, so a hidden item (`published: false`)
+  # counts too: the picker lists it, and it would collide on the day it is shown.
   def duplicates(root, folders = SECTIONS)
     found = []
     folders.each do |folder|
