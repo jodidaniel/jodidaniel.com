@@ -27,7 +27,7 @@
     {%- endif -%}
     {%- endif -%}
     {% include favicon.html %}
-    <style>{% inline_css '/assets/css/jodidaniel.css' %}</style>
+    {%- if live -%}<style>{% inline_css '/assets/css/dot.css' %}</style>{%- else -%}<style>{% inline_css '/assets/css/jodidaniel.css' %}</style>{%- endif -%}
 </head>
 {%- comment -%}
   With no About heading, her name is the headline and the header tagline its
@@ -44,12 +44,14 @@
     <script>document.documentElement.classList.add('js');</script>
     {%- endif -%}
     <div class="site-wrapper">
+        {%- unless live -%}
         <header class="masthead animate-in delay-1">
             <div class="wrap masthead-row">
                 <h1>{{ site.data.header.name | escape }}</h1>
                 {%- include header-tagline.html -%}
             </div>
         </header>
+        {%- endunless -%}
 
         {%- if live -%}
         <main id="main" tabindex="-1">
@@ -85,6 +87,13 @@
             <div class="wrap">
             <div class="intro-section{% if has_photo %} has-photo photo-{{ photo_kind | escape }}{% endif %}">
                 <div class="intro-text">
+                    {%- assign nm = site.data.header.name | split: " " -%}
+                    {%- assign first = nm.first -%}
+                    {%- assign last_ch = first | slice: -1 -%}{%- assign stem_len = first.size | minus: 1 -%}
+                    <header class="masthead"><div class="masthead-row">
+                    <h1 aria-label="{{ site.data.header.name | escape }}"><span class="w">{% if last_ch == "i" %}{{ first | slice: 0, stem_len | escape }}<span class="ji">ı</span>{% else %}{{ first | escape }}{% endif %}</span>{% for w in nm offset: 1 %}<span class="w">{{ w | escape }}</span>{% endfor %}</h1>
+                    {%- include header-tagline.html -%}
+                    </div></header>
                     {%- if about.intro_heading and about.intro_heading != "" -%}
                     <h2 class="claim animate-in delay-2">{{ about.intro_heading | escape }}</h2>
                     {%- endif -%}
