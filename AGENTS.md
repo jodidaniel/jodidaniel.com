@@ -48,8 +48,8 @@ Guidance for AI agents working in this repository.
 ## About this repo
 
 This is the personal/professional website for **Jodi Daniel**, a digital
-health law and policy leader (partner and chair of the healthcare practice at
-Wilson Sonsini; previously partner and managing director at Crowell & Moring;
+health law and policy leader (partner and chair of the Healthcare and FDA Regulatory
+practice at Wilson Sonsini; previously partner and managing director at Crowell & Moring;
 founding policy director at ONC/HHS).
 
 It is a **single-page bio in coming-soon mode** built on Jekyll and the
