@@ -2191,3 +2191,4 @@ body:has(.media-list li:target) .portrait figcaption {
 /* no name card: her title is plain text under the photo */
 .portrait figcaption{position:static!important;rotate:none!important;transform:none!important;translate:none!important;animation:none!important;background:none!important;box-shadow:none!important;padding:0!important;margin-top:.8rem!important;border-radius:0!important;width:auto!important;max-width:none!important;color:var(--navy)}
 .portrait{padding-bottom:1.5rem}
+.expertise-card h3,.expertise-card:hover h3{background:none;transition:none}
