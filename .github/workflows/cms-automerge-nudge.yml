@@ -87,7 +87,7 @@ concurrency:
 
 jobs:
   nudge:
-    uses: Adam-S-Daniel/cms-platform/.github/workflows/cms-automerge-nudge.yml@v0.1.200
+    uses: Adam-S-Daniel/cms-platform/.github/workflows/cms-automerge-nudge.yml@b8fe65a7be13677d828e3e3dc312ad0099d520c4
     with:
       # NOT branch-protection contexts (this repo's main ruleset requires
       # none) — the one check-run name guaranteed to report, correctly
