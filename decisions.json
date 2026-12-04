@@ -18,6 +18,15 @@
         "number": 634,
         "branch": "cms/media/1-ai-governance-has-to-follow-the-work"
       }
+    },
+    "7ea1ef7b165594bb": {
+      "decision": "added",
+      "at": "2026-12-04T00:35:48.186Z",
+      "by": "Adam-S-Daniel",
+      "draft": {
+        "number": 635,
+        "branch": "cms/media/1-ocr-finalizes-long-awaited-hipaa-privacy-rule-changes"
+      }
     }
   }
 }
