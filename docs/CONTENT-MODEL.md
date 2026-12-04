@@ -134,7 +134,7 @@ ordered by `start_date`, not `weight`" below.
 | `expertise`       | `_expertise/`       | `title`, `description`, `weight` |
 | `experience`      | `_experience/`      | `title`, `org`, `period`, `description`, `weight` |
 | `accomplishments` | `_accomplishments/` | `published` ("Show on site", first), `title`, `text`, `weight` |
-| `media`           | `_media/`           | `published` ("Show on site", first), `category`, `title`, `sort_date` ("Date", optional), `date_display` ("Show the date as", optional), `source`, `article_url`, `link_label` (optional), `pdf_archive_file` (optional), `pdf_public` ("Let visitors download this PDF", default `false`), `pdf_label` (optional) |
+| `media`           | `_media/`           | `published` ("Show on site", first), `category`, `title`, `sort_date` ("Date", optional), `date_display` ("Show the date as", optional), `source`, `article_url` (optional; blank renders the row as plain text), `link_label` (optional), `pdf_archive_file` (optional), `pdf_public` ("Let visitors download this PDF", default `false`), `pdf_label` (optional) |
 | `education`       | `_education/`       | `degree`, `field`, `school`, `weight` |
 | `events`          | `_events/`          | `published` ("Show on site", first), `title`, `org`, `start_date`, `end_date` (optional), `date_display`, `location`, `session` (optional), `event_url` (optional) |
 
@@ -335,7 +335,10 @@ each with an optional per-item button-label override (`link_label`,
 The home page's media rows link **straight to `article_url`** (a new tab).
 A row keeps `/media/<slug>/` as its target only when that page offers
 something the source does not: a published PDF (the PDF button's three
-conditions) or no `article_url` at all. `MediaRules.home_href`
+conditions). `article_url` is optional ("Article URL" in `/admin`): an item
+with neither a URL nor a published PDF, such as a talk with no page of its
+own, renders as plain text (`<div class="m-row">`), not a link, and its own
+page shows no outbound button. `MediaRules.home_href`
 (`scripts/media_rules.rb`) states the rule, and `scripts/verify-build-artifacts.rb`
 checks every built row against it.
 

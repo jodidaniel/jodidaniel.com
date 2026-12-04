@@ -69,10 +69,25 @@ class MediaRulesTest < Minitest::Test
     assert_equal "https://example.com/a?x=1&y=2", MediaRules.home_href("/repo/_media/1-a.md", fm)
   end
 
-  def test_home_row_keeps_the_item_page_for_a_public_pdf_or_no_article
+  def test_home_row_keeps_the_item_page_for_a_public_pdf
     pdf = { "article_url" => "https://example.com/a", "pdf_archive_file" => "a.pdf", "pdf_public" => true }
     assert_equal "/media/1-a/", MediaRules.home_href("/repo/_media/1-a.md", pdf)
-    assert_equal "/media/1-a/", MediaRules.home_href("/repo/_media/1-a.md", { "title" => "T" })
+    no_article = { "pdf_archive_file" => "a.pdf", "pdf_public" => true }
+    assert_equal "/media/1-a/", MediaRules.home_href("/repo/_media/1-a.md", no_article)
+  end
+
+  # A talk with no page of its own: the row is plain text, not a link to an item
+  # page that would only repeat the row. Decap writes no key for a blank field.
+  def test_home_row_without_an_article_or_public_pdf_is_not_a_link
+    [
+      { "title" => "T" },
+      { "article_url" => "" },
+      { "article_url" => "   " },
+      { "article_url" => nil },
+      { "pdf_archive_file" => "a.pdf", "pdf_public" => false },
+    ].each do |fm|
+      assert_nil MediaRules.home_href("/repo/_media/1-a.md", fm), fm.inspect
+    end
   end
 
   def test_a_pdf_the_item_page_would_not_offer_does_not_keep_the_item_page
