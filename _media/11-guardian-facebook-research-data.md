@@ -5,5 +5,5 @@ source: "The Guardian"
 date_display: "April 2018"
 article_url: "https://www.theguardian.com/technology/2018/apr/05/facebook-medical-research-data-sharing"
 published: false
-weight: 11
+weight: 12
 ---

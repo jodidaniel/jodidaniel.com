@@ -7,5 +7,5 @@ article_url: "https://www.cbsnews.com/news/trump-federal-workers-medical-records
 pdf_archive_file: "cbs-federal-workers-medical-records.pdf"
 pdf_public: false
 published: false
-weight: 2
+weight: 3
 ---

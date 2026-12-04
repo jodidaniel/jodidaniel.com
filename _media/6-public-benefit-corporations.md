@@ -7,5 +7,5 @@ article_url: "https://www.fiercehealthcare.com/providers/aledade-transitions-pub
 pdf_archive_file: "public-benefit-corporations.pdf"
 pdf_public: false
 published: false
-weight: 6
+weight: 7
 ---

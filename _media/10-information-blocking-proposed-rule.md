@@ -7,5 +7,5 @@ article_url: "https://www.hcinnovationgroup.com/interoperability-hie/information
 pdf_archive_file: "information-blocking-proposed-rule.pdf"
 pdf_public: false
 published: false
-weight: 10
+weight: 11
 ---

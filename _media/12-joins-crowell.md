@@ -7,5 +7,5 @@ article_url: "https://www.crowell.com/en/insights/firm-news/policy-director-in-t
 pdf_archive_file: "joins-crowell.pdf"
 pdf_public: false
 published: false
-weight: 12
+weight: 13
 ---

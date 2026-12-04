@@ -7,5 +7,5 @@ article_url: "https://www.modernhealthcare.com/article/20151020/NEWS/151029987"
 pdf_archive_file: "heads-to-law-firm.pdf"
 pdf_public: false
 published: false
-weight: 13
+weight: 14
 ---

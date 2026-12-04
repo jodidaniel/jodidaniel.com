@@ -7,5 +7,5 @@ article_url: "https://www.law.com/nationallawjournal/2022/01/26/crowell-moring-t
 pdf_archive_file: "crowell-health-solutions-nlj.pdf"
 pdf_public: false
 published: false
-weight: 8
+weight: 9
 ---

@@ -7,5 +7,5 @@ article_url: "https://sixrepro.org/article/646-state-legislators-file-supreme-co
 pdf_archive_file: "2-646-legislators.pdf"
 pdf_public: false
 published: true
-weight: 5
+weight: 6
 ---

@@ -7,5 +7,5 @@ article_url: "https://www.axios.com/2026/06/25/wearables-medical-records-privacy
 pdf_archive_file: "axios-wearables-medical-records.pdf"
 pdf_public: false
 published: false
-weight: 1
+weight: 2
 ---

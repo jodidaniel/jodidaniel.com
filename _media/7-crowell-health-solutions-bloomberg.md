@@ -7,5 +7,5 @@ article_url: "https://news.bloomberglaw.com/business-and-practice/crowell-moring
 pdf_archive_file: "crowell-health-solutions-bloomberg.pdf"
 pdf_public: false
 published: false
-weight: 7
+weight: 8
 ---
