@@ -6,4 +6,6 @@ source: "Crowell & Moring Data Law Insights (with Elliot Golding and Stephanie D
 sort_date: "2015-12-01"
 article_url: "https://www.crowelldatalaw.com/2015/12/hhs-ocr-announces-first-settlement-involving-medical-device-security-issues/"
 link_label: "Read the post"
+pdf_archive_file: "hhs-ocr-announces-first-settlement-involving-medical-device.pdf"
+pdf_public: false
 ---

@@ -6,4 +6,6 @@ source: "Crowell Health Solutions blog, Trends in Transformation (with Allison K
 sort_date: "2023-12-27"
 article_url: "https://www.cmhealthlaw.com/2023/12/fda-releases-predetermined-change-control-plans-for-machine-learning-enabled-medical-devices-guiding-principles/"
 link_label: "Read the post"
+pdf_archive_file: "fda-releases-predetermined-change-control-plans-for-machine.pdf"
+pdf_public: false
 ---
