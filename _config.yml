@@ -81,6 +81,9 @@ cms:
   pdf_archive:
     bucket: jodidaniel-com-media-archive
     timezone: America/New_York
+    # Event pages are reused for next year's event: their copies must name
+    # Jodi, unless they are archive captures from on or before the event.
+    name_required_categories: ["Talks & Panels"]
 
 collections:
   projects: { output: false, permalink: /projects/:slug/ }
