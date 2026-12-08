@@ -140,6 +140,34 @@
       "last_try": "2026-12-08",
       "file": "2014-bna-patient-data-matching.pdf",
       "landed": false
+    },
+    "2014-himss14-2015-edition-nprm-session": {
+      "state": "retrying",
+      "attempts": 1,
+      "last_try": "2026-12-08",
+      "failure": "too_short",
+      "next_try": "2026-12-09"
+    },
+    "2013-health-affairs-e-prescribing-adoption": {
+      "state": "retrying",
+      "attempts": 1,
+      "last_try": "2026-12-08",
+      "failure": "blocked",
+      "next_try": "2026-12-09"
+    },
+    "2013-bloomberg-digital-records-risks": {
+      "state": "retrying",
+      "attempts": 1,
+      "last_try": "2026-12-08",
+      "failure": "blocked",
+      "next_try": "2026-12-09"
+    },
+    "2013-health-affairs-consumer-engagement-ehealth": {
+      "state": "retrying",
+      "attempts": 1,
+      "last_try": "2026-12-08",
+      "failure": "blocked",
+      "next_try": "2026-12-09"
     }
   }
 }
