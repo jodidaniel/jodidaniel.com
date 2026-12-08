@@ -25,7 +25,7 @@ jobs:
     # The sweep reusable authenticates `gh` from CMS_E2E_PAT, which it
     # declares as a workflow_call secret (from v0.1.3) — map it explicitly
     # like every other caller. Keep `@<tag>` in step with the platform release.
-    uses: Adam-S-Daniel/cms-platform/.github/workflows/sweep-stale-cms-prs.yml@v0.1.209
+    uses: Adam-S-Daniel/cms-platform/.github/workflows/sweep-stale-cms-prs.yml@0f3d0a9fb0b5be83b8046706d137dfcfd5558d08
     secrets:
       CMS_E2E_PAT: ${{ secrets.CMS_E2E_PAT }}
     with:
