@@ -70,6 +70,20 @@
       "last_try": "2026-12-08",
       "file": "ftc-shows-privacy-heft-with-groundbreaking-goodrx-action.pdf",
       "landed": false
+    },
+    "2021-cm-podcast-health-data-interoperability": {
+      "state": "retrying",
+      "attempts": 1,
+      "last_try": "2026-12-08",
+      "failure": "paywall_or_sign_in",
+      "next_try": "2026-12-09"
+    },
+    "compliance-with-hipaa-may-offer-some-clues-on-how-providers": {
+      "state": "saved",
+      "attempts": 1,
+      "last_try": "2026-12-08",
+      "file": "compliance-with-hipaa-may-offer-some-clues-on-how-providers.pdf",
+      "landed": false
     }
   }
 }
