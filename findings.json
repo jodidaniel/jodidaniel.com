@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "searched_at": "2026-12-04T00:02:22Z",
+  "searched_at": "2026-12-08T02:58:25Z",
   "person": "Jodi Daniel",
   "findings": [
     {
@@ -20,7 +20,7 @@
         "path": "_media/1-health-policy-academy.md",
         "content": "---\ncategory: \"Talks & Panels\"\ntitle: \"Health Policy Academy\"\nsource: \"Alliance for Health Policy\"\ndate_display: \"March 2026\"\narticle_url: \"https://www.allhealthpolicy.org/events/panel-4-health-policy-academy-deep-dive-artificial-intelligence-in-health-care\"\nweight: 1\n---\n"
       },
-      "last_seen": "2026-12-04T00:02:22Z"
+      "last_seen": "2026-12-08T02:58:25Z"
     },
     {
       "id": "8c22bf569a5d32e3",
@@ -91,7 +91,7 @@
         "path": "_media/1-the-virtual-forty-third-national-hipaa-summit.md",
         "content": "---\ncategory: \"Talks & Panels\"\ntitle: \"The Virtual Forty-Third National HIPAA Summit\"\nsource: \"Global Health Care, LLC\"\ndate_display: \"April 2026\"\narticle_url: \"https://www.healthcareupdatenewsservice.com/archive/2026/HIPAASummit20260203.html\"\nweight: 1\n---\n"
       },
-      "last_seen": "2026-12-04T00:02:22Z",
+      "last_seen": "2026-12-08T02:58:25Z",
       "sources": [
         {
           "url": "https://www.wsgr.com/en/events/the-virtual-forty-third-national-hipaa-summit.html",
@@ -198,7 +198,7 @@
         "content": "---\ncategory: \"Talks & Panels\"\ntitle: \"Privacy AI and the Future of HIPAA\"\nsource: \"Second Opinion Media\"\ndate_display: \"June 2026\"\narticle_url: \"https://www.secondopinion.media/privacy-ai-and-the-future-of-hipaa/\"\nweight: 1\n---\n"
       },
       "first_seen": "2026-11-26T00:16:54Z",
-      "last_seen": "2026-12-04T00:02:22Z"
+      "last_seen": "2026-12-08T02:58:25Z"
     },
     {
       "id": "e0ab8376ea9c6d10",
@@ -222,7 +222,7 @@
         "content": "---\ncategory: \"Talks & Panels\"\ntitle: \"IAPP AI Governance Global North America 2025\"\nsource: \"IAPP\"\ndate_display: \"September 2025\"\narticle_url: \"https://iapp.org/conference/iapp-aigg25/agenda/how-should-liability-be-distributed-in-the-ai-value-chain-\"\nweight: 1\n---\n"
       },
       "first_seen": "2026-11-26T00:16:54Z",
-      "last_seen": "2026-12-01T03:46:41Z"
+      "last_seen": "2026-12-08T02:58:25Z"
     },
     {
       "id": "3be489d57e1cf61f",
@@ -280,19 +280,19 @@
         {
           "url": "https://wsgr.com/print/v2/content/49080840/Endpoints-Health-Tech-Day:-The-Health-Record-Floodgates-are-Open%E2%80%94Now-What?.pdf=",
           "main": true,
-          "code": "unreadable-type",
-          "detail": "",
-          "text": "is a file the search can't read (such as an image or a locked PDF)."
+          "code": "http-status",
+          "detail": "403",
+          "text": "turned away the search's automatic check."
         }
       ],
       "entry": {
         "collection": "media",
-        "slug": "1-health-tech-day-2026",
-        "path": "_media/1-health-tech-day-2026.md",
-        "content": "---\ncategory: \"Talks & Panels\"\ntitle: \"Health Tech Day 2026\"\nsource: \"Endpoints News\"\ndate_display: \"November 2026\"\narticle_url: \"https://wsgr.com/print/v2/content/49080840/Endpoints-Health-Tech-Day:-The-Health-Record-Floodgates-are-Open%E2%80%94Now-What?.pdf=\"\nweight: 1\n---\n"
+        "slug": "health-tech-day-2026",
+        "path": "_media/health-tech-day-2026.md",
+        "content": "---\ncategory: \"Talks & Panels\"\ntitle: \"Health Tech Day 2026\"\nsource: \"Endpoints News\"\nsort_date: \"2026-11-05\"\narticle_url: \"https://wsgr.com/print/v2/content/49080840/Endpoints-Health-Tech-Day:-The-Health-Record-Floodgates-are-Open%E2%80%94Now-What?.pdf=\"\npublished: true\n---\n"
       },
       "first_seen": "2026-11-26T00:16:54Z",
-      "last_seen": "2026-12-04T00:02:22Z",
+      "last_seen": "2026-12-08T02:58:25Z",
       "sources": [
         {
           "url": "https://x.com/wilsonsonsini/status/2118078330964504846",
@@ -342,7 +342,7 @@
         "content": "---\ncategory: \"Press Coverage\"\ntitle: \"AI governance has to follow the work\"\nsource: \"Health Data Management\"\ndate_display: \"November 2026\"\narticle_url: \"https://www.healthdatamanagement.com/articles/ai-governance-has-to-follow-the-work/\"\nweight: 1\n---\n"
       },
       "first_seen": "2026-11-26T00:16:54Z",
-      "last_seen": "2026-11-26T00:16:54Z"
+      "last_seen": "2026-12-08T02:58:25Z"
     },
     {
       "id": "1b25fedd3fe117b9",
@@ -391,7 +391,17 @@
         "content": "---\ncategory: \"Talks & Panels\"\ntitle: \"American Urological Association Annual Meeting 2026\"\nsource: \"Society of Academic Urologists\"\ndate_display: \"May 2026\"\narticle_url: \"https://www.wsgr.com/en/events/american-urological-association-annual-meeting-2026.html\"\nweight: 1\n---\n"
       },
       "first_seen": "2026-12-01T03:46:41Z",
-      "last_seen": "2026-12-01T03:46:41Z"
+      "last_seen": "2026-12-01T03:46:41Z",
+      "duplicate_of": {
+        "where": "site",
+        "title": "American Urological Association Annual Meeting 2026",
+        "date": "2026-05-14",
+        "outlet": "Society of Academic Urologists",
+        "url": "https://sauweb.org/wp-content/uploads/2026/07/0850_DANIEL_Jodi.pdf",
+        "path": "_media/american-urological-association-annual-meeting-2026.md",
+        "collection": "media",
+        "slug": "american-urological-association-annual-meeting-2026"
+      }
     },
     {
       "id": "7ea1ef7b165594bb",
@@ -418,7 +428,7 @@
         "content": "---\ncategory: \"Articles & Commentary\"\ntitle: \"OCR Finalizes Long-Awaited HIPAA Privacy Rule Changes, Bringing Health Apps into Focus\"\nsource: \"The Data Advisor\"\ndate_display: \"November 2026\"\narticle_url: \"https://www.wsgrdataadvisor.com/2026/11/ocr-finalizes-long-awaited-hipaa-privacy-rule-changes-bringing-health-apps-into-focus/\"\nweight: 1\n---\n"
       },
       "first_seen": "2026-12-04T00:02:22Z",
-      "last_seen": "2026-12-04T00:02:22Z"
+      "last_seen": "2026-12-08T02:58:25Z"
     },
     {
       "id": "c20dfaec478db3df",
@@ -445,7 +455,7 @@
         "content": "---\ncategory: \"Articles & Commentary\"\ntitle: \"2026 Year in Preview: AI Regulatory Developments for Companies to Watch Out For\"\nsource: \"The Data Advisor\"\ndate_display: \"January 2026\"\narticle_url: \"https://www.wsgrdataadvisor.com/2026/01/2026-year-in-preview-ai-regulatory-developments-for-companies-to-watch-out-for/\"\nweight: 1\n---\n"
       },
       "first_seen": "2026-12-04T00:02:22Z",
-      "last_seen": "2026-12-04T00:02:22Z"
+      "last_seen": "2026-12-08T02:58:25Z"
     },
     {
       "id": "2e978f3e5b695a1f",
@@ -472,7 +482,108 @@
         "content": "---\ncategory: \"Articles & Commentary\"\ntitle: \"Legal Framework for AI in Mental Healthcare\"\nsource: \"The Data Advisor\"\ndate_display: \"October 2025\"\narticle_url: \"https://www.wsgrdataadvisor.com/2025/10/legal-framework-for-ai-in-mental-healthcare/\"\nweight: 1\n---\n"
       },
       "first_seen": "2026-12-04T00:02:22Z",
-      "last_seen": "2026-12-04T00:02:22Z"
+      "last_seen": "2026-12-08T02:58:25Z"
+    },
+    {
+      "id": "fbd6823788d42982",
+      "status": "unconfirmed",
+      "kind": "past_talk",
+      "title": "UNIFY 2026",
+      "outlet": "Joint Commission",
+      "date": "2026-10-01",
+      "end_date": null,
+      "primary_url": "https://www.wsgr.com/print/v2/content/49077228/UNIFY-2026,-by-Joint-Commission.pdf",
+      "other_urls": [
+        "https://x.com/wilsonsonsini/status/2102865015535759623/photo/1",
+        "https://www.jointcommission.org/en/unify-convening-for-quality"
+      ],
+      "sources": [
+        {
+          "url": "https://x.com/wilsonsonsini/status/2102865015535759623/photo/1",
+          "excerpt": "Wilson Sonsini on X: \"We're pleased to share that partner Jodi Daniel will attend UNIFY 2026, hosted by the @TJCommission, next week. On 10/1, Jodi will join the panel \"Federal and…"
+        }
+      ],
+      "reasons": [
+        {
+          "url": "https://www.wsgr.com/print/v2/content/49077228/UNIFY-2026,-by-Joint-Commission.pdf",
+          "main": true,
+          "code": "unreadable-type",
+          "detail": "",
+          "text": "is a file the search can't read (such as an image or a locked PDF)."
+        },
+        {
+          "url": "https://www.jointcommission.org/en/unify-convening-for-quality",
+          "main": false,
+          "code": "identity",
+          "detail": "no-name",
+          "text": "doesn't show Jodi Daniel's name. It may only be in a video or image.",
+          "title": "UNIFY: Convening for Quality | Joint Commission International"
+        }
+      ],
+      "entry": {
+        "collection": "media",
+        "slug": "unify-2026",
+        "path": "_media/unify-2026.md",
+        "content": "---\ncategory: \"Talks & Panels\"\ntitle: \"UNIFY 2026\"\nsource: \"Joint Commission\"\nsort_date: \"2026-10-01\"\narticle_url: \"https://www.wsgr.com/print/v2/content/49077228/UNIFY-2026,-by-Joint-Commission.pdf\"\npublished: true\n---\n"
+      },
+      "first_seen": "2026-12-08T02:58:25Z",
+      "last_seen": "2026-12-08T02:58:25Z"
+    },
+    {
+      "id": "6791ffcd97406050",
+      "status": "unconfirmed",
+      "kind": "podcast",
+      "title": "Policy in the Fast Lane w. Jodi Daniel",
+      "outlet": "Inside MedTech Innovation",
+      "date": "2025-04-10",
+      "end_date": null,
+      "primary_url": "https://podcasts.apple.com/sg/podcast/policy-in-the-fast-lane-w-jodi-daniel/id1761418133?i=1000702980107",
+      "other_urls": [
+        "https://www.wsgr.com/en/people/jodi-daniel.html"
+      ],
+      "sources": [
+        {
+          "url": "https://podcasts.apple.com/sg/podcast/policy-in-the-fast-lane-w-jodi-daniel/id1761418133?i=1000702980107",
+          "excerpt": "…MedTech Innovation – Apple Podcasts Search Home New Top Charts Sign In 10 April 2025 Policy in the Fast Lane w. Jodi Daniel Inside MedTech Innovation 1hr 7min Before 2005, your health records were probably sitting in a filing cabinet.…"
+        }
+      ],
+      "reasons": [
+        {
+          "url": "https://www.wsgr.com/en/people/jodi-daniel.html",
+          "main": false,
+          "code": "http-status",
+          "detail": "403",
+          "text": "turned away the search's automatic check."
+        },
+        {
+          "url": "",
+          "main": false,
+          "code": "no-second-source",
+          "detail": "",
+          "text": "Only one website backed it up, and the search needs two separate ones.",
+          "whole": true
+        }
+      ],
+      "entry": {
+        "collection": "media",
+        "slug": "policy-in-the-fast-lane-w-jodi-daniel",
+        "path": "_media/policy-in-the-fast-lane-w-jodi-daniel.md",
+        "content": "---\ncategory: \"Podcasts & Interviews\"\ntitle: \"Policy in the Fast Lane w. Jodi Daniel\"\nsource: \"Inside MedTech Innovation\"\nsort_date: \"2025-04-10\"\narticle_url: \"https://podcasts.apple.com/sg/podcast/policy-in-the-fast-lane-w-jodi-daniel/id1761418133?i=1000702980107\"\npublished: true\n---\n"
+      },
+      "possible_duplicates": [
+        {
+          "where": "site",
+          "title": "Policy in the Fast Lane with Jodi Daniel",
+          "date": "2025-04-10",
+          "outlet": "Inside MedTech Innovation podcast",
+          "url": "https://podcasts.apple.com/us/podcast/policy-in-the-fast-lane-w-jodi-daniel/id1761418133?i=1000702980107",
+          "path": "_media/policy-in-the-fast-lane-with-jodi-daniel.md",
+          "collection": "media",
+          "slug": "policy-in-the-fast-lane-with-jodi-daniel"
+        }
+      ],
+      "first_seen": "2026-12-08T02:58:25Z",
+      "last_seen": "2026-12-08T02:58:25Z"
     }
   ]
 }
