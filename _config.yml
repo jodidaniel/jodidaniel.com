@@ -71,6 +71,16 @@ cms:
     category: "Talks & Panels"
     link_label: "About the event"
     timezone: America/New_York
+  # Private PDF copy of each new media item (cms-platform >= v0.1.203,
+  # docs/MEDIA-ARCHIVE.md "Automatic capture"). The daily
+  # publish-scheduled-posts run saves a copy of each _media item's
+  # article_url that has no pdf_archive_file yet into the private archive
+  # bucket, then opens one auto-merging cms/ PR that fills the file name in
+  # with pdf_public: false. It also needs the MEDIA_ARCHIVE_CAPTURE_ROLE_ARN
+  # repo secret (the bootstrap stack's MediaArchiveCaptureRoleArn output).
+  pdf_archive:
+    bucket: jodidaniel-com-media-archive
+    timezone: America/New_York
 
 collections:
   projects: { output: false, permalink: /projects/:slug/ }
