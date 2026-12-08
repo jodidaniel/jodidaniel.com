@@ -84,6 +84,55 @@
       "last_try": "2026-12-08",
       "file": "compliance-with-hipaa-may-offer-some-clues-on-how-providers.pdf",
       "landed": false
+    },
+    "2020-nlj-big-law-partners-resilience": {
+      "state": "retrying",
+      "attempts": 1,
+      "last_try": "2026-12-08",
+      "failure": "blocked",
+      "next_try": "2026-12-09"
+    },
+    "health-iot-trends-and-legal-issues": {
+      "state": "retrying",
+      "attempts": 1,
+      "last_try": "2026-12-08",
+      "failure": "blocked",
+      "next_try": "2026-12-09"
+    },
+    "2018-politico-pro-price-transparency-cures": {
+      "state": "retrying",
+      "attempts": 1,
+      "last_try": "2026-12-08",
+      "failure": "paywall_or_sign_in",
+      "next_try": "2026-12-09"
+    },
+    "2017-ahla-connected-health-is-here": {
+      "state": "retrying",
+      "attempts": 1,
+      "last_try": "2026-12-08",
+      "failure": "too_short",
+      "next_try": "2026-12-09"
+    },
+    "2016-politico-interoperability-kindergarten": {
+      "state": "retrying",
+      "attempts": 1,
+      "last_try": "2026-12-08",
+      "failure": "not_found",
+      "next_try": "2026-12-09"
+    },
+    "2015-politico-pro-qa-ex-onc-director": {
+      "state": "retrying",
+      "attempts": 1,
+      "last_try": "2026-12-08",
+      "failure": "not_found",
+      "next_try": "2026-12-09"
+    },
+    "2015-medcity-daniel-leaving": {
+      "state": "saved",
+      "attempts": 1,
+      "last_try": "2026-12-08",
+      "file": "2015-medcity-daniel-leaving.pdf",
+      "landed": false
     }
   }
 }
