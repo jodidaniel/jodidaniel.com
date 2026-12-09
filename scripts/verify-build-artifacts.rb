@@ -428,7 +428,7 @@ puts "== media items resolve (no 404) =="
 # `output: false` that address was never written and all 15 links 404'd
 # (proven on preview-pr176 before the fix). The outbound article link now
 # lives in `article_url`, and each item renders a real page.
-# Drafts (`published: false`, the "Show on site" switch in /admin) are dropped
+# Drafts (`published: false`, the Hidden switch on in /admin) are dropped
 # from `site.media` by Jekyll, so every built-output check below runs over the
 # published entries only. The drafts get their own block right after: their
 # source rules still hold, and they must NOT reach the built site.
@@ -1575,7 +1575,7 @@ end
 events_seam = seam_yaml.is_a?(Array) ? seam_yaml.find { |c| c.is_a?(Hash) && c["name"] == "events" } : nil
 check(failures, "admin seam has an `events` folder collection") { !events_seam.nil? }
 events_seam_field_names = (events_seam && events_seam["fields"]).to_a.filter_map { |f| f["name"] if f.is_a?(Hash) }.sort
-# `published` is read by Jekyll itself (the "Show on site" switch), not the layout.
+# `published` is read by Jekyll itself (the Hidden switch, inverted), not the layout.
 expected_event_fields = %w[date_display end_date event_url location org published session start_date title].sort
 check(
   failures,
@@ -1583,9 +1583,10 @@ check(
   "expected #{expected_event_fields.inspect}"
 ) { events_seam_field_names == expected_event_fields }
 
-# Decap shows a MISSING boolean as off, so an item without `published` would be
-# hidden the first time someone saves it in /admin. Every item in a collection
-# with the "Show on site" switch states it.
+# Every item in a collection with the Hidden switch states `published`. The
+# platform's `hidden-switch` widget reads a missing key as shown, but a plain boolean
+# (what these collections used until cms-platform v0.1.213) read it as off and
+# hid the item on its next save, and an explicit key is what Jekyll reads.
 %w[_expertise _experience _accomplishments _media _education _events].each do |dir|
   Dir.glob(File.join(dir, "*.md")).sort.each do |src|
     fm = YAML.safe_load(File.read(src, encoding: "UTF-8")[/\A---\s*\n(.*?)\n---/m, 1].to_s, permitted_classes: [Date]) || {}
@@ -1724,7 +1725,7 @@ jargon_offenders.each { |(kind, text)| puts "       ^ #{kind}: #{text}" }
 
 # "Publish" and "Draft" each mean ONE thing in /admin (cms-platform#1177):
 # Publish is the button, Draft is saved changes not yet published, and the
-# "Show on site" switch is shown/hidden. The owner read the button and the
+# Hidden switch is shown/hidden. The owner read the button and the
 # switch as the same action while "draft" named a switched-off item and
 # "publish" named the PDF switch. The platform runs the same two rules on its
 # own YAML (e2e/publish-words-lint.test.js); this runs them on the seam plus
@@ -1762,7 +1763,7 @@ check(failures, "no admin field label says \"publish\" except Publish Date (the 
   publish_offenders.empty?
 end
 publish_offenders.each { |text| puts "       ^ #{text}" }
-check(failures, "no Show on site label, hint, filter or summary says \"draft\" (draft means unpublished changes)") do
+check(failures, "no Hidden switch label, hint, filter or summary says \"draft\" (draft means unpublished changes)") do
   draft_offenders.empty?
 end
 draft_offenders.each { |text| puts "       ^ #{text}" }

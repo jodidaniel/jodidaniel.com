@@ -131,16 +131,18 @@ ordered by `start_date`, not `weight`" below.
 
 | Collection | Directory | Per-item fields |
 |------------|-----------|-----------------|
-| `expertise`       | `_expertise/`       | `published` ("Show on site", first), `title`, `description`, `weight` |
-| `experience`      | `_experience/`      | `published` ("Show on site", first), `title`, `org`, `period`, `description`, `weight` |
-| `accomplishments` | `_accomplishments/` | `published` ("Show on site", first), `title`, `text`, `weight` |
-| `media`           | `_media/`           | `published` ("Show on site", first), `category`, `title`, `sort_date` ("Date", optional), `date_display` ("Show the date as", optional), `source`, `article_url` (optional; blank renders the row as plain text), `link_label` (optional), `pdf_archive_file` (optional), `pdf_public` ("Let visitors download this PDF", default `false`), `pdf_label` (optional) |
-| `education`       | `_education/`       | `published` ("Show on site", first), `degree`, `field`, `school`, `weight` |
-| `events`          | `_events/`          | `published` ("Show on site", first), `title`, `org`, `start_date`, `end_date` (optional), `date_display`, `location`, `session` (optional), `event_url` (optional) |
+| `expertise`       | `_expertise/`       | `published` ("Hidden", first), `title`, `description`, `weight` |
+| `experience`      | `_experience/`      | `published` ("Hidden", first), `title`, `org`, `period`, `description`, `weight` |
+| `accomplishments` | `_accomplishments/` | `published` ("Hidden", first), `title`, `text`, `weight` |
+| `media`           | `_media/`           | `published` ("Hidden", first), `category`, `title`, `sort_date` ("Date", optional), `date_display` ("Show the date as", optional), `source`, `article_url` (optional; blank renders the row as plain text), `link_label` (optional), `pdf_archive_file` (optional), `pdf_public` ("Let visitors download this PDF", default `false`), `pdf_label` (optional) |
+| `education`       | `_education/`       | `published` ("Hidden", first), `degree`, `field`, `school`, `weight` |
+| `events`          | `_events/`          | `published` ("Hidden", first), `title`, `org`, `start_date`, `end_date` (optional), `date_display`, `location`, `session` (optional), `event_url` (optional) |
 
-**Hidden items: `published` ("Show on site").** Every folder collection
-carries Jekyll's own `published` key as a boolean in `/admin`. Off
-(`published: false`) keeps the item in the repo and in `/admin` but out of
+**Hidden items: `published` ("Hidden").** Every folder collection
+carries Jekyll's own `published` key, shown in `/admin` as the platform's
+**Hidden** switch (`widget: hidden-switch`, the key inverted, so the switch and the
+list's status use one word). On (`published: false`) keeps the item in the
+repo and in `/admin` but out of
 `site.<collection>`, so it renders nowhere and a hidden media item gets no
 `/media/<slug>/` page. It is the one way to take an item off the site without
 deleting it: cms-platform hides Decap's "Published ▾ → Unpublish", which
@@ -151,14 +153,15 @@ deleted the item and then published it again (cms-platform's
 The words follow one model (cms-platform#1177): **Publish** is the button
 only, **Draft** means saved changes not yet published, and the switch's states
 are **shown** and **hidden**. So the switch's hint never says "draft"; it reads
-"You do not need to touch this to publish. Turn it off only to hide an item
-without deleting it." It is the FIRST field, directly under the status bar
+"You do not need to touch this to publish. Turn it on only to keep an item
+off the site without deleting it." It is the FIRST field, directly under the status bar
 whose wording depends on it, and the platform's `switch-state-line.js` says its
 state in words beside it. `scripts/verify-build-artifacts.rb` fails a field
 label that says "publish" (other than a Publish Date) or a `published` label,
 hint, filter or summary that says "draft". Every committed
-item states the key explicitly: Decap shows a **missing** boolean as off, so an
-item without it would be hidden the first time someone saves it.
+item states the key explicitly: the Hidden switch reads a missing key as shown,
+but the plain boolean these collections used before cms-platform v0.1.213 read
+it as off and hid the item on its next save.
 `scripts/verify-build-artifacts.rb` runs its built-output media checks over the
 published items only, and checks drafts separately (source rules hold, no built
 page, title absent from the home page).

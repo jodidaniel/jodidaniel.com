@@ -19,12 +19,14 @@
     editor:
       preview: false
     fields:
-      # Show on site switch (Jekyll's own `published` key): same key, same
+      # Hidden switch (the platform's `hidden-switch` widget: Jekyll's own `published`
+      # key, inverted; `default: true` is the stored value, so a new item
+      # starts shown): same key, same
       # reasoning and same place (first) as on accomplishments below. Every
       # folder collection carries it, because it is the one way to take an
       # item off the site without deleting it (cms-platform hides Decap's
       # Unpublish, which re-published what it took down).
-      - { name: published, label: "Show on site", widget: boolean, default: true, hint: "You do not need to touch this to publish. Turn it off only to hide an item without deleting it." }
+      - { name: published, label: "Hidden", widget: hidden-switch, default: true, hint: "You do not need to touch this to publish. Turn it on only to keep an item off the site without deleting it." }
       - { name: title,       label: "Title", widget: string }
       - { name: description, label: "Description", widget: text }
       - { name: weight, label: "Position in the list", widget: position, label_field: title, hint: "Use the arrows to move this item up or down. The site lists the items in this order." }
@@ -37,10 +39,10 @@
     editor:
       preview: false
     fields:
-      # Show on site switch: same as on expertise above. A hidden role is
+      # Hidden switch: same as on expertise above. A hidden role is
       # also out of the photo's name tag and the ringed dates, which read the
       # Experience items Jekyll renders.
-      - { name: published, label: "Show on site", widget: boolean, default: true, hint: "You do not need to touch this to publish. Turn it off only to hide an item without deleting it." }
+      - { name: published, label: "Hidden", widget: hidden-switch, default: true, hint: "You do not need to touch this to publish. Turn it on only to keep an item off the site without deleting it." }
       - { name: title,       label: "Role", widget: string }
       - { name: org,         label: "Organization", widget: string }
       - { name: period,      label: "Period", widget: string }
@@ -55,14 +57,14 @@
     editor:
       preview: false
     fields:
-      # Show on site switch (Jekyll's own `published` key): off keeps the item
-      # out of `site.accomplishments`, so it is saved here but never rendered.
-      # Every committed item carries the key explicitly, because Decap shows a
-      # MISSING boolean as off and a later save would then silently hide a live
-      # item. FIRST in the form, directly under the status bar whose wording
-      # depends on it (cms-platform#1177); the platform's switch-state-line.js
+      # Hidden switch (the platform's `hidden-switch` widget: Jekyll's own `published`
+      # key, inverted): on keeps the item out of `site.accomplishments`, so it
+      # is saved here but never rendered. Every committed item carries the key
+      # explicitly, as it did when the switch was a plain boolean that showed
+      # a MISSING key as off. FIRST in the form, directly under the status bar
+      # whose wording depends on it (cms-platform#1177); the platform's switch-state-line.js
       # says its state in words beside it.
-      - { name: published, label: "Show on site", widget: boolean, default: true, hint: "You do not need to touch this to publish. Turn it off only to hide an item without deleting it." }
+      - { name: published, label: "Hidden", widget: hidden-switch, default: true, hint: "You do not need to touch this to publish. Turn it on only to keep an item off the site without deleting it." }
       - { name: title, label: "Label (bold lead-in)", widget: string }
       - { name: text,  label: "Text", widget: text }
       - { name: weight, label: "Position in the list", widget: position, label_field: title, hint: "Use the arrows to move this item up or down. The site lists the items in this order." }
@@ -78,11 +80,11 @@
     editor:
       preview: false
     fields:
-      # Show on site switch: same key, same reasoning and same place (first)
+      # Hidden switch: same key, same reasoning and same place (first)
       # as on accomplishments above. A media item with it off gets no
       # /media/<slug>/ page and no home-page listing (Jekyll drops
       # `published: false` documents from the collection).
-      - { name: published, label: "Show on site", widget: boolean, default: true, hint: "You do not need to touch this to publish. Turn it off only to hide an item without deleting it." }
+      - { name: published, label: "Hidden", widget: hidden-switch, default: true, hint: "You do not need to touch this to publish. Turn it on only to keep an item off the site without deleting it." }
       # Five categories in two groups -- the first two are things she wrote,
       # the last three are things she appeared in or that were written about
       # her. DUAL-MAINTAINED across THREE places: this options list, the
@@ -156,8 +158,8 @@
     editor:
       preview: false
     fields:
-      # Show on site switch: same as on expertise above.
-      - { name: published, label: "Show on site", widget: boolean, default: true, hint: "You do not need to touch this to publish. Turn it off only to hide an item without deleting it." }
+      # Hidden switch: same as on expertise above.
+      - { name: published, label: "Hidden", widget: hidden-switch, default: true, hint: "You do not need to touch this to publish. Turn it on only to keep an item off the site without deleting it." }
       - { name: degree,  label: "Degree", widget: string }
       - { name: field,   label: "Field", widget: string }
       - { name: school,  label: "School", widget: string }
@@ -188,10 +190,10 @@
     editor:
       preview: false
     fields:
-      # Show on site switch: same key, same reasoning and same place (first)
+      # Hidden switch: same key, same reasoning and same place (first)
       # as on accomplishments above. The New mentions page can add an event
       # kept hidden, so the editor needs this switch to show it.
-      - { name: published,    label: "Show on site", widget: boolean, default: true, hint: "You do not need to touch this to publish. Turn it off only to hide an item without deleting it." }
+      - { name: published,    label: "Hidden", widget: hidden-switch, default: true, hint: "You do not need to touch this to publish. Turn it on only to keep an item off the site without deleting it." }
       - { name: title,        label: "Event name", widget: string }
       - { name: org,          label: "Host organization", widget: string }
       - { name: start_date,   label: "Start date (sets the order)", widget: string, pattern: ['^[0-9]{4}-[0-9]{2}-[0-9]{2}$', 'Use YYYY-MM-DD, e.g. 2026-10-20'], hint: "Year-month-day, e.g. 2026-10-20. This is what orders the list -- earliest first. It is NOT what visitors see; that is the next field." }
