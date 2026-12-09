@@ -1586,7 +1586,7 @@ check(
 # Decap shows a MISSING boolean as off, so an item without `published` would be
 # hidden the first time someone saves it in /admin. Every item in a collection
 # with the "Show on site" switch states it.
-%w[_accomplishments _media _events].each do |dir|
+%w[_expertise _experience _accomplishments _media _education _events].each do |dir|
   Dir.glob(File.join(dir, "*.md")).sort.each do |src|
     fm = YAML.safe_load(File.read(src, encoding: "UTF-8")[/\A---\s*\n(.*?)\n---/m, 1].to_s, permitted_classes: [Date]) || {}
     check(failures, "#{src} states published: true or false") { [true, false].include?(fm["published"]) }

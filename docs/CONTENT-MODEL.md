@@ -131,18 +131,22 @@ ordered by `start_date`, not `weight`" below.
 
 | Collection | Directory | Per-item fields |
 |------------|-----------|-----------------|
-| `expertise`       | `_expertise/`       | `title`, `description`, `weight` |
-| `experience`      | `_experience/`      | `title`, `org`, `period`, `description`, `weight` |
+| `expertise`       | `_expertise/`       | `published` ("Show on site", first), `title`, `description`, `weight` |
+| `experience`      | `_experience/`      | `published` ("Show on site", first), `title`, `org`, `period`, `description`, `weight` |
 | `accomplishments` | `_accomplishments/` | `published` ("Show on site", first), `title`, `text`, `weight` |
 | `media`           | `_media/`           | `published` ("Show on site", first), `category`, `title`, `sort_date` ("Date", optional), `date_display` ("Show the date as", optional), `source`, `article_url` (optional; blank renders the row as plain text), `link_label` (optional), `pdf_archive_file` (optional), `pdf_public` ("Let visitors download this PDF", default `false`), `pdf_label` (optional) |
-| `education`       | `_education/`       | `degree`, `field`, `school`, `weight` |
+| `education`       | `_education/`       | `published` ("Show on site", first), `degree`, `field`, `school`, `weight` |
 | `events`          | `_events/`          | `published` ("Show on site", first), `title`, `org`, `start_date`, `end_date` (optional), `date_display`, `location`, `session` (optional), `event_url` (optional) |
 
-**Hidden items: `published` ("Show on site").** `accomplishments`, `media`
-and `events` carry Jekyll's own `published` key as a boolean in `/admin`. Off
+**Hidden items: `published` ("Show on site").** Every folder collection
+carries Jekyll's own `published` key as a boolean in `/admin`. Off
 (`published: false`) keeps the item in the repo and in `/admin` but out of
 `site.<collection>`, so it renders nowhere and a hidden media item gets no
-`/media/<slug>/` page.
+`/media/<slug>/` page. It is the one way to take an item off the site without
+deleting it: cms-platform hides Decap's "Published ▾ → Unpublish", which
+deleted the item and then published it again (cms-platform's
+`docs/PUBLISHING-UX.md` §2.6). In the `/admin` lists such an item reads
+**Hidden**; one with saved changes not yet published reads **Draft**.
 
 The words follow one model (cms-platform#1177): **Publish** is the button
 only, **Draft** means saved changes not yet published, and the switch's states

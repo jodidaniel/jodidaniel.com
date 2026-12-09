@@ -19,6 +19,12 @@
     editor:
       preview: false
     fields:
+      # Show on site switch (Jekyll's own `published` key): same key, same
+      # reasoning and same place (first) as on accomplishments below. Every
+      # folder collection carries it, because it is the one way to take an
+      # item off the site without deleting it (cms-platform hides Decap's
+      # Unpublish, which re-published what it took down).
+      - { name: published, label: "Show on site", widget: boolean, default: true, hint: "You do not need to touch this to publish. Turn it off only to hide an item without deleting it." }
       - { name: title,       label: "Title", widget: string }
       - { name: description, label: "Description", widget: text }
       - { name: weight, label: "Position in the list", widget: position, label_field: title, hint: "Use the arrows to move this item up or down. The site lists the items in this order." }
@@ -31,6 +37,10 @@
     editor:
       preview: false
     fields:
+      # Show on site switch: same as on expertise above. A hidden role is
+      # also out of the photo's name tag and the ringed dates, which read the
+      # Experience items Jekyll renders.
+      - { name: published, label: "Show on site", widget: boolean, default: true, hint: "You do not need to touch this to publish. Turn it off only to hide an item without deleting it." }
       - { name: title,       label: "Role", widget: string }
       - { name: org,         label: "Organization", widget: string }
       - { name: period,      label: "Period", widget: string }
@@ -146,6 +156,8 @@
     editor:
       preview: false
     fields:
+      # Show on site switch: same as on expertise above.
+      - { name: published, label: "Show on site", widget: boolean, default: true, hint: "You do not need to touch this to publish. Turn it off only to hide an item without deleting it." }
       - { name: degree,  label: "Degree", widget: string }
       - { name: field,   label: "Field", widget: string }
       - { name: school,  label: "School", widget: string }

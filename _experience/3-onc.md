@@ -1,4 +1,5 @@
 ---
+published: true
 title: "Founding Director, Office of Policy"
 org: "Office of the National Coordinator for Health IT (ONC), HHS"
 period: "2005–2015"
