@@ -90,6 +90,20 @@ class MediaRulesTest < Minitest::Test
     end
   end
 
+  # The layouts drop an article link whose scheme could run script (the gem's
+  # safe_link_url filter); the row is then plain text, as with no link at all.
+  def test_home_row_with_a_script_scheme_is_not_a_link
+    ["javascript:alert(1)", " JavaScript:alert(1)", "java\tscript:alert(1)", "data:text/html,x", "vbscript:x"].each do |url|
+      assert_nil MediaRules.home_href("/repo/_media/1-a.md", { "article_url" => url }), url.inspect
+    end
+  end
+
+  def test_home_row_keeps_web_mail_and_site_links
+    ["https://example.com/a", "http://example.com/a", "mailto:a@example.com", "/media/x/", "//example.com/a"].each do |url|
+      assert_equal url, MediaRules.home_href("/repo/_media/1-a.md", { "article_url" => url }), url.inspect
+    end
+  end
+
   def test_a_pdf_the_item_page_would_not_offer_does_not_keep_the_item_page
     [
       { "pdf_archive_file" => "a.PDF", "pdf_public" => true },

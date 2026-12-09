@@ -345,7 +345,7 @@
                                 {%- assign item_pdf_suffix = item.pdf_archive_file | slice: -4, 4 -%}
                                 {%- if item_pdf_suffix == ".pdf" -%}{%- assign item_pdf = true -%}{%- endif -%}
                               {%- endif -%}
-                              {%- assign item_article = item.article_url | default: "" | strip -%}
+                              {%- assign item_article = item.article_url | default: "" | strip | safe_link_url -%}
                               {%- if item_pdf -%}
                               <a href="{{ item.url | relative_url | escape }}">
                               {%- elsif item_article != "" -%}

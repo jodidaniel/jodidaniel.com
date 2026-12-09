@@ -124,8 +124,26 @@ module MediaRules
   def home_href(source_path, front_matter)
     return "/media/#{page_slug(source_path, front_matter)}/" if public_pdf?(front_matter)
 
-    article = optional_text(front_matter, "article_url").strip
+    article = safe_link_url(optional_text(front_matter, "article_url"))
     article.empty? ? nil : article
+  end
+
+  SAFE_LINK_SCHEMES = %w[http https mailto].freeze
+
+  # Mirrors the cms-platform-theme gem's `safe_link_url` Liquid filter, which the
+  # layouts apply to `article_url`: the stripped value, or "" when its scheme is
+  # anything but http, https or mailto (javascript:, data:, ...). The scheme is
+  # read as a browser reads it: leading controls and spaces skipped, tabs and
+  # newlines ignored.
+  def safe_link_url(value)
+    value = value.to_s.strip
+    return "" if value.empty?
+
+    parsed = value.sub(/\A[\u0000- ]+/, "").delete("\t\n\r")
+    scheme = parsed[/\A([A-Za-z][A-Za-z0-9+.\-]*):/, 1]
+    return value if scheme.nil?
+
+    SAFE_LINK_SCHEMES.include?(scheme.downcase) ? value : ""
   end
 
   # Where the built page for a `_media` source file lives under the built site `site_dir`.
