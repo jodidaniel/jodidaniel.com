@@ -78,6 +78,13 @@ class SiteMetaTest < Minitest::Test
     end
   end
 
+  def test_gated_site_gets_no_launch_title
+    [false, nil, "true"].each do |gate|
+      site = run_hook(site_with(SETTINGS.merge("site_live" => gate)))
+      refute site.pages[0].data.key?("title"), "site_live=#{gate.inspect} must not set the home page's launch title"
+    end
+  end
+
   def test_only_the_home_page_gets_the_launch_title
     site = run_hook(site_with(SETTINGS))
     refute site.pages[1].data.key?("title"), "a non-home page must keep its own title"
