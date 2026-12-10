@@ -10,45 +10,45 @@
     },
     "8-directtrust-2026-ai-governance-panel": {
       "state": "retrying",
-      "attempts": 1,
-      "last_try": "2026-12-08",
+      "attempts": 2,
+      "last_try": "2026-12-10",
       "failure": "blocked",
-      "next_try": "2026-12-09"
+      "next_try": "2026-12-17"
     },
     "5-unify-convening-for-quality": {
       "state": "retrying",
-      "attempts": 1,
-      "last_try": "2026-12-08",
+      "attempts": 2,
+      "last_try": "2026-12-10",
       "failure": "name_not_found",
-      "next_try": "2026-12-09"
+      "next_try": "2026-12-17"
     },
     "from-data-to-trust-navigating-responsible-health": {
       "state": "retrying",
-      "attempts": 1,
-      "last_try": "2026-12-08",
+      "attempts": 2,
+      "last_try": "2026-12-10",
       "failure": "blocked",
-      "next_try": "2026-12-09"
+      "next_try": "2026-12-17"
     },
     "directtrust-2024-advocacy-panel": {
       "state": "retrying",
-      "attempts": 1,
-      "last_try": "2026-12-08",
+      "attempts": 2,
+      "last_try": "2026-12-10",
       "failure": "blocked",
-      "next_try": "2026-12-09"
+      "next_try": "2026-12-17"
     },
     "2023-bioworld-ai-algorithms": {
       "state": "retrying",
-      "attempts": 1,
-      "last_try": "2026-12-08",
+      "attempts": 2,
+      "last_try": "2026-12-10",
       "failure": "blocked",
-      "next_try": "2026-12-09"
+      "next_try": "2026-12-17"
     },
     "2023-endpoints-ai-executive-order": {
       "state": "retrying",
-      "attempts": 1,
-      "last_try": "2026-12-08",
+      "attempts": 2,
+      "last_try": "2026-12-10",
       "failure": "blocked",
-      "next_try": "2026-12-09"
+      "next_try": "2026-12-17"
     },
     "scope-of-ftc-s-health-info-enforcement-may-expand": {
       "state": "saved",
@@ -73,10 +73,10 @@
     },
     "2021-cm-podcast-health-data-interoperability": {
       "state": "retrying",
-      "attempts": 1,
-      "last_try": "2026-12-08",
+      "attempts": 2,
+      "last_try": "2026-12-10",
       "failure": "paywall_or_sign_in",
-      "next_try": "2026-12-09"
+      "next_try": "2026-12-17"
     },
     "compliance-with-hipaa-may-offer-some-clues-on-how-providers": {
       "state": "saved",
@@ -87,45 +87,45 @@
     },
     "2020-nlj-big-law-partners-resilience": {
       "state": "retrying",
-      "attempts": 1,
-      "last_try": "2026-12-08",
+      "attempts": 2,
+      "last_try": "2026-12-10",
       "failure": "blocked",
-      "next_try": "2026-12-09"
+      "next_try": "2026-12-17"
     },
     "health-iot-trends-and-legal-issues": {
       "state": "retrying",
-      "attempts": 1,
-      "last_try": "2026-12-08",
+      "attempts": 2,
+      "last_try": "2026-12-10",
       "failure": "blocked",
-      "next_try": "2026-12-09"
+      "next_try": "2026-12-17"
     },
     "2018-politico-pro-price-transparency-cures": {
       "state": "retrying",
-      "attempts": 1,
-      "last_try": "2026-12-08",
+      "attempts": 2,
+      "last_try": "2026-12-10",
       "failure": "paywall_or_sign_in",
-      "next_try": "2026-12-09"
+      "next_try": "2026-12-17"
     },
     "2017-ahla-connected-health-is-here": {
       "state": "retrying",
-      "attempts": 1,
-      "last_try": "2026-12-08",
+      "attempts": 2,
+      "last_try": "2026-12-10",
       "failure": "too_short",
-      "next_try": "2026-12-09"
+      "next_try": "2026-12-17"
     },
     "2016-politico-interoperability-kindergarten": {
       "state": "retrying",
-      "attempts": 1,
-      "last_try": "2026-12-08",
+      "attempts": 2,
+      "last_try": "2026-12-10",
       "failure": "not_found",
-      "next_try": "2026-12-09"
+      "next_try": "2026-12-17"
     },
     "2015-politico-pro-qa-ex-onc-director": {
       "state": "retrying",
-      "attempts": 1,
-      "last_try": "2026-12-08",
+      "attempts": 2,
+      "last_try": "2026-12-10",
       "failure": "not_found",
-      "next_try": "2026-12-09"
+      "next_try": "2026-12-17"
     },
     "2015-medcity-daniel-leaving": {
       "state": "saved",
@@ -143,52 +143,52 @@
     },
     "2014-himss14-2015-edition-nprm-session": {
       "state": "retrying",
-      "attempts": 1,
-      "last_try": "2026-12-08",
+      "attempts": 2,
+      "last_try": "2026-12-10",
       "failure": "too_short",
-      "next_try": "2026-12-09"
+      "next_try": "2026-12-17"
     },
     "2013-health-affairs-e-prescribing-adoption": {
       "state": "retrying",
-      "attempts": 1,
-      "last_try": "2026-12-08",
+      "attempts": 2,
+      "last_try": "2026-12-10",
       "failure": "blocked",
-      "next_try": "2026-12-09"
+      "next_try": "2026-12-17"
     },
     "2013-bloomberg-digital-records-risks": {
       "state": "retrying",
-      "attempts": 1,
-      "last_try": "2026-12-08",
+      "attempts": 2,
+      "last_try": "2026-12-10",
       "failure": "blocked",
-      "next_try": "2026-12-09"
+      "next_try": "2026-12-17"
     },
     "2013-health-affairs-consumer-engagement-ehealth": {
       "state": "retrying",
-      "attempts": 1,
-      "last_try": "2026-12-08",
+      "attempts": 2,
+      "last_try": "2026-12-10",
       "failure": "blocked",
-      "next_try": "2026-12-09"
+      "next_try": "2026-12-17"
     },
     "2011-fiercegovit-onc-funding": {
       "state": "retrying",
-      "attempts": 1,
-      "last_try": "2026-12-08",
+      "attempts": 2,
+      "last_try": "2026-12-10",
       "failure": "error",
-      "next_try": "2026-12-09"
+      "next_try": "2026-12-17"
     },
     "2011-ahj-medication-adherence": {
       "state": "retrying",
-      "attempts": 1,
-      "last_try": "2026-12-08",
+      "attempts": 2,
+      "last_try": "2026-12-10",
       "failure": "too_short",
-      "next_try": "2026-12-09"
+      "next_try": "2026-12-17"
     },
     "2010-govhealthit-eligibility-standards": {
       "state": "retrying",
-      "attempts": 1,
-      "last_try": "2026-12-08",
+      "attempts": 2,
+      "last_try": "2026-12-10",
       "failure": "blocked",
-      "next_try": "2026-12-09"
+      "next_try": "2026-12-17"
     },
     "2010-modern-healthcare-expedite-certification": {
       "state": "retrying",
