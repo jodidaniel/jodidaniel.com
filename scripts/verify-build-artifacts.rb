@@ -1181,10 +1181,9 @@ media_category_by_slug = {}
 media_src_fm_by_slug = {}
 media_src.each do |src|
   slug = File.basename(src, ".md")
-  raw = read(src)
-  fm_match = raw && raw.match(/\A---\s*\n(.*?)\n---\s*\n?/m)
-  fm = fm_match && YAML.safe_load(fm_match[1])
-  fm = {} unless fm.is_a?(Hash)
+  # media_front_matter permits Date: the /admin date picker saves `sort_date`
+  # unquoted, and a bare safe_load raises on it (cms-platform#1068).
+  fm = media_front_matter(src) || {}
   category = fm["category"]
   media_category_by_slug[slug] = category
   media_src_fm_by_slug[slug] = [src, fm]
@@ -1477,10 +1476,8 @@ MOVED_PAST_EVENTS = {
   "DirectTrust Annual Conference" => "https://directtrust.org/conference",
 }.freeze
 talk_urls = media_src.filter_map do |src|
-  raw = read(src)
-  fm_match = raw && raw.match(/\A---\s*\n(.*?)\n---\s*\n?/m)
-  fm = fm_match && YAML.safe_load(fm_match[1])
-  fm["article_url"] if fm.is_a?(Hash) && fm["category"] == "Talks & Panels"
+  fm = media_front_matter(src)
+  fm["article_url"] if fm && fm["category"] == "Talks & Panels"
 end
 upcoming_urls = events_by_slug.values.filter_map { |fm| fm["event_url"] if fm.is_a?(Hash) }
 MOVED_PAST_EVENTS.each do |name, url|
@@ -2048,8 +2045,10 @@ def write_pdf_fixtures(media_dir)
       "title" => "Verifier fixture #{slug.delete_prefix(PDF_FIXTURE_PREFIX)}",
       "source" => "Synthetic entry",
       # One shared date, so the built-order check also pins that items with
-      # the same date are listed by file name (cms-platform#1178).
-      "sort_date" => "2026-10-01",
+      # the same date are listed by file name (cms-platform#1178). A Date, so
+      # YAML.dump writes it unquoted as the /admin date picker does, and every
+      # front-matter parse in the coming-soon-off pass meets one (cms-platform#1068).
+      "sort_date" => Date.new(2026, 10, 1),
       "article_url" => "https://example.com/#{slug}",
       "pdf_archive_file" => key,
       "pdf_public" => pdf_public,
