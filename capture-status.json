@@ -192,38 +192,38 @@
     },
     "2010-modern-healthcare-expedite-certification": {
       "state": "retrying",
-      "attempts": 1,
-      "last_try": "2026-12-08",
+      "attempts": 2,
+      "last_try": "2026-12-11",
       "failure": "blocked",
-      "next_try": "2026-12-09"
+      "next_try": "2026-12-18"
     },
     "2010-executivebiz-himss10-certification": {
       "state": "retrying",
-      "attempts": 1,
-      "last_try": "2026-12-08",
+      "attempts": 2,
+      "last_try": "2026-12-11",
       "failure": "blocked",
-      "next_try": "2026-12-09"
+      "next_try": "2026-12-18"
     },
     "2010-ihealthbeat-himss10-certification": {
       "state": "retrying",
-      "attempts": 1,
-      "last_try": "2026-12-08",
+      "attempts": 2,
+      "last_try": "2026-12-11",
       "failure": "error",
-      "next_try": "2026-12-09"
+      "next_try": "2026-12-18"
     },
     "2009-nci-consumer-health-privacy-panel": {
       "state": "retrying",
-      "attempts": 1,
-      "last_try": "2026-12-08",
+      "attempts": 2,
+      "last_try": "2026-12-11",
       "failure": "error",
-      "next_try": "2026-12-09"
+      "next_try": "2026-12-18"
     },
     "2006-markle-improving-access-privacy": {
       "state": "retrying",
-      "attempts": 1,
-      "last_try": "2026-12-08",
+      "attempts": 2,
+      "last_try": "2026-12-11",
       "failure": "blocked",
-      "next_try": "2026-12-09"
+      "next_try": "2026-12-18"
     }
   }
 }
