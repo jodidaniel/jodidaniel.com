@@ -20,12 +20,28 @@ run-name: >-
 # (`cms-publish-loop-single-page.spec.js`) publishes through this site's own
 # `media` folder collection and `_data/contact.yml`, then restores both. The
 # four canary-collection specs self-skip here (`cms.base_collections: []`).
-# No push trigger: the examples/site caller's push paths are canary files this
-# site does not have. Off the hour, clear of canary-prod's 12:00 probe.
+# Off the hour, clear of canary-prod's 12:00 probe.
+#
+# Push: the examples/site caller's push paths are canary files this site does
+# not have, so this caller names its own. Both are changes the daily run used
+# to find a day or more late:
+# - this file, which every platform bump rewrites. The platform's recursion
+#   gate runs this loop, and only this loop, on a bump-only push, after the
+#   bump's own production deploy (cms-platform e2e/cms-recursion-churn.js).
+# - admin/collections.site.yml, the seam the single-page spec reads its media
+#   labels from: relabeling the media form (#639, #646) left the loop red
+#   from Dec 4 to Dec 10, 2026.
+# The loop's own merges touch only `_media/` files and `_data/contact.yml`,
+# never these paths, so it cannot re-fire itself.
 on:
   schedule:
     - cron: '23 12 * * *'
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/cms-publish-loop-host.yml
+      - admin/collections.site.yml
 
 permissions:
   contents: read
