@@ -22,11 +22,14 @@ run-name: >-
 # Site Settings' "Link Preview Image" (which only reaches og:image meta, never the
 # visible page), publishes, checks the picture serves on jodidaniel.com, chooses
 # the original share card back, publishes again, then deletes the upload and
-# waits for it to 404. Needs cms-platform >= the release that ships that spec.
+# waits for it to 404. Needs cms-platform >= v0.1.227.
 #
 # Schedule: 15:37 UTC, clear of the host loop (12:23), publish-scheduled-posts
 # (14:00) and the editorial label audit (13:00); all real-prod loops share the
 # `prod-mutating-loop` lane, so an overlap queues rather than collides.
+# A later platform bump (cms-platform >= v0.1.227's platform-bump) moves this
+# cron into .github/scheduler.yml for the fleet workflow scheduler, as it does
+# for every platform caller.
 #
 # Push: ONLY this caller file, as on adamdaniel.ai (#70: disjoint push paths
 # across the loops). Every platform bump rewrites it; the recursion gate then
