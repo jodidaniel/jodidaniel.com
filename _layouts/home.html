@@ -41,7 +41,6 @@
     {%- if live -%}
     <a class="skip-link" href="#main">{{ settings.skip_link_label | default: 'Skip to main content' | escape }}</a>
     {%- comment -%} Marks the page as scripted before first paint, so scroll reveals never hide content from a no-JS visitor. {%- endcomment -%}
-    <script>document.documentElement.classList.add('js');</script>
     {%- endif -%}
     <div class="site-wrapper">
         <header class="masthead animate-in delay-1">
