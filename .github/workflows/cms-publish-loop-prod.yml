@@ -14,13 +14,11 @@ run-name: >-
         && format('push — {0} @{1}', github.ref_name, github.actor)
    || format('manual — @{0}', github.actor) }}
 
-# OPTED OUT of triggers (cms-platform#1102 / #1068): this single-page site has
-# `cms.base_collections: []`, so the loop's specs self-skip and, since
-# cms-platform#1102, a loop that executed zero tests FAILS ("Loop published
-# nothing"). docs/CI-INVARIANTS.md in cms-platform lists a loop that drives this
-# site's own collections as the open part of #1068. Until it exists, the
-# schedule/push triggers are removed and only workflow_dispatch remains.
-# Restore the triggers from cms-platform's examples/site caller with that loop.
+# Manual only, on purpose (cms-platform#1068): this single-page site has
+# `cms.base_collections: []`, so the reusable detects it and skips every step;
+# a triggered run would do nothing. The single-page publish loop runs from
+# cms-publish-loop-host.yml instead, which also carries the push paths this
+# caller has on adamdaniel.ai (admin/**, _config.yml).
 on:
   workflow_dispatch:
 
