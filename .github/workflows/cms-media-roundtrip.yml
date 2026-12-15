@@ -37,8 +37,6 @@ run-name: >-
 # `_data/settings.yml` and `assets/images/uploads/e2e-media-roundtrip-*.png`,
 # never this path, so it cannot re-fire itself.
 on:
-  schedule:
-    - cron: '37 15 * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -52,9 +50,9 @@ permissions:
 
 jobs:
   media-roundtrip:
-    uses: Adam-S-Daniel/cms-platform/.github/workflows/cms-media-roundtrip.yml@v0.1.227
+    uses: Adam-S-Daniel/cms-platform/.github/workflows/cms-media-roundtrip.yml@v0.1.228
     with:
       # Pin to the SAME ref as the `uses:` pin above so the harness matches.
-      platform_ref: v0.1.227
+      platform_ref: v0.1.228
     secrets:
       CMS_E2E_PAT: ${{ secrets.CMS_E2E_PAT }}
