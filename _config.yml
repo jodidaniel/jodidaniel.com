@@ -37,6 +37,11 @@ cms:
   # Inert while /admin is still served from the apex: the admin scripts act on
   # it only when the page's own origin equals it.
   admin_origin: https://admin.jodidaniel.com
+  # Visitor analytics at /admin/analytics/ (cms-platform docs/SITE-ANALYTICS.md):
+  # the page and its link appear only with this set; data comes from the
+  # analytics-api stack and the daily analytics-rollup workflow.
+  analytics:
+    api_url: https://analytics-api.jodidaniel.com
   # Coming-soon mode, declared for /admin (cms-platform >= v0.1.95).
   #
   # This site ships coming-soon behind `site_live` in _data/settings.yml, and
