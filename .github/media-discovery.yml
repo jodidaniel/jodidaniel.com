@@ -1,7 +1,8 @@
 # Weekly media discovery (cms-platform docs/MEDIA-DISCOVERY.md).
 # The job searches the web for Jodi's new talks, podcasts, press quotes,
-# articles and briefs, confirms each find on two independent sites, and
-# proposes it as an /admin "In review" entry. Nothing publishes without an
+# articles and briefs, confirms each find on two independent sites (or on
+# one of her blogs listed below), and proposes it as an /admin "In review"
+# entry. Nothing publishes without an
 # editor's Publish.
 person:
   # Writers often misspell her name as "Daniels", so those forms count too.
@@ -52,6 +53,11 @@ sources:
   # It must still name her, the item and its year.
   authoritative_domains:
     - www.wsgrdataadvisor.com
+  # Group blogs where she is one of several authors. A post there counts
+  # without a second website only when her name is in its byline (Adam,
+  # 2026-12-15).
+  byline_domains:
+    - www.theconsultblog.com
 search_hints:
   - Jodi Daniel Wilson Sonsini digital health
   - Jodi Daniel speaker panel health data
