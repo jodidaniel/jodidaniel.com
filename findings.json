@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "searched_at": "2026-12-08T02:58:25Z",
+  "searched_at": "2026-12-15T10:48:05Z",
   "person": "Jodi Daniel",
   "findings": [
     {
@@ -20,7 +20,7 @@
         "path": "_media/1-health-policy-academy.md",
         "content": "---\ncategory: \"Talks & Panels\"\ntitle: \"Health Policy Academy\"\nsource: \"Alliance for Health Policy\"\ndate_display: \"March 2026\"\narticle_url: \"https://www.allhealthpolicy.org/events/panel-4-health-policy-academy-deep-dive-artificial-intelligence-in-health-care\"\nweight: 1\n---\n"
       },
-      "last_seen": "2026-12-08T02:58:25Z"
+      "last_seen": "2026-12-15T10:48:05Z"
     },
     {
       "id": "8c22bf569a5d32e3",
@@ -91,7 +91,7 @@
         "path": "_media/1-the-virtual-forty-third-national-hipaa-summit.md",
         "content": "---\ncategory: \"Talks & Panels\"\ntitle: \"The Virtual Forty-Third National HIPAA Summit\"\nsource: \"Global Health Care, LLC\"\ndate_display: \"April 2026\"\narticle_url: \"https://www.healthcareupdatenewsservice.com/archive/2026/HIPAASummit20260203.html\"\nweight: 1\n---\n"
       },
-      "last_seen": "2026-12-08T02:58:25Z",
+      "last_seen": "2026-12-15T10:48:05Z",
       "sources": [
         {
           "url": "https://www.wsgr.com/en/events/the-virtual-forty-third-national-hipaa-summit.html",
@@ -198,7 +198,7 @@
         "content": "---\ncategory: \"Talks & Panels\"\ntitle: \"Privacy AI and the Future of HIPAA\"\nsource: \"Second Opinion Media\"\ndate_display: \"June 2026\"\narticle_url: \"https://www.secondopinion.media/privacy-ai-and-the-future-of-hipaa/\"\nweight: 1\n---\n"
       },
       "first_seen": "2026-11-26T00:16:54Z",
-      "last_seen": "2026-12-08T02:58:25Z"
+      "last_seen": "2026-12-15T10:48:05Z"
     },
     {
       "id": "e0ab8376ea9c6d10",
@@ -292,7 +292,7 @@
         "content": "---\ncategory: \"Talks & Panels\"\ntitle: \"Health Tech Day 2026\"\nsource: \"Endpoints News\"\nsort_date: \"2026-11-05\"\narticle_url: \"https://wsgr.com/print/v2/content/49080840/Endpoints-Health-Tech-Day:-The-Health-Record-Floodgates-are-Open%E2%80%94Now-What?.pdf=\"\npublished: true\n---\n"
       },
       "first_seen": "2026-11-26T00:16:54Z",
-      "last_seen": "2026-12-08T02:58:25Z",
+      "last_seen": "2026-12-15T10:48:05Z",
       "sources": [
         {
           "url": "https://x.com/wilsonsonsini/status/2118078330964504846",
@@ -320,7 +320,7 @@
         "content": "---\ncategory: \"Talks & Panels\"\ntitle: \"HIMSS Northern California Presents: Patient Safety, Legal Risk, and Accountability Webinar\"\nsource: \"HIMSS Northern California\"\ndate_display: \"March 2026\"\narticle_url: \"https://www.wsgr.com/en/events/himss-northern-california-presents-patient-safety-legal-risk-and-accountability-webinar.html\"\nweight: 1\n---\n"
       },
       "first_seen": "2026-11-26T00:16:54Z",
-      "last_seen": "2026-12-01T03:46:41Z"
+      "last_seen": "2026-12-15T10:48:05Z"
     },
     {
       "id": "36f892a2ad0ceb2d",
@@ -428,7 +428,7 @@
         "content": "---\ncategory: \"Articles & Commentary\"\ntitle: \"OCR Finalizes Long-Awaited HIPAA Privacy Rule Changes, Bringing Health Apps into Focus\"\nsource: \"The Data Advisor\"\ndate_display: \"November 2026\"\narticle_url: \"https://www.wsgrdataadvisor.com/2026/11/ocr-finalizes-long-awaited-hipaa-privacy-rule-changes-bringing-health-apps-into-focus/\"\nweight: 1\n---\n"
       },
       "first_seen": "2026-12-04T00:02:22Z",
-      "last_seen": "2026-12-08T02:58:25Z"
+      "last_seen": "2026-12-15T10:48:05Z"
     },
     {
       "id": "c20dfaec478db3df",
@@ -455,7 +455,7 @@
         "content": "---\ncategory: \"Articles & Commentary\"\ntitle: \"2026 Year in Preview: AI Regulatory Developments for Companies to Watch Out For\"\nsource: \"The Data Advisor\"\ndate_display: \"January 2026\"\narticle_url: \"https://www.wsgrdataadvisor.com/2026/01/2026-year-in-preview-ai-regulatory-developments-for-companies-to-watch-out-for/\"\nweight: 1\n---\n"
       },
       "first_seen": "2026-12-04T00:02:22Z",
-      "last_seen": "2026-12-08T02:58:25Z"
+      "last_seen": "2026-12-15T10:48:05Z"
     },
     {
       "id": "2e978f3e5b695a1f",
@@ -482,7 +482,7 @@
         "content": "---\ncategory: \"Articles & Commentary\"\ntitle: \"Legal Framework for AI in Mental Healthcare\"\nsource: \"The Data Advisor\"\ndate_display: \"October 2025\"\narticle_url: \"https://www.wsgrdataadvisor.com/2025/10/legal-framework-for-ai-in-mental-healthcare/\"\nweight: 1\n---\n"
       },
       "first_seen": "2026-12-04T00:02:22Z",
-      "last_seen": "2026-12-08T02:58:25Z"
+      "last_seen": "2026-12-15T10:48:05Z"
     },
     {
       "id": "fbd6823788d42982",
@@ -507,17 +507,9 @@
         {
           "url": "https://www.wsgr.com/print/v2/content/49077228/UNIFY-2026,-by-Joint-Commission.pdf",
           "main": true,
-          "code": "unreadable-type",
-          "detail": "",
-          "text": "is a file the search can't read (such as an image or a locked PDF)."
-        },
-        {
-          "url": "https://www.jointcommission.org/en/unify-convening-for-quality",
-          "main": false,
-          "code": "identity",
-          "detail": "no-name",
-          "text": "doesn't show Jodi Daniel's name. It may only be in a video or image.",
-          "title": "UNIFY: Convening for Quality | Joint Commission International"
+          "code": "http-status",
+          "detail": "0",
+          "text": "couldn't be reached."
         }
       ],
       "entry": {
@@ -527,7 +519,7 @@
         "content": "---\ncategory: \"Talks & Panels\"\ntitle: \"UNIFY 2026\"\nsource: \"Joint Commission\"\nsort_date: \"2026-10-01\"\narticle_url: \"https://www.wsgr.com/print/v2/content/49077228/UNIFY-2026,-by-Joint-Commission.pdf\"\npublished: true\n---\n"
       },
       "first_seen": "2026-12-08T02:58:25Z",
-      "last_seen": "2026-12-08T02:58:25Z"
+      "last_seen": "2026-12-15T10:48:05Z"
     },
     {
       "id": "6791ffcd97406050",
@@ -553,7 +545,8 @@
           "main": false,
           "code": "http-status",
           "detail": "403",
-          "text": "turned away the search's automatic check."
+          "text": "turned away the search's automatic check.",
+          "title": "Just a moment..."
         },
         {
           "url": "",
@@ -568,8 +561,10 @@
         "collection": "media",
         "slug": "policy-in-the-fast-lane-w-jodi-daniel",
         "path": "_media/policy-in-the-fast-lane-w-jodi-daniel.md",
-        "content": "---\ncategory: \"Podcasts & Interviews\"\ntitle: \"Policy in the Fast Lane w. Jodi Daniel\"\nsource: \"Inside MedTech Innovation\"\nsort_date: \"2025-04-10\"\narticle_url: \"https://podcasts.apple.com/sg/podcast/policy-in-the-fast-lane-w-jodi-daniel/id1761418133?i=1000702980107\"\npublished: true\n---\n"
+        "content": "---\ncategory: \"Podcasts & Interviews\"\ntitle: \"Policy in the Fast Lane w. Jodi Daniel\"\nsource: \"Inside MedTech Innovation\"\nsort_date: \"2025-04-01\"\narticle_url: \"https://podcasts.apple.com/sg/podcast/policy-in-the-fast-lane-w-jodi-daniel/id1761418133?i=1000702980107\"\npublished: true\n---\n"
       },
+      "first_seen": "2026-12-08T02:58:25Z",
+      "last_seen": "2026-12-15T10:48:05Z",
       "possible_duplicates": [
         {
           "where": "site",
@@ -581,9 +576,248 @@
           "collection": "media",
           "slug": "policy-in-the-fast-lane-with-jodi-daniel"
         }
+      ]
+    },
+    {
+      "id": "c9bb3c42caacd4c9",
+      "status": "unconfirmed",
+      "kind": "authored_article",
+      "title": "In Their Own Words: Q&A with Steve Posnack, Principal Deputy National Coordinator, Office of the National Coordinator for Health IT",
+      "outlet": "The Consult",
+      "date": "2026-12-07",
+      "end_date": null,
+      "primary_url": "https://www.theconsultblog.com/2026/12/in-their-own-words-qa-with-steve-posnack-principal-deputy-national-coordinator-office-of-the-national-coordinator-for-health-it/",
+      "other_urls": [
+        "https://www.jdsupra.com/legalnews/in-their-own-words-q-a-with-steve-9842925/",
+        "https://www.wsgr.com/en/insights/in-their-own-words-qanda-with-steve-posnack.html"
       ],
-      "first_seen": "2026-12-08T02:58:25Z",
-      "last_seen": "2026-12-08T02:58:25Z"
+      "sources": [
+        {
+          "url": "https://www.theconsultblog.com/2026/12/in-their-own-words-qa-with-steve-posnack-principal-deputy-national-coordinator-office-of-the-national-coordinator-for-health-it/",
+          "author": "Jodi Daniel",
+          "excerpt": "…with Steve Posnack, Principal Deputy National Coordinator, Office of the National Coordinator for Health IT By Jodi Daniel on December 7, 2026 Steven Posnack, MS, MHS, Principal Deputy National Coordinator for Health IT, Office of the…"
+        },
+        {
+          "url": "https://www.jdsupra.com/legalnews/in-their-own-words-q-a-with-steve-9842925/",
+          "author": "Jodi Daniel"
+        }
+      ],
+      "reasons": [
+        {
+          "url": "https://www.jdsupra.com/legalnews/in-their-own-words-q-a-with-steve-9842925/",
+          "main": false,
+          "code": "identity",
+          "detail": "no-name",
+          "text": "doesn't show Jodi Daniel's name. It may only be in a video or image.",
+          "title": "In Their Own Words: Q&A with Steve Posnack, Principal Deputy National Coordinator, Office of the National Coordinator for Health IT | Wilson Sonsini Goodrich & Rosati - JDSupra"
+        },
+        {
+          "url": "https://www.wsgr.com/en/insights/in-their-own-words-qanda-with-steve-posnack.html",
+          "main": false,
+          "code": "http-status",
+          "detail": "403",
+          "text": "turned away the search's automatic check.",
+          "title": "Just a moment..."
+        },
+        {
+          "url": "",
+          "main": false,
+          "code": "no-second-source",
+          "detail": "",
+          "text": "Only one website backed it up, and the search needs two separate ones.",
+          "whole": true
+        }
+      ],
+      "entry": {
+        "collection": "media",
+        "slug": "in-their-own-words-q-a-with-steve-posnack-principal-deputy",
+        "path": "_media/in-their-own-words-q-a-with-steve-posnack-principal-deputy.md",
+        "content": "---\ncategory: \"Articles & Commentary\"\ntitle: \"In Their Own Words: Q&A with Steve Posnack, Principal Deputy National Coordinator, Office of the National Coordinator for Health IT\"\nsource: \"The Consult\"\nsort_date: \"2026-12-07\"\narticle_url: \"https://www.theconsultblog.com/2026/12/in-their-own-words-qa-with-steve-posnack-principal-deputy-national-coordinator-office-of-the-national-coordinator-for-health-it/\"\npublished: true\n---\n"
+      },
+      "first_seen": "2026-12-15T10:48:05Z",
+      "last_seen": "2026-12-15T10:48:05Z"
+    },
+    {
+      "id": "b809a00644bc99d4",
+      "status": "unconfirmed",
+      "kind": "authored_article",
+      "title": "HTI-5 and the Shifting Role of Health IT Certification",
+      "outlet": "The Consult",
+      "date": "2026-10-30",
+      "end_date": null,
+      "primary_url": "https://www.theconsultblog.com/2026/10/hti-5-and-the-shifting-role-of-health-it-certification/",
+      "other_urls": [
+        "https://www.linkedin.com/in/brandoncge/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.theconsultblog.com/2026/10/hti-5-and-the-shifting-role-of-health-it-certification/",
+          "author": "Jodi Daniel, Ty Kayam, Seamus Taylor",
+          "excerpt": "…A Dose of Clarity on Legal Issues in Health Tech HTI-5 and the Shifting Role of Health IT Certification By Jodi Daniel, Ty Kayam & Seamus Taylor on October 30, 2026 On October 28, 2026, the Office of the National Coordinator for…"
+        }
+      ],
+      "reasons": [
+        {
+          "url": "https://www.linkedin.com/in/brandoncge/",
+          "main": false,
+          "code": "http-status",
+          "detail": "999",
+          "text": "turned away the search's automatic check."
+        },
+        {
+          "url": "",
+          "main": false,
+          "code": "no-second-source",
+          "detail": "",
+          "text": "Only one website backed it up, and the search needs two separate ones.",
+          "whole": true
+        }
+      ],
+      "entry": {
+        "collection": "media",
+        "slug": "hti-5-and-the-shifting-role-of-health-it-certification",
+        "path": "_media/hti-5-and-the-shifting-role-of-health-it-certification.md",
+        "content": "---\ncategory: \"Articles & Commentary\"\ntitle: \"HTI-5 and the Shifting Role of Health IT Certification\"\nsource: \"The Consult\"\nsort_date: \"2026-10-30\"\narticle_url: \"https://www.theconsultblog.com/2026/10/hti-5-and-the-shifting-role-of-health-it-certification/\"\npublished: true\n---\n"
+      },
+      "first_seen": "2026-12-15T10:48:05Z",
+      "last_seen": "2026-12-15T10:48:05Z"
+    },
+    {
+      "id": "6277c8a6591bf9e3",
+      "status": "unconfirmed",
+      "kind": "authored_article",
+      "title": "What the FTC’s Health App Policy Withdrawal Actually Changes",
+      "outlet": "The Consult",
+      "date": "2026-10-16",
+      "end_date": null,
+      "primary_url": "https://www.theconsultblog.com/2026/10/what-the-ftcs-health-app-policy-withdrawal-actually-changes/",
+      "other_urls": [
+        "https://www.lexology.com/library/detail.aspx?g=47dfd5ef-23d1-4c12-b082-10f2432a1f3b"
+      ],
+      "sources": [
+        {
+          "url": "https://www.theconsultblog.com/2026/10/what-the-ftcs-health-app-policy-withdrawal-actually-changes/",
+          "author": "Ty Kayam, Jodi Daniel, Brandon Ge",
+          "excerpt": "…financings, investments, partnerships, and strategic transactions. Read more about Ty Kayam Show more Show less Jodi Daniel Jodi is a nationally recognized leader in digital health law and policy with more than 30 years of experience in…"
+        }
+      ],
+      "reasons": [
+        {
+          "url": "https://www.lexology.com/library/detail.aspx?g=47dfd5ef-23d1-4c12-b082-10f2432a1f3b",
+          "main": false,
+          "code": "http-status",
+          "detail": "403",
+          "text": "turned away the search's automatic check.",
+          "title": "Just a moment..."
+        },
+        {
+          "url": "",
+          "main": false,
+          "code": "no-second-source",
+          "detail": "",
+          "text": "Only one website backed it up, and the search needs two separate ones.",
+          "whole": true
+        }
+      ],
+      "entry": {
+        "collection": "media",
+        "slug": "what-the-ftc-s-health-app-policy-withdrawal-actually-changes",
+        "path": "_media/what-the-ftc-s-health-app-policy-withdrawal-actually-changes.md",
+        "content": "---\ncategory: \"Articles & Commentary\"\ntitle: \"What the FTC’s Health App Policy Withdrawal Actually Changes\"\nsource: \"The Consult\"\nsort_date: \"2026-10-16\"\narticle_url: \"https://www.theconsultblog.com/2026/10/what-the-ftcs-health-app-policy-withdrawal-actually-changes/\"\npublished: true\n---\n"
+      },
+      "first_seen": "2026-12-15T10:48:05Z",
+      "last_seen": "2026-12-15T10:48:05Z"
+    },
+    {
+      "id": "1038f0f64b37cabd",
+      "status": "confirmed",
+      "kind": "past_talk",
+      "title": "ADAPT 2025",
+      "outlet": "Healthcare Trust Institute",
+      "date": "2025-11-10",
+      "end_date": "2025-11-12",
+      "primary_url": "http://adapt-conference.com/agenda-2025/",
+      "other_urls": [
+        "https://www.wsgr.com/en/events/2025-adapt-conference.html",
+        "https://x.com/wilsonsonsini/status/1985459470072496144"
+      ],
+      "sources": [
+        {
+          "url": "http://adapt-conference.com/agenda-2025/",
+          "excerpt": "…and health systems; and how all stakeholders will benefit from increased clarity around the use of AI. Moderator: Jodi Daniel, Partner, Wilson Sonsini Goodrich & Rosati Speakers: Jennifer Holloman, Director of Policy, American Hospital…"
+        },
+        {
+          "url": "https://x.com/wilsonsonsini/status/1985459470072496144",
+          "excerpt": "…Terms·Privacy·Cookies·Accessibility·Ads Info·More© 2026 X Corp. Wilson Sonsini @wilsonsonsini Next week, partner Jodi Daniel will join fellow experts to discuss the newly released Guidance on Responsible Use of AI in Healthcare from the…"
+        }
+      ],
+      "reasons": [],
+      "entry": {
+        "collection": "media",
+        "slug": "adapt-2025",
+        "path": "_media/adapt-2025.md",
+        "content": "---\ncategory: \"Talks & Panels\"\ntitle: \"ADAPT 2025\"\nsource: \"Healthcare Trust Institute\"\nsort_date: \"2025-11-10\"\narticle_url: \"http://adapt-conference.com/agenda-2025/\"\npublished: true\n---\n"
+      },
+      "possible_duplicates": [
+        {
+          "where": "site",
+          "title": "Responsible AI in Healthcare: From Guidance to Action",
+          "date": "2025-11-11",
+          "outlet": "ADAPT, Healthcare Trust Institute, Palm Springs, CA",
+          "url": "https://www.wsgr.com/en/events/2025-adapt-conference.html",
+          "path": "_media/9-adapt-2025-responsible-ai.md",
+          "collection": "media",
+          "slug": "9-adapt-2025-responsible-ai"
+        }
+      ],
+      "first_seen": "2026-12-15T10:48:05Z",
+      "last_seen": "2026-12-15T10:48:05Z"
+    },
+    {
+      "id": "a619f0f277829ae2",
+      "status": "unconfirmed",
+      "kind": "past_talk",
+      "title": "Clinical AI and Health Tech: An Inflection Point",
+      "outlet": "Wilson Sonsini",
+      "date": "2026-12-08",
+      "end_date": null,
+      "primary_url": "https://www.theconsultblog.com/2026/12/webinar-health-data-and-ai-december-8-2026-1100-a-m-pt/",
+      "other_urls": [
+        "https://www.wsgr.com/en/events/index.html?in=17650"
+      ],
+      "sources": [
+        {
+          "url": "https://www.theconsultblog.com/2026/12/webinar-health-data-and-ai-december-8-2026-1100-a-m-pt/",
+          "author": "Jodi Daniel, Ty Kayam, Brandon Ge",
+          "excerpt": "…A Dose of Clarity on Legal Issues in Health Tech WEBINAR | Health Data and AI, December 8, 2026, 11:00 a.m. PT By Jodi Daniel, Ty Kayam & Brandon Ge on December 7, 2026 Clinical AI depends on health data, but obtaining data and having…"
+        }
+      ],
+      "reasons": [
+        {
+          "url": "https://www.wsgr.com/en/events/index.html?in=17650",
+          "main": false,
+          "code": "http-status",
+          "detail": "403",
+          "text": "turned away the search's automatic check.",
+          "title": "Just a moment..."
+        },
+        {
+          "url": "",
+          "main": false,
+          "code": "no-second-source",
+          "detail": "",
+          "text": "Only one website backed it up, and the search needs two separate ones.",
+          "whole": true
+        }
+      ],
+      "entry": {
+        "collection": "media",
+        "slug": "clinical-ai-and-health-tech-an-inflection-point",
+        "path": "_media/clinical-ai-and-health-tech-an-inflection-point.md",
+        "content": "---\ncategory: \"Talks & Panels\"\ntitle: \"Clinical AI and Health Tech: An Inflection Point\"\nsource: \"Wilson Sonsini\"\nsort_date: \"2026-12-08\"\narticle_url: \"https://www.theconsultblog.com/2026/12/webinar-health-data-and-ai-december-8-2026-1100-a-m-pt/\"\npublished: true\n---\n"
+      },
+      "first_seen": "2026-12-15T10:48:05Z",
+      "last_seen": "2026-12-15T10:48:05Z"
     }
   ]
 }
