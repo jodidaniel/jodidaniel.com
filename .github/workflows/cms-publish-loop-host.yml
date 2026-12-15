@@ -28,9 +28,13 @@ run-name: >-
 # - this file, which every platform bump rewrites. The platform's recursion
 #   gate runs this loop, and only this loop, on a bump-only push, after the
 #   bump's own production deploy (cms-platform e2e/cms-recursion-churn.js).
-# - admin/collections.site.yml, the seam the single-page spec reads its media
-#   labels from: relabeling the media form (#639, #646) left the loop red
-#   from Dec 4 to Dec 10, 2026.
+# - admin/**, whose seam (admin/collections.site.yml) the single-page spec
+#   reads its media labels from: relabeling the media form (#639, #646) left
+#   the loop red from Dec 4 to Dec 10, 2026.
+# - _config.yml, whose `cms:` block shapes the rendered /admin config.
+# admin/** and _config.yml are what adamdaniel.ai's prod loop watches on push.
+# Here this loop takes them: the prod loop has nothing to publish on a
+# single-page site (its reusable skips every step), so it stays manual.
 # The loop's own merges touch only `_media/` files and `_data/contact.yml`,
 # never these paths, so it cannot re-fire itself.
 on:
@@ -41,7 +45,8 @@ on:
     branches: [main]
     paths:
       - .github/workflows/cms-publish-loop-host.yml
-      - admin/collections.site.yml
+      - admin/**
+      - _config.yml
 
 permissions:
   contents: read
