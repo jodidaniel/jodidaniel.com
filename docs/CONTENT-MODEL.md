@@ -65,6 +65,31 @@ honestly.
   owner can upload a different picture in `/admin` without it. Unit tests:
   `scripts/test-share-image.rb`.
 
+- **The daily media round trip uses this field.** cms-platform's
+  `cms-media-roundtrip` loop (`.github/workflows/cms-media-roundtrip.yml`, daily
+  15:37 UTC) uploads `e2e-media-roundtrip-<run>.png` into "Link Preview Image",
+  publishes, checks it serves, chooses `share-card.png` back, publishes again
+  and deletes the upload. The loop refuses to start while Site Settings has an
+  open draft, so an editor's unpublished change is never touched.
+- **`_data/settings.yml` holds no comments.** Decap rewrites the whole file on
+  every save from `/admin` (and the loop above saves it daily), so notes about
+  it live here instead:
+  - `site_title` is the name in the tab; `launch_title` is the ROLE ONLY.
+    `{% seo %}` composes the tab title as "<launch_title> | <site_title>";
+    putting her name in `launch_title` renders "Jodi Daniel Digital Health Law
+    & Policy Leader | Jodi Daniel" (jekyll-seo-tag strips the "|" from a page
+    title and appends the site title anyway). Measured on the built `_site`.
+  - The launch title and description are the real copy and stay in the file,
+    held back at the point of use while `site_live` is false: `_layouts/home.html`
+    skips `{% seo %}` and serves `site_title` plus
+    `coming_soon.seo_description`, so go-live stays a one-line flag flip
+    (issue #26). Keep `coming_soon.seo_description` free of any marketing claim.
+  - `section_headings` read as labels a person would say out loud (Jodi's
+    2026-08-30 feedback). `media_authored_heading` / `media_coverage_heading`
+    split what she wrote from what was written about her; see the
+    `media_authored_cats` / `media_coverage_cats` comment in `_layouts/home.html`.
+  - `back_to_top_label` and `skip_link_label` are accessible labels kept
+    editable under the site's "every visible string" rule (#198, WCAG 2.4.1).
 - **Open**: `_includes/home-seo.html` calls `{% seo %}` with the share titles led
   by her name (the tab `<title>` is unchanged) and adds one `Person` JSON-LD
   built only from repo content: current role and firm (first Experience item

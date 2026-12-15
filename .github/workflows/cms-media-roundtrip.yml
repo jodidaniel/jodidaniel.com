@@ -16,15 +16,31 @@ run-name: >-
         && format('push — {0} @{1}', github.ref_name, github.actor)
    || format('manual — @{0}', github.actor) }}
 
-# OPTED OUT of triggers (cms-platform#1102 / #1068): this single-page site has
-# `cms.base_collections: []`, so the loop's specs self-skip and, since
-# cms-platform#1102, a loop that executed zero tests FAILS ("Loop published
-# nothing"). docs/CI-INVARIANTS.md in cms-platform lists a loop that drives this
-# site's own collections as the open part of #1068. Until it exists, the
-# schedule/push triggers are removed and only workflow_dispatch remains.
-# Restore the triggers from cms-platform's examples/site caller with that loop.
+# Daily, since cms-platform#1068's single-page media round trip: this site has
+# `cms.base_collections: []` (no posts collection), so the reusable runs
+# `cms-media-roundtrip-single-page.spec.js` here. It uploads a test picture into
+# Site Settings' "Link Preview Image" (which only reaches og:image meta, never the
+# visible page), publishes, checks the picture serves on jodidaniel.com, chooses
+# the original share card back, publishes again, then deletes the upload and
+# waits for it to 404. Needs cms-platform >= the release that ships that spec.
+#
+# Schedule: 15:37 UTC, clear of the host loop (12:23), publish-scheduled-posts
+# (14:00) and the editorial label audit (13:00); all real-prod loops share the
+# `prod-mutating-loop` lane, so an overlap queues rather than collides.
+#
+# Push: ONLY this caller file, as on adamdaniel.ai (#70: disjoint push paths
+# across the loops). Every platform bump rewrites it; the recursion gate then
+# runs only the host loop on a bump-only push. The loop's own merges touch only
+# `_data/settings.yml` and `assets/images/uploads/e2e-media-roundtrip-*.png`,
+# never this path, so it cannot re-fire itself.
 on:
+  schedule:
+    - cron: '37 15 * * *'
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/cms-media-roundtrip.yml
 
 permissions:
   contents: read
