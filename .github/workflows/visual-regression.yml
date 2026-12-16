@@ -37,10 +37,10 @@ permissions:
 
 jobs:
   visual-regression:
-    uses: Adam-S-Daniel/cms-platform/.github/workflows/visual-regression.yml@v0.1.232
+    uses: Adam-S-Daniel/cms-platform/.github/workflows/visual-regression.yml@39daca970937e34f4f0afeaf6c755c6ed992500b
     with:
       # Pin to the SAME ref as the `uses:` pin above so the pipeline matches.
-      platform_ref: v0.1.232
+      platform_ref: 39daca970937e34f4f0afeaf6c755c6ed992500b
     secrets:
       # Optional — drop any the site doesn't use. The AWS steps no-op when
       # PREVIEW_BUCKET (a repo var) is unset; PREVIEW_CLOUDFRONT_ID only
