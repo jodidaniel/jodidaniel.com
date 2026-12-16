@@ -42,6 +42,9 @@ cms:
   # analytics-api stack and the daily analytics-rollup workflow.
   analytics:
     api_url: https://analytics-api.jodidaniel.com
+    modules:
+      log_archive: scrambled-ips
+      report: goaccess
   # Coming-soon mode, declared for /admin (cms-platform >= v0.1.95).
   #
   # This site ships coming-soon behind `site_live` in _data/settings.yml, and
