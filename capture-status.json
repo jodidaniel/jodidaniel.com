@@ -28,25 +28,22 @@
       "landed": false
     },
     "directtrust-2024-advocacy-panel": {
-      "state": "retrying",
-      "attempts": 2,
-      "last_try": "2026-12-10",
-      "failure": "blocked",
-      "next_try": "2026-12-17"
+      "state": "stopped",
+      "attempts": 3,
+      "last_try": "2026-12-17",
+      "failure": "blocked"
     },
     "2023-bioworld-ai-algorithms": {
-      "state": "retrying",
-      "attempts": 2,
-      "last_try": "2026-12-10",
-      "failure": "blocked",
-      "next_try": "2026-12-17"
+      "state": "stopped",
+      "attempts": 3,
+      "last_try": "2026-12-17",
+      "failure": "blocked"
     },
     "2023-endpoints-ai-executive-order": {
-      "state": "retrying",
-      "attempts": 2,
-      "last_try": "2026-12-10",
-      "failure": "blocked",
-      "next_try": "2026-12-17"
+      "state": "stopped",
+      "attempts": 3,
+      "last_try": "2026-12-17",
+      "failure": "blocked"
     },
     "scope-of-ftc-s-health-info-enforcement-may-expand": {
       "state": "saved",
@@ -70,11 +67,11 @@
       "landed": true
     },
     "2021-cm-podcast-health-data-interoperability": {
-      "state": "retrying",
-      "attempts": 2,
-      "last_try": "2026-12-10",
-      "failure": "paywall_or_sign_in",
-      "next_try": "2026-12-17"
+      "state": "saved",
+      "attempts": 3,
+      "last_try": "2026-12-17",
+      "file": "2021-cm-podcast-health-data-interoperability.pdf",
+      "landed": false
     },
     "compliance-with-hipaa-may-offer-some-clues-on-how-providers": {
       "state": "saved",
