@@ -88,39 +88,34 @@
       "landed": false
     },
     "health-iot-trends-and-legal-issues": {
-      "state": "retrying",
-      "attempts": 2,
-      "last_try": "2026-12-10",
-      "failure": "blocked",
-      "next_try": "2026-12-17"
+      "state": "stopped",
+      "attempts": 3,
+      "last_try": "2026-12-17",
+      "failure": "blocked"
     },
     "2018-politico-pro-price-transparency-cures": {
-      "state": "retrying",
-      "attempts": 2,
-      "last_try": "2026-12-10",
-      "failure": "paywall_or_sign_in",
-      "next_try": "2026-12-17"
+      "state": "stopped",
+      "attempts": 3,
+      "last_try": "2026-12-17",
+      "failure": "paywall_or_sign_in"
     },
     "2017-ahla-connected-health-is-here": {
-      "state": "retrying",
-      "attempts": 2,
-      "last_try": "2026-12-10",
-      "failure": "too_short",
-      "next_try": "2026-12-17"
+      "state": "stopped",
+      "attempts": 3,
+      "last_try": "2026-12-17",
+      "failure": "too_short"
     },
     "2016-politico-interoperability-kindergarten": {
-      "state": "retrying",
-      "attempts": 2,
-      "last_try": "2026-12-10",
-      "failure": "not_found",
-      "next_try": "2026-12-17"
+      "state": "stopped",
+      "attempts": 3,
+      "last_try": "2026-12-17",
+      "failure": "not_found"
     },
     "2015-politico-pro-qa-ex-onc-director": {
-      "state": "retrying",
-      "attempts": 2,
-      "last_try": "2026-12-10",
-      "failure": "not_found",
-      "next_try": "2026-12-17"
+      "state": "stopped",
+      "attempts": 3,
+      "last_try": "2026-12-17",
+      "failure": "not_found"
     },
     "2015-medcity-daniel-leaving": {
       "state": "saved",
@@ -137,53 +132,54 @@
       "landed": true
     },
     "2014-himss14-2015-edition-nprm-session": {
-      "state": "retrying",
-      "attempts": 2,
-      "last_try": "2026-12-10",
-      "failure": "too_short",
-      "next_try": "2026-12-17"
+      "state": "stopped",
+      "attempts": 3,
+      "last_try": "2026-12-17",
+      "failure": "too_short"
     },
     "2013-health-affairs-e-prescribing-adoption": {
-      "state": "retrying",
-      "attempts": 2,
-      "last_try": "2026-12-10",
-      "failure": "blocked",
-      "next_try": "2026-12-17"
+      "state": "stopped",
+      "attempts": 3,
+      "last_try": "2026-12-17",
+      "failure": "blocked"
     },
     "2013-bloomberg-digital-records-risks": {
-      "state": "retrying",
-      "attempts": 2,
-      "last_try": "2026-12-10",
-      "failure": "blocked",
-      "next_try": "2026-12-17"
+      "state": "stopped",
+      "attempts": 3,
+      "last_try": "2026-12-17",
+      "failure": "blocked"
     },
     "2013-health-affairs-consumer-engagement-ehealth": {
       "state": "retrying",
       "attempts": 2,
       "last_try": "2026-12-10",
+      "next_try": "2026-12-18",
       "failure": "blocked",
-      "next_try": "2026-12-17"
+      "archive_deferrals": 1
     },
     "2011-fiercegovit-onc-funding": {
       "state": "retrying",
       "attempts": 2,
       "last_try": "2026-12-10",
+      "next_try": "2026-12-18",
       "failure": "error",
-      "next_try": "2026-12-17"
+      "archive_deferrals": 1
     },
     "2011-ahj-medication-adherence": {
       "state": "retrying",
       "attempts": 2,
       "last_try": "2026-12-10",
+      "next_try": "2026-12-18",
       "failure": "too_short",
-      "next_try": "2026-12-17"
+      "archive_deferrals": 1
     },
     "2010-govhealthit-eligibility-standards": {
       "state": "retrying",
       "attempts": 2,
       "last_try": "2026-12-10",
+      "next_try": "2026-12-18",
       "failure": "blocked",
-      "next_try": "2026-12-17"
+      "archive_deferrals": 1
     },
     "2010-modern-healthcare-expedite-certification": {
       "state": "retrying",
