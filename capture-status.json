@@ -9,25 +9,23 @@
       "landed": true
     },
     "8-directtrust-2026-ai-governance-panel": {
-      "state": "retrying",
-      "attempts": 2,
-      "last_try": "2026-12-10",
-      "failure": "blocked",
-      "next_try": "2026-12-17"
+      "state": "stopped",
+      "attempts": 3,
+      "last_try": "2026-12-17",
+      "failure": "blocked"
     },
     "5-unify-convening-for-quality": {
-      "state": "retrying",
-      "attempts": 2,
-      "last_try": "2026-12-10",
-      "failure": "name_not_found",
-      "next_try": "2026-12-17"
+      "state": "stopped",
+      "attempts": 3,
+      "last_try": "2026-12-17",
+      "failure": "blocked"
     },
     "from-data-to-trust-navigating-responsible-health": {
-      "state": "retrying",
-      "attempts": 2,
-      "last_try": "2026-12-10",
-      "failure": "blocked",
-      "next_try": "2026-12-17"
+      "state": "saved",
+      "attempts": 3,
+      "last_try": "2026-12-17",
+      "file": "from-data-to-trust-navigating-responsible-health.pdf",
+      "landed": false
     },
     "directtrust-2024-advocacy-panel": {
       "state": "retrying",
