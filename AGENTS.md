@@ -232,8 +232,10 @@ platform script by hand: that is how the proxy stack got targeted.
   CloudFormation to remove that host. `ADMIN_DOMAIN=` (empty) is the rollback,
   and the OAuth proxy's allowed origins must list the admin origin either way.
 - The platform script re-sends every parameter, so a setting the wrapper does
-  not pin (`HSTS_*`, `ADMIN_CSP_MODE`) reverts to its default
-  unless exported. Compare `aws cloudformation describe-stacks --stack-name
+  not pin (`HSTS_*`) reverts to its default unless exported. The admin CSP mode
+  (`ADMIN_CSP_MODE`) is the exception: unset, the platform keeps the deployed
+  stack's value, so the wrapper does not pin it; export it only to change the
+  mode. Compare `aws cloudformation describe-stacks --stack-name
   jodidaniel-com-bootstrap --region us-east-1 --query 'Stacks[0].Parameters'`
   with the printed change set, and use `ALLOW_DESTRUCTIVE_CHANGES=1` only when
   a removal is the intent.
