@@ -65,7 +65,7 @@ jobs:
       # https://preview-cms-launch.jodidaniel.com/ (noindex, AI crawlers turned
       # away in robots.txt, no /admin). Production itself stays coming-soon.
       launch_preview_slug: launch
-      preview_bucket: jodidaniel-com-previews
+      preview_bucket: jodidaniel-com-launch-preview
     secrets:
       AWS_ROLE_ARN: ${{ secrets.AWS_ROLE_ARN }}
       PRODUCTION_CLOUDFRONT_ID: ${{ secrets.PRODUCTION_CLOUDFRONT_ID }}
