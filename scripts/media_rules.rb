@@ -16,6 +16,14 @@ module MediaRules
 
   module_function
 
+  # An item the platform's publish test made: flagged, or named `e2e-` after an
+  # optional order number. The rule of the theme's exclude_e2e_posts.rb.
+  def publish_test_item?(source_path, front_matter)
+    return true if front_matter.is_a?(Hash) && front_matter["test_fixture"] == true
+
+    page_slug(source_path, front_matter).match?(/\A(?:\d+-)?e2e-/)
+  end
+
   # The value of an optional text field, "" when the key is absent. Decap writes NO key
   # for an optional text field left blank (issue #338), so absent must mean empty.
   def optional_text(front_matter, key)
