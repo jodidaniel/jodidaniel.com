@@ -25,7 +25,7 @@
       "attempts": 3,
       "last_try": "2026-12-17",
       "file": "from-data-to-trust-navigating-responsible-health.pdf",
-      "landed": false
+      "landed": true
     },
     "directtrust-2024-advocacy-panel": {
       "state": "stopped",
@@ -71,7 +71,7 @@
       "attempts": 3,
       "last_try": "2026-12-17",
       "file": "2021-cm-podcast-health-data-interoperability.pdf",
-      "landed": false
+      "landed": true
     },
     "compliance-with-hipaa-may-offer-some-clues-on-how-providers": {
       "state": "saved",
@@ -85,7 +85,7 @@
       "attempts": 3,
       "last_try": "2026-12-17",
       "file": "2020-nlj-big-law-partners-resilience.pdf",
-      "landed": false
+      "landed": true
     },
     "health-iot-trends-and-legal-issues": {
       "state": "stopped",
@@ -150,71 +150,58 @@
       "failure": "blocked"
     },
     "2013-health-affairs-consumer-engagement-ehealth": {
-      "state": "retrying",
-      "attempts": 2,
-      "last_try": "2026-12-10",
-      "next_try": "2026-12-18",
-      "failure": "blocked",
-      "archive_deferrals": 1
+      "state": "stopped",
+      "attempts": 3,
+      "last_try": "2026-12-18",
+      "failure": "blocked"
     },
     "2011-fiercegovit-onc-funding": {
-      "state": "retrying",
-      "attempts": 2,
-      "last_try": "2026-12-10",
-      "next_try": "2026-12-18",
-      "failure": "error",
-      "archive_deferrals": 1
+      "state": "stopped",
+      "attempts": 3,
+      "last_try": "2026-12-18",
+      "failure": "error"
     },
     "2011-ahj-medication-adherence": {
-      "state": "retrying",
-      "attempts": 2,
-      "last_try": "2026-12-10",
-      "next_try": "2026-12-18",
-      "failure": "too_short",
-      "archive_deferrals": 1
+      "state": "stopped",
+      "attempts": 3,
+      "last_try": "2026-12-18",
+      "failure": "too_short"
     },
     "2010-govhealthit-eligibility-standards": {
-      "state": "retrying",
-      "attempts": 2,
-      "last_try": "2026-12-10",
-      "next_try": "2026-12-18",
-      "failure": "blocked",
-      "archive_deferrals": 1
+      "state": "stopped",
+      "attempts": 3,
+      "last_try": "2026-12-18",
+      "failure": "blocked"
     },
     "2010-modern-healthcare-expedite-certification": {
-      "state": "retrying",
-      "attempts": 2,
-      "last_try": "2026-12-11",
-      "failure": "blocked",
-      "next_try": "2026-12-18"
+      "state": "stopped",
+      "attempts": 3,
+      "last_try": "2026-12-18",
+      "failure": "not_found"
     },
     "2010-executivebiz-himss10-certification": {
-      "state": "retrying",
-      "attempts": 2,
-      "last_try": "2026-12-11",
-      "failure": "blocked",
-      "next_try": "2026-12-18"
+      "state": "stopped",
+      "attempts": 3,
+      "last_try": "2026-12-18",
+      "failure": "blocked"
     },
     "2010-ihealthbeat-himss10-certification": {
-      "state": "retrying",
-      "attempts": 2,
-      "last_try": "2026-12-11",
-      "failure": "error",
-      "next_try": "2026-12-18"
+      "state": "stopped",
+      "attempts": 3,
+      "last_try": "2026-12-18",
+      "failure": "error"
     },
     "2009-nci-consumer-health-privacy-panel": {
-      "state": "retrying",
-      "attempts": 2,
-      "last_try": "2026-12-11",
-      "failure": "error",
-      "next_try": "2026-12-18"
+      "state": "stopped",
+      "attempts": 3,
+      "last_try": "2026-12-18",
+      "failure": "error"
     },
     "2006-markle-improving-access-privacy": {
-      "state": "retrying",
-      "attempts": 2,
-      "last_try": "2026-12-11",
-      "failure": "blocked",
-      "next_try": "2026-12-18"
+      "state": "stopped",
+      "attempts": 3,
+      "last_try": "2026-12-18",
+      "failure": "blocked"
     }
   }
 }
