@@ -619,7 +619,7 @@ rows.
 **The temporary copy holds tracked files only.** It is built from exactly the
 files `git ls-files` reports, never from "everything except", so the gitignored
 local content a working checkout carries (`infrastructure/site-params.env`, which
-holds real OAuth credentials, `.cms-platform`, `.jodidaniel-real-content`,
+holds the sign-in App's real credentials, `.cms-platform`, `.jodidaniel-real-content`,
 `e2e/node_modules`) never reaches `/tmp`. Without git metadata (a tarball
 checkout) it walks the tree instead and refuses `infrastructure/`, `*.env` and
 the same local-only names. The verifier asserts the copy holds nothing outside

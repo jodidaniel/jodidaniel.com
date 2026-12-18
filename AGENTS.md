@@ -78,7 +78,8 @@ before changing it:
 
 This site is **consumer #2** of `cms-platform` (after adamdaniel.ai). The
 platform release this repo is pinned to is recorded in `platform.lock`
-(`platform_ref`); the sync path is `platform-bump.yml`, which moves the
+(`platform_ref`); the sync path is `platform-bump.yml` (the platform's
+`site-bump-when-quiet.yml` dispatches it after a release), which moves the
 `cms-platform-theme` gem in lockstep with the `uses:@` action pins in one atomic
 PR. Dependabot's `bundler` ecosystem `ignore`s that gem, and
 its `github-actions` ecosystem ignores the `uses:@` pins the same way
@@ -194,9 +195,13 @@ The Decap GitHub backend authenticates through an **API Gateway OAuth proxy**:
 - `_config.yml` `cms.oauth_base_url` → the proxy `ApiUrl`
   (`https://zkrofo300b.execute-api.us-east-1.amazonaws.com`); the rendered
   Decap config uses it as `backend.base_url` + the `prod/auth` auth endpoint.
-- GitHub OAuth App callback = `<oauth_base_url>/prod/callback`.
+- Editors sign in through the GitHub App `jodidaniel-ai-cms-signin`, owned by
+  the `jodidaniel` organization, since 2026-11-30; its callback is
+  `<oauth_base_url>/prod/callback`. The old OAuth App was deleted on
+  2026-12-04, so there is no OAuth App to fall back to. Rollout record:
+  [cms-platform's `docs/ADMIN-AUTH-SECURITY.md`](https://github.com/Adam-S-Daniel/cms-platform/blob/main/docs/ADMIN-AUTH-SECURITY.md#rollout-record-2026-11-30).
 - The proxy CloudFormation stack is `jodidaniel-com-oauth-proxy` (us-east-1);
-  per-site deploy params (incl. the GitHub OAuth client id/secret) come from
+  per-site deploy params (including the App's client ID and secret) come from
   `infrastructure/site-params.env` (gitignored; copy from
   `infrastructure/site-params.example.env`).
 
@@ -222,9 +227,11 @@ platform script by hand: that is how the proxy stack got targeted.
   first create only and the wrapper never sets it.
 - `ADMIN_DOMAIN` defaults to `admin.<apex>`, the editor's own host
   (`cms.admin_origin` in `_config.yml`; cms-platform's
-  `docs/ADMIN-AUTH-SECURITY.md`, "Runbook, per site"). The first run with it
-  creates that host and turns `<apex>/admin` into a redirect, so the OAuth
-  proxy must already list the admin origin. `ADMIN_DOMAIN=` (empty) rolls back.
+  `docs/ADMIN-AUTH-SECURITY.md`, "Runbook, per site"). The editor has been
+  served from `admin.jodidaniel.com` since 2026-11-18 and `<apex>/admin`
+  redirects to it. Keep the default: a redeploy without it would ask
+  CloudFormation to remove that host. `ADMIN_DOMAIN=` (empty) is the rollback,
+  and the OAuth proxy's allowed origins must list the admin origin either way.
 - The platform script re-sends every parameter, so a setting the wrapper does
   not pin (`HSTS_*`, `ADMIN_CSP_MODE`) reverts to its default
   unless exported. Compare `aws cloudformation describe-stacks --stack-name

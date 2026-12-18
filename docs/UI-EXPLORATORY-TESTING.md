@@ -90,7 +90,9 @@ backend. Two boundaries decide what a session can do there, and both were
 measured on 2026-09-02 (platform v0.1.101, prod and `preview-pr220`):
 
 - **The credential boundary is the operator's, full stop.** The real `/admin`
-  is behind GitHub OAuth; a session does the unauthenticated subset and reports
+  is behind GitHub sign-in (the `jodidaniel-ai-cms-signin` GitHub App), and the
+  editor is served from `admin.jodidaniel.com` (since 2026-11-18), not the
+  apex; a session does the unauthenticated subset and reports
   BLOCKED for the rest until a logged-in browser or a scoped credential is
   handed over (#200, hard boundary 1). Nothing below changes that.
 - **Chromium in a Claude Code cloud session cannot reach the deployed site at

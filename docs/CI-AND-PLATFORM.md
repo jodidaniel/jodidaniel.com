@@ -41,10 +41,9 @@ slower than Chromium does.
 
 ## Workflow triggers and scheduled-run behavior
 
-- **The 9 PR-triggered callers no longer fire on `pull_request: edited`**
-  (`dependabot-auto-merge`, `deploy-preview`, `e2e-stub`, `e2e-tests`,
-  `parity-preview`, `platform-pin-consistency`, `preview-media`, `secrets-scan`,
-  `visual-regression`). A caller that skips emits **no check-run at all**, so an
+- **Every PR-triggered caller except `agent-checks` no longer fires on
+  `pull_request: edited`** (read the `pull_request.types` in each workflow for
+  the current set). A caller that skips emits **no check-run at all**, so an
   `edited` run WITHDRAWS a context an earlier run already reported green, and
   only a new SHA restores it — which a finished automated PR (a bump) never
   gets. The per-job `if:` that used to narrow `edited` to
@@ -87,14 +86,10 @@ checks those rules.
 Formerly tracked in AGENTS.md; all three are resolved.
 
 - ~~**#27 — saving fails: org OAuth App access restrictions.**~~ **RESOLVED.**
-  Login worked, but the `jodidaniel` GitHub **org** had OAuth App access
-  restrictions on and the CMS OAuth App (Client ID `Ov23li6Nb58IZi6Nj5SY`)
-  wasn't approved for the org, so Decap could authenticate (read) but
-  **couldn't persist** ("Failed to persist entry: API_ERROR … OAuth App
-  access restrictions"). An **org owner** approved the app (Settings →
-  Third-party access) — saving from `/admin` now works (login + persist both
-  succeed). adamdaniel never hit this (it's user-owned); jodidaniel was the
-  first org-owned consumer. See #27.
+  The `jodidaniel` org's OAuth App restrictions blocked saves from `/admin`
+  until an org owner approved the app. Editors now sign in through a GitHub App,
+  to which those restrictions do not apply; see cms-platform's
+  [`docs/ADMIN-AUTH-SECURITY.md`](https://github.com/Adam-S-Daniel/cms-platform/blob/main/docs/ADMIN-AUTH-SECURITY.md#rollout-record-2026-11-30).
 - ~~**`CMS_E2E_PAT` repo secret not provisioned.**~~ **RESOLVED.** The secret
   is provisioned and the token-driven CMS automation reusables —
   `cms-automerge-nudge`, `auto-resolve-newline-conflict`, `sweep-stale-cms-prs`
