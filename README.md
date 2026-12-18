@@ -2,43 +2,16 @@
 
 ## Visual Design
 
-### Inspiration
-The design is inspired by [lisabari.com](https://lisabari.com/), featuring:
-- Modern gradient background (blue tones)
-- Clean typography with Raleway and Source Sans Pro fonts
-- Subtle fade-in-while-sliding-up animations on page load
-- White card containers with shadow effects
-
-### Color Palette
-| Color | Hex | Usage |
-|-------|-----|-------|
-| Dark Navy | `#1a3a5c` | Headings, primary text |
-| Medium Blue | `#2d5a7b` | Links, highlights |
-| Teal Accent | `#5dd9e8` | Borders, hover states |
-| Light Gray | `#f8fafc` | Card backgrounds |
-| White | `#ffffff` | Main containers |
-
-### Typography
-- **Headers:** Raleway (600-700 weight, uppercase with letter-spacing)
-- **Body:** Source Sans Pro (300 weight for light, readable text)
-
-### Animations
-Elements use the `animate-in` class with staggered delays (`delay-1` through `delay-8`):
-- Animation: fade in while sliding up 30px
-- Duration: 0.8s ease-out
-- Delays range from 0.1s to 1.4s for cascading effect
-
-### Responsive Breakpoints
-- **> 900px:** 2-column expertise grid
-- **≤ 900px:** Single-column expertise grid
-- **≤ 768px:** Full mobile layout (centered content, smaller fonts)
+The design language ("marked up": a screen annotated by hand) is described in the
+header comment of `assets/css/jodidaniel.css` and in [AGENTS.md](AGENTS.md).
 
 ## Content Sections
 
 The page is `index.html` (`layout: home` → `_layouts/home.html`). `mockup.html`
-is the design reference for the layout and `assets/css/jodidaniel.css`. All
-copy is editable via `/admin` (Decap CMS) — see [AGENTS.md](AGENTS.md) for the
-full content model, coming-soon mode (`site_live`), and OAuth details.
+is the original copy mockup (excluded from the build), not a design reference.
+All copy is editable via `/admin` (Decap CMS). See [AGENTS.md](AGENTS.md) for
+coming-soon mode (`site_live`) and OAuth details, and
+[docs/CONTENT-MODEL.md](docs/CONTENT-MODEL.md) for the full content model.
 
 1. **Header** - Name and tagline (`_data/header.yml`)
 2. **About/Intro** - Profile photo, bio paragraphs, in-page nav (`_data/about.yml`)
