@@ -115,14 +115,15 @@ changed the URL hash and nothing else happened, with no error anywhere to
 explain why. The owner's experienced symptom was "I renamed a nav label and
 now the button is dead."
 
-`admin/collections.site.yml` now makes `anchor` a `select` over the six
+`admin/collections.site.yml` now makes `anchor` a `select` over the seven
 sections in `_layouts/home.html` this nav can actually jump to. `about` is
 deliberately excluded from the options: the nav list renders *inside* the
 About card itself, so a pill pointing at its own container isn't a meaningful
 destination.
 
 **This options list is DUAL-MAINTAINED with `_layouts/home.html`**, exactly
-like `media_by_category` there vs. the media `category` select `options:`
+like `media_authored_cats` / `media_coverage_cats` there vs. the media
+`category` select `options:`
 (see "Outbound link label + PDF button label" below): adding, removing, or
 renaming a `<section id="...">` in the layout means editing this options list
 too, or the new/renamed section becomes unreachable from the nav picker with
@@ -319,9 +320,7 @@ session", per its `/admin` hint) has no talk to record, so it can simply be
 deleted, or left to drop off on its own (confirm with her first: she may have
 spoken anyway). The DHNY
 Summit was removed this way; ADAPT moved to Talks & Panels on 2026-10-31 and DirectTrust on 2026-11-04. Talks & Panels lists newest first by
-its Date, so give the moved item the talk's date. An in-browser
-upcoming/past split on one Speaking list is planned for the restructure and
-is not built yet.
+its Date, so give the moved item the talk's date.
 
 **The new `about.yml` field, `lead`, costs above-the-fold space.** Feedback
 item 2 split the About card's copy in two: `lead` is a single sentence that
@@ -329,9 +328,10 @@ renders *above* the nav pills (in `.intro-lead`), and the rest of `bio[]`
 renders *below* them (in `.intro-bio`) — see `_layouts/home.html` and
 `assets/css/jodidaniel.css`. `lead` and the nav pills are the only content
 above the fold on a laptop-height viewport; every character added to `lead`
-pushes the nav pills further down the page, which is exactly what
-`measure-fold.js` (see the CSS above-the-fold tuning it drove) exists to
-catch before it ships. Keep it to roughly one sentence.
+pushes the nav pills further down the page. `scripts/verify-build-artifacts.rb`
+checks the DOM order that makes the fold possible (lead and nav before the
+bio) but not the pixels, so look at the page in a browser before shipping a
+longer `lead`. Keep it to roughly one sentence.
 
 **Media is special**: items carry a `category`, and the five categories live
 in **two GROUPS** — the owner's request to separate media appearances/
@@ -445,7 +445,7 @@ Before #194, `_layouts/media.html` hardcoded the outbound link's text as
 podcast episode, a Supreme Court amicus brief PDF, or a conference talk, and a
 literal in the layout besides (never `/admin`-editable). The fix is a per-item
 optional override plus a category-derived default, the same shape as
-`media_by_category` below:
+the `media_authored_cats` / `media_coverage_cats` lists below:
 
 - **`link_label`** (optional string). When an editor sets it, that exact text
   is the button's label — for the unusual item the category default doesn't
@@ -585,7 +585,7 @@ is a coming-soon shell, so on the committed build none of those rows has a page
 to read, and neither do the nav, Events, Media-grouping and above-the-fold
 groups. So after checking the committed `_site`, the verifier copies the source
 into a temporary directory outside the repo (without `.git`), forces
-`site_live: true` in that copy only, adds six synthetic `_media` entries (one
+`site_live: true` in that copy only, adds synthetic `_media` entries (one
 withheld, one published, and `.PDF`, `.Pdf`, no suffix and `.pdf.txt` names,
 all ticked), builds it, and runs every assertion again. On that pass a group
 coming-soon mode would hide is a failure, and each PDF row above must run at least
@@ -637,9 +637,12 @@ would not, and a draft that passed locally could fail in CI.
 **The bucket exists and the deploy is wired.**
 `jodidaniel-com-media-archive` is live and verified private (public access
 blocked on all four axes, no bucket policy, versioning on, AES256), and the
-GitHub Actions role holds its own read-only statement — `s3:GetObject` +
+production deploy role holds its own read-only statement — `s3:GetObject` +
 `s3:ListBucket`, so a deploy can copy a capture out but can never overwrite or
-delete the only copy. Step 5 of the platform's `docs/MEDIA-ARCHIVE.md` is now
+delete the only copy. Only that role reads the archive: a preview gets a
+placeholder PDF for each opted-in key instead (cms-platform's
+[`docs/MEDIA-ARCHIVE.md`](https://github.com/Adam-S-Daniel/cms-platform/blob/main/docs/MEDIA-ARCHIVE.md),
+#1197). Step 5 of the platform's `docs/MEDIA-ARCHIVE.md` is now
 done here: `media_archive_bucket` is set on **both** deploy callers, and
 `platform_ref` on the production one.
 
@@ -667,14 +670,13 @@ cms-platform#360 fixed it by exempting the two opt-in keys from the key-set
 compare (and adding the pairing assertion above); it shipped in **v0.1.95**,
 so any ref from that release onward carries it.
 
-**What is still outstanding is the bytes.** All 8 `_media` entries naming a
-`pdf_archive_file` are `pdf_public: false` on `main`, so a production deploy
-finds nothing opted in and exits 0. But the archive objects are not uploaded —
-`bash scripts/media-archive.sh audit` lists all 8 as missing. That matters the
-moment a box is ticked: with the deploy wired, an entry whose `pdf_public` is
-true and whose object is absent now **fails the deploy loudly** (`exit 1`)
-rather than shipping a "Download PDF" button that 404s. Upload the object first,
-then tick the box.
+**Whether the bytes are uploaded is a live question.** Run
+`bash scripts/media-archive.sh audit` for which `_media` entries naming a
+`pdf_archive_file` have no object in the archive; the count is not recorded
+here because it changes. With the deploy wired, an entry whose `pdf_public` is
+true and whose object is absent **fails the deploy loudly** (`exit 1`) rather
+than shipping a "Download PDF" button that 404s. Upload the object first, then
+tick the box.
 
 **Adding an archived PDF, end to end.**
 

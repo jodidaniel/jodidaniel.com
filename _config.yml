@@ -99,7 +99,8 @@ collections:
   tags: { output: true, permalink: /tags/:slug/ }
   e2e: { output: true, permalink: /e2e/:slug/ }
   # Per-section data collections for the bio home page. output:false → these are
-  # editable content (one file per item, ordered by `weight`) read by
+  # editable content (one file per item, ordered by `weight`, except `media` by
+  # date and `events` by `start_date`) read by
   # _layouts/home.html as site.expertise / site.experience / etc., NOT published
   # as standalone pages. Decap edits them via the folder collections in
   # admin/collections.site.yml.
@@ -145,7 +146,8 @@ plugins:
 #   - singletons → _data/header.yml, _data/about.yml, _data/contact.yml,
 #     _data/settings.yml (the latter holds site_live, the coming-soon mode switch, + coming-soon copy)
 #   - repeating sections → the expertise/experience/accomplishments/media/
-#     education collections above (one file per item, ordered by `weight`)
+#     education collections above (one file per item; ordered by `weight`, except
+#     media by date)
 # admin/collections.site.yml splices the matching Decap file+folder collections
 # into the base config at the `# __SITE_COLLECTIONS__` marker; cms.base_collections
 # (above) hides the generic base collections so /admin shows only these.
@@ -180,8 +182,7 @@ exclude:
   - CLAUDE.md
   - README.md
   - "*.env"
-  # The single-page mockup is kept in the repo as the design reference for the
-  # home layout + jodidaniel.css, but it is NOT a page Jekyll should publish.
+  # The single-page mockup is kept in the repo as the original copy mockup, but it is NOT a page Jekyll should publish.
   - mockup.html
   # The e2e lane checks the platform out into .cms-platform/ and (for the
   # local lane) PLACES the harness at <site>/e2e. Neither is site content;

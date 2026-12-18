@@ -1494,9 +1494,8 @@ end
 puts "== Above the fold: blurb + nav (Jodi 2026-08-30 feedback) =="
 # Feedback item 2: the one-sentence `lead` and the nav pills both have to
 # land inside the first viewport; the full bio moves below them. The pixel
-# measurement itself isn't reproducible in pure Ruby (that's what
-# measure-fold.js is for -- see docs/CONTENT-MODEL.md) but the DOM ordering
-# that makes it *possible* is, and that's what a careless future edit -- one
+# measurement itself isn't reproducible in pure Ruby (check it in a browser)
+# but the DOM ordering that makes it *possible* is, and that's what a careless future edit -- one
 # that moves .intro-bio back above the nav, say -- would silently undo with
 # no build error. This checks that ordering, not the pixels.
 about_yaml_for_lead = YAML.safe_load(read(File.join(ROOT, "_data", "about.yml")) || "") || {}

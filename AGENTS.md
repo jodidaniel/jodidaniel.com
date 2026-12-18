@@ -176,8 +176,8 @@ config or adding a new section.
 
 ## CI: the e2e lane surfaces many contexts but requires ONE
 
-The e2e matrix's per-project jobs, worker counts, expected wall-clock range
-(~150-210s), and why `--shard` is unused → read
+What this site adds to the platform's e2e matrix (the one required gate, the
+self-skipping generic specs, the apt-cache warmer) → read
 [`docs/CI-AND-PLATFORM.md`](docs/CI-AND-PLATFORM.md) before reasoning about a
 red or slow e2e run.
 
@@ -196,9 +196,9 @@ The Decap GitHub backend authenticates through an **API Gateway OAuth proxy**:
   (`https://zkrofo300b.execute-api.us-east-1.amazonaws.com`); the rendered
   Decap config uses it as `backend.base_url` + the `prod/auth` auth endpoint.
 - Editors sign in through the GitHub App `jodidaniel-ai-cms-signin`, owned by
-  the `jodidaniel` organization, since 2026-11-30; its callback is
-  `<oauth_base_url>/prod/callback`. The old OAuth App was deleted on
-  2026-12-04, so there is no OAuth App to fall back to. Rollout record:
+  the `jodidaniel` organization; its callback is
+  `<oauth_base_url>/prod/callback`. The old OAuth App is deleted, so there is
+  no OAuth App to fall back to. Rollout record:
   [cms-platform's `docs/ADMIN-AUTH-SECURITY.md`](https://github.com/Adam-S-Daniel/cms-platform/blob/main/docs/ADMIN-AUTH-SECURITY.md#rollout-record-2026-11-30).
 - The proxy CloudFormation stack is `jodidaniel-com-oauth-proxy` (us-east-1);
   per-site deploy params (including the App's client ID and secret) come from
@@ -227,9 +227,8 @@ platform script by hand: that is how the proxy stack got targeted.
   first create only and the wrapper never sets it.
 - `ADMIN_DOMAIN` defaults to `admin.<apex>`, the editor's own host
   (`cms.admin_origin` in `_config.yml`; cms-platform's
-  `docs/ADMIN-AUTH-SECURITY.md`, "Runbook, per site"). The editor has been
-  served from `admin.jodidaniel.com` since 2026-11-18 and `<apex>/admin`
-  redirects to it. Keep the default: a redeploy without it would ask
+  `docs/ADMIN-AUTH-SECURITY.md`, "Runbook, per site"). The editor is
+  served from `admin.jodidaniel.com` and `<apex>/admin` redirects to it. Keep the default: a redeploy without it would ask
   CloudFormation to remove that host. `ADMIN_DOMAIN=` (empty) is the rollback,
   and the OAuth proxy's allowed origins must list the admin origin either way.
 - The platform script re-sends every parameter, so a setting the wrapper does
