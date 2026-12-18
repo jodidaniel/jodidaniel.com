@@ -18,7 +18,8 @@ run-name: >-
 
 # Daily, since cms-platform#1068: the reusable's single-page loop
 # (`cms-publish-loop-single-page.spec.js`) publishes through this site's own
-# `media` folder collection and `_data/contact.yml`, then restores both. The
+# `media` folder collection and its hidden `_data/e2e_publish_loop.yml` entry,
+# then restores both; neither is ever on a public page (cms-platform#1367). The
 # four canary-collection specs self-skip here (`cms.base_collections: []`).
 # Off the hour, clear of canary-prod's 12:00 probe.
 #
@@ -35,8 +36,8 @@ run-name: >-
 # admin/** and _config.yml are what adamdaniel.ai's prod loop watches on push.
 # Here this loop takes them: the prod loop has nothing to publish on a
 # single-page site (its reusable skips every step), so it stays manual.
-# The loop's own merges touch only `_media/` files and `_data/contact.yml`,
-# never these paths, so it cannot re-fire itself.
+# The loop's own merges touch only `_media/` files and
+# `_data/e2e_publish_loop.yml`, never these paths, so it cannot re-fire itself.
 on:
   workflow_dispatch:
   push:

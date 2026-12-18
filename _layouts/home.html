@@ -287,7 +287,12 @@
           last, ties by file name: the `newest_first` filter in
           _plugins/media_order.rb, not a typed number (cms-platform#1178).
         {%- endcomment -%}
-        {%- assign all_media_sorted = site.media -%}
+        {%- comment -%}
+          The publish test's throw-away items, which no visitor may see
+          (cms-platform#1367): the test sets `test_fixture`, and the theme
+          stamps `feed_exclude` on anything named `e2e-`.
+        {%- endcomment -%}
+        {%- assign all_media_sorted = site.media | where_exp: "item", "item.test_fixture != true and item.feed_exclude != true" -%}
         {%- if all_media_sorted and all_media_sorted != empty -%}
         <section id="media" class="sec sec-index" data-reveal>
             <div class="wrap sec-grid">

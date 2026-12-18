@@ -199,4 +199,14 @@ class MediaRulesTest < Minitest::Test
     assert MediaRules.title_rendered?(html, %(It's "Here")), "escaped quotes, as Liquid's escape writes them"
     refute MediaRules.title_rendered?(html, "")
   end
+
+  # --- the platform's publish test items (cms-platform#1367) ---
+
+  def test_publish_test_items_are_known_by_flag_or_name
+    assert MediaRules.publish_test_item?("/repo/_media/ordinary.md", { "test_fixture" => true })
+    assert MediaRules.publish_test_item?("/repo/_media/e2e-publish-loop-1.md", {})
+    assert MediaRules.publish_test_item?("/repo/_media/0-e2e-publish-loop-1.md", nil)
+    refute MediaRules.publish_test_item?("/repo/_media/1-why-e2e-tests-matter.md", { "test_fixture" => false })
+    refute MediaRules.publish_test_item?("/repo/_media/2018-jama.md", {})
+  end
 end

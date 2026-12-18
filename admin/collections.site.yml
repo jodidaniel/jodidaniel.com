@@ -349,3 +349,22 @@
           - { name: message, label: "Message", widget: text, hint: "One or two sentences under the heading." }
           - { name: home_link_label, label: "Button Text", widget: string, hint: "The button that takes them back to the home page." }
           - { name: skip_link_label, label: "Skip Link Text", widget: string, hint: "Hidden text that appears only for visitors who navigate with the keyboard; it lets them jump past the header to the message." }
+
+  # The platform's publish tests edit this entry on the live site, so that they
+  # never edit the site's own content (cms-platform#1367). `hide` keeps it out
+  # of the sidebar; no layout reads the file. Do not rename it: the tests open
+  # it by these names.
+  - name: e2e_fixture
+    label: "Automated Tests"
+    hide: true
+    delete: false
+    editor:
+      preview: false
+    files:
+      - name: publish_loop
+        label: "Automated Test Data"
+        file: "_data/e2e_publish_loop.yml"
+        fields:
+          - { name: test_fixture, label: "Test Fixture", widget: hidden, default: true }
+          - { name: marker, label: "Marker", widget: string }
+          - { name: image,  label: "Image", widget: image, required: false }

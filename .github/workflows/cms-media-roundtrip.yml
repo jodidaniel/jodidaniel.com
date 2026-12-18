@@ -19,10 +19,10 @@ run-name: >-
 # Daily, since cms-platform#1068's single-page media round trip: this site has
 # `cms.base_collections: []` (no posts collection), so the reusable runs
 # `cms-media-roundtrip-single-page.spec.js` here. It uploads a test picture into
-# Site Settings' "Link Preview Image" (which only reaches og:image meta, never the
-# visible page), publishes, checks the picture serves on jodidaniel.com, chooses
-# the original share card back, publishes again, then deletes the upload and
-# waits for it to 404. Needs cms-platform >= v0.1.227.
+# the hidden test entry `_data/e2e_publish_loop.yml`, which no public page reads
+# (cms-platform#1367), publishes, checks the picture serves on jodidaniel.com,
+# removes it, publishes again, then deletes the upload and waits for it to 404.
+# Needs cms-platform >= v0.1.242.
 #
 # Schedule: the cron lives in .github/scheduler.yml (15:37 UTC, clear of the
 # host loop, publish-scheduled-posts and the editorial label audit); all
@@ -32,7 +32,7 @@ run-name: >-
 # Push: ONLY this caller file, as on adamdaniel.ai (#70: disjoint push paths
 # across the loops). Every platform bump rewrites it; the recursion gate then
 # runs only the host loop on a bump-only push. The loop's own merges touch only
-# `_data/settings.yml` and `assets/images/uploads/e2e-media-roundtrip-*.png`,
+# `_data/e2e_publish_loop.yml` and `assets/images/uploads/e2e-media-roundtrip-*.png`,
 # never this path, so it cannot re-fire itself.
 on:
   workflow_dispatch:

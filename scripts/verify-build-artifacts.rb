@@ -434,8 +434,20 @@ puts "== media items resolve (no 404) =="
 # source rules still hold, and they must NOT reach the built site.
 media_src_all = Dir[File.join(ROOT, "_media", "*.md")].sort
 media_drafts = media_src_all.select { |src| media_front_matter(src)&.fetch("published", true) == false }
-media_src = media_src_all - media_drafts
+# The platform's publish test puts a throw-away item here for a few minutes
+# (cms-platform#1367). The site must build with it and list it nowhere, so the
+# checks over real entries leave it out.
+media_tests = (media_src_all - media_drafts).select { |src| MediaRules.publish_test_item?(src, media_front_matter(src)) }
+media_src = media_src_all - media_drafts - media_tests
 check(failures, "_media/ has entries to check") { !media_src.empty? }
+
+media_tests.each do |src|
+  slug = File.basename(src, ".md")
+  check(failures, "publish test item _media/#{slug}.md is not on the home page") do
+    home = read(File.join(SITE, "index.html")).to_s
+    !home.empty? && MediaRules.row_index(home, src, media_front_matter(src)).nil? && !home.include?(slug)
+  end
+end
 
 media_drafts.each do |src|
   slug = File.basename(src, ".md")
