@@ -45,6 +45,7 @@ cms:
     modules:
       log_archive: scrambled-ips
       report: goaccess
+      trends: athena
   # Coming-soon mode, declared for /admin (cms-platform >= v0.1.95).
   #
   # This site ships coming-soon behind `site_live` in _data/settings.yml, and
