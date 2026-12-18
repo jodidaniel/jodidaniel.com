@@ -66,15 +66,13 @@ honestly.
   owner can upload a different picture in `/admin` without it. Unit tests:
   `scripts/test-share-image.rb`.
 
-- **The daily media round trip uses this field.** cms-platform's
-  `cms-media-roundtrip` loop (`.github/workflows/cms-media-roundtrip.yml`, daily
-  15:37 UTC) uploads `e2e-media-roundtrip-<run>.png` into "Link Preview Image",
-  publishes, checks it serves, chooses `share-card.png` back, publishes again
-  and deletes the upload. The loop refuses to start while Site Settings has an
-  open draft, so an editor's unpublished change is never touched.
+- **The daily media round trip does not use this field** (cms-platform#1367).
+  The `cms-media-roundtrip` loop (`.github/workflows/cms-media-roundtrip.yml`,
+  daily 15:37 UTC) uploads its test picture into the hidden test entry
+  `_data/e2e_publish_loop.yml`, which no public page reads, then clears it and
+  deletes the upload.
 - **`_data/settings.yml` holds no comments.** Decap rewrites the whole file on
-  every save from `/admin` (and the loop above saves it daily), so notes about
-  it live here instead:
+  every save from `/admin`, so notes about it live here instead:
   - `site_title` is the name in the tab; `launch_title` is the ROLE ONLY.
     `{% seo %}` composes the tab title as "<launch_title> | <site_title>";
     putting her name in `launch_title` renders "Jodi Daniel Digital Health Law
