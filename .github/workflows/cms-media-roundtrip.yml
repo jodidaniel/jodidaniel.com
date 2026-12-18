@@ -1,6 +1,6 @@
 # Thin caller — copied into a site repo as
-# `.github/workflows/cms-media-roundtrip.yml`. Owns the schedule / push
-# triggers + run-name; delegates the prod media-roundtrip loop to the
+# `.github/workflows/cms-media-roundtrip.yml`. Owns the push / dispatch
+# triggers + run-name (its cron lives in .github/scheduler.yml); delegates the prod media-roundtrip loop to the
 # platform's reusable workflow. The e2e harness + the cms-recursion-gate /
 # await-prod-deploy / post-failure-comment composites all live in the
 # platform repo. Keep `platform_ref` equal to the `@vX.Y.Z` pin on the
@@ -24,12 +24,10 @@ run-name: >-
 # the original share card back, publishes again, then deletes the upload and
 # waits for it to 404. Needs cms-platform >= v0.1.227.
 #
-# Schedule: 15:37 UTC, clear of the host loop (12:23), publish-scheduled-posts
-# (14:00) and the editorial label audit (13:00); all real-prod loops share the
-# `prod-mutating-loop` lane, so an overlap queues rather than collides.
-# A later platform bump (cms-platform >= v0.1.227's platform-bump) moves this
-# cron into .github/scheduler.yml for the fleet workflow scheduler, as it does
-# for every platform caller.
+# Schedule: the cron lives in .github/scheduler.yml (15:37 UTC, clear of the
+# host loop, publish-scheduled-posts and the editorial label audit); all
+# real-prod loops share the `prod-mutating-loop` lane, so an overlap queues
+# rather than collides.
 #
 # Push: ONLY this caller file, as on adamdaniel.ai (#70: disjoint push paths
 # across the loops). Every platform bump rewrites it; the recursion gate then
@@ -50,9 +48,9 @@ permissions:
 
 jobs:
   media-roundtrip:
-    uses: Adam-S-Daniel/cms-platform/.github/workflows/cms-media-roundtrip.yml@v0.1.240
+    uses: Adam-S-Daniel/cms-platform/.github/workflows/cms-media-roundtrip.yml@v0.1.241
     with:
       # Pin to the SAME ref as the `uses:` pin above so the harness matches.
-      platform_ref: v0.1.240
+      platform_ref: v0.1.241
     secrets:
       CMS_E2E_PAT: ${{ secrets.CMS_E2E_PAT }}

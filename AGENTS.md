@@ -78,7 +78,8 @@ before changing it:
 
 This site is **consumer #2** of `cms-platform` (after adamdaniel.ai). The
 platform release this repo is pinned to is recorded in `platform.lock`
-(`platform_ref`); the sync path is `platform-bump.yml`, which moves the
+(`platform_ref`); the sync path is `platform-bump.yml` (the platform's
+`site-bump-when-quiet.yml` dispatches it after a release), which moves the
 `cms-platform-theme` gem in lockstep with the `uses:@` action pins in one atomic
 PR. Dependabot's `bundler` ecosystem `ignore`s that gem, and
 its `github-actions` ecosystem ignores the `uses:@` pins the same way
@@ -175,8 +176,8 @@ config or adding a new section.
 
 ## CI: the e2e lane surfaces many contexts but requires ONE
 
-The e2e matrix's per-project jobs, worker counts, expected wall-clock range
-(~150-210s), and why `--shard` is unused → read
+What this site adds to the platform's e2e matrix (the one required gate, the
+self-skipping generic specs, the apt-cache warmer) → read
 [`docs/CI-AND-PLATFORM.md`](docs/CI-AND-PLATFORM.md) before reasoning about a
 red or slow e2e run.
 
@@ -194,9 +195,13 @@ The Decap GitHub backend authenticates through an **API Gateway OAuth proxy**:
 - `_config.yml` `cms.oauth_base_url` → the proxy `ApiUrl`
   (`https://zkrofo300b.execute-api.us-east-1.amazonaws.com`); the rendered
   Decap config uses it as `backend.base_url` + the `prod/auth` auth endpoint.
-- GitHub OAuth App callback = `<oauth_base_url>/prod/callback`.
+- Editors sign in through the GitHub App `jodidaniel-ai-cms-signin`, owned by
+  the `jodidaniel` organization; its callback is
+  `<oauth_base_url>/prod/callback`. The old OAuth App is deleted, so there is
+  no OAuth App to fall back to. Rollout record:
+  [cms-platform's `docs/ADMIN-AUTH-SECURITY.md`](https://github.com/Adam-S-Daniel/cms-platform/blob/main/docs/ADMIN-AUTH-SECURITY.md#rollout-record-2026-11-30).
 - The proxy CloudFormation stack is `jodidaniel-com-oauth-proxy` (us-east-1);
-  per-site deploy params (incl. the GitHub OAuth client id/secret) come from
+  per-site deploy params (including the App's client ID and secret) come from
   `infrastructure/site-params.env` (gitignored; copy from
   `infrastructure/site-params.example.env`).
 
@@ -222,12 +227,15 @@ platform script by hand: that is how the proxy stack got targeted.
   first create only and the wrapper never sets it.
 - `ADMIN_DOMAIN` defaults to `admin.<apex>`, the editor's own host
   (`cms.admin_origin` in `_config.yml`; cms-platform's
-  `docs/ADMIN-AUTH-SECURITY.md`, "Runbook, per site"). The first run with it
-  creates that host and turns `<apex>/admin` into a redirect, so the OAuth
-  proxy must already list the admin origin. `ADMIN_DOMAIN=` (empty) rolls back.
+  `docs/ADMIN-AUTH-SECURITY.md`, "Runbook, per site"). The editor is
+  served from `admin.jodidaniel.com` and `<apex>/admin` redirects to it. Keep the default: a redeploy without it would ask
+  CloudFormation to remove that host. `ADMIN_DOMAIN=` (empty) is the rollback,
+  and the OAuth proxy's allowed origins must list the admin origin either way.
 - The platform script re-sends every parameter, so a setting the wrapper does
-  not pin (`HSTS_*`, `ADMIN_CSP_MODE`) reverts to its default
-  unless exported. Compare `aws cloudformation describe-stacks --stack-name
+  not pin (`HSTS_*`) reverts to its default unless exported. The admin CSP mode
+  (`ADMIN_CSP_MODE`) is the exception: unset, the platform keeps the deployed
+  stack's value, so the wrapper does not pin it; export it only to change the
+  mode. Compare `aws cloudformation describe-stacks --stack-name
   jodidaniel-com-bootstrap --region us-east-1 --query 'Stacks[0].Parameters'`
   with the printed change set, and use `ALLOW_DESTRUCTIVE_CHANGES=1` only when
   a removal is the intent.

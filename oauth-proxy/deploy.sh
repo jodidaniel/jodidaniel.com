@@ -15,19 +15,20 @@
 #   1. Read platform_repo + platform_ref from platform.lock.
 #   2. Check the platform out at that ref into .cms-platform/ (a dot-dir Jekyll
 #      ignores; gitignored — never committed).
-#   3. Source infrastructure/site-params.env for the OAuth app id/secret +
+#   3. Source infrastructure/site-params.env for the sign-in App's id/secret +
 #      ALLOWED_ORIGINS + STACK_NAME, then delegate to the platform's
 #      .cms-platform/oauth-proxy/deploy.sh (sam build + deploy of the platform
 #      template under THIS site's stack name).
 #
-# Default GitHub OAuth scope is `repo,read:user,workflow` (the platform default).
-# IMPORTANT: if a redeploy WIDENS the scope your live OAuth App was authorized
-# with, the OAuth App owner must MANUALLY re-consent (re-authorize the app)
-# once — that is a human step GitHub requires; it cannot be automated.
+# Editors sign in through the GitHub App `jodidaniel-ai-cms-signin` (since
+# 2026-11-30). The proxy still sends the platform's default `scope`
+# (`repo,read:user,workflow`), which a GitHub App ignores, so a redeploy needs
+# no editor re-consent. See cms-platform docs/ADMIN-AUTH-SECURITY.md.
 #
-# Prerequisites: AWS CLI v2, AWS SAM CLI, git, AWS credentials, a GitHub OAuth
-# App, and a filled-in infrastructure/site-params.env (copy from
-# infrastructure/site-params.env.example / the platform example).
+# Prerequisites: AWS CLI v2, AWS SAM CLI, git, AWS credentials, the sign-in
+# GitHub App's client ID and secret, and a filled-in
+# infrastructure/site-params.env (copy from
+# infrastructure/site-params.example.env).
 #
 # Usage:
 #   bash oauth-proxy/deploy.sh
