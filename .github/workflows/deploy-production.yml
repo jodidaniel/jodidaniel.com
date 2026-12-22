@@ -46,7 +46,7 @@ permissions:
 
 jobs:
   deploy:
-    uses: Adam-S-Daniel/cms-platform/.github/workflows/deploy-production.yml@v0.1.247
+    uses: Adam-S-Daniel/cms-platform/.github/workflows/deploy-production.yml@05c65daed298d420977fcf84c71aa38f62967e8a
     with:
       apex_domain: jodidaniel.com
       prod_bucket: jodidaniel-com-production
@@ -59,7 +59,7 @@ jobs:
       # own default is `main` -- unpinned. MUST equal the `uses:@` pin above;
       # platform-bump rewrites both, and platform-pin-consistency fails the
       # build if they disagree or if this key is missing.
-      platform_ref: v0.1.247
+      platform_ref: 05c65daed298d420977fcf84c71aa38f62967e8a
       # Fixed launch preview for Jodi's copy sign-off: every production deploy
       # also publishes a coming-soon-OFF build to
       # https://preview-cms-launch.jodidaniel.com/ (noindex, AI crawlers turned

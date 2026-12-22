@@ -47,7 +47,7 @@ concurrency:
 
 jobs:
   nudge:
-    uses: Adam-S-Daniel/cms-platform/.github/workflows/cms-automerge-nudge.yml@v0.1.247
+    uses: Adam-S-Daniel/cms-platform/.github/workflows/cms-automerge-nudge.yml@05c65daed298d420977fcf84c71aa38f62967e8a
     with:
       # Every context this repo's `main` ruleset requires (cms-platform's
       # `consumer-main` ruleset, converged onto this repo by
