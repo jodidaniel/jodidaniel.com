@@ -83,7 +83,7 @@ permissions:
 
 jobs:
   cross-post:
-    uses: Adam-S-Daniel/cms-platform/.github/workflows/cross-post.yml@v0.1.248
+    uses: Adam-S-Daniel/cms-platform/.github/workflows/cross-post.yml@8784c79d872dbde6e69d0072b8782e87b8557056
     with:
       prod_url: https://example.com
       mastodon_instance: ""
@@ -94,7 +94,7 @@ jobs:
       dry_run: ${{ inputs.dry_run || false }}
       visibility: ${{ inputs.visibility || 'public' }}
       targets: ${{ inputs.targets || 'all' }}
-      platform_ref: v0.1.248
+      platform_ref: 8784c79d872dbde6e69d0072b8782e87b8557056
     secrets:
       MASTODON_ACCESS_TOKEN: ${{ secrets.MASTODON_ACCESS_TOKEN }}
       LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
