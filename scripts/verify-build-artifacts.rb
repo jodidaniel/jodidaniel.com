@@ -1049,14 +1049,17 @@ google_font_refs.first(5).each { |f| puts "       Google Fonts reference: #{f.de
 
 site_css = read(File.join(SITE, "assets", "css", "jodidaniel.css"))
 font_faces = site_css.to_s.scan(/@font-face\s*\{[^}]*\}/m)
+# dot.css (the full home page's look) declares Mona Sans; the swap and url
+# checks below cover its @font-face too.
+dot_font_faces = read(File.join(SITE, "assets", "css", "dot.css")).to_s.scan(/@font-face\s*\{[^}]*\}/m)
 check(failures, "jodidaniel.css declares @font-face rules for Fraunces and Public Sans") do
   font_faces.any? { |b| b.include?("'Fraunces'") } && font_faces.any? { |b| b.include?("'Public Sans'") }
 end
 check(failures, "every @font-face sets font-display: swap (no invisible text while it loads)") do
-  !font_faces.empty? && font_faces.all? { |b| b.match?(/font-display:\s*swap\b/) }
+  !font_faces.empty? && !dot_font_faces.empty? && (font_faces + dot_font_faces).all? { |b| b.match?(/font-display:\s*swap\b/) }
 end
 WOFF2_MAGIC = "wOF2".b
-font_urls = font_faces.flat_map { |b| b.scan(/url\(\s*['"]?([^'")\s]+)['"]?\s*\)/).flatten }
+font_urls = (font_faces + dot_font_faces).flat_map { |b| b.scan(/url\(\s*['"]?([^'")\s]+)['"]?\s*\)/).flatten }
 check(failures, "every @font-face url() is a same-site woff2 file that exists and starts with the woff2 magic") do
   !font_urls.empty? && font_urls.all? do |u|
     path = File.expand_path(u, File.join(SITE, "assets", "css"))
@@ -1065,7 +1068,7 @@ check(failures, "every @font-face url() is a same-site woff2 file that exists an
   end
 end
 check(failures, "assets/fonts/ ships an OFL license file for each family beside the fonts") do
-  %w[OFL-Fraunces.txt OFL-PublicSans.txt SOURCES.txt].all? do |n|
+  %w[OFL-Fraunces.txt OFL-PublicSans.txt OFL-MonaSans.txt SOURCES.txt].all? do |n|
     File.file?(File.join(SITE, "assets", "fonts", n))
   end
 end
@@ -1091,28 +1094,36 @@ puts "== The stylesheet is inlined and minified on the home, 404 and media pages
 # 4G: first contentful paint 648 -> ~400 ms). The 404 inlines it too. The
 # readable file stays the edited source. Parsed with scans of lexical tokens
 # (<link>, <style>, url(), braces), not a CSS parser.
-css_source = File.read(File.join(ROOT, "assets", "css", "jodidaniel.css"), encoding: "utf-8")
-css_source_code = css_source.gsub(%r{/\*.*?\*/}m, "")
-css_source_rules = css_source_code.count("{")
+# The full home page (body.is-live) inlines dot.css, The Dot look; every other
+# page, the coming-soon shell included, inlines jodidaniel.css.
+css_sources = %w[jodidaniel.css dot.css].to_h do |name|
+  code = File.read(File.join(ROOT, "assets", "css", name), encoding: "utf-8").gsub(%r{/\*.*?\*/}m, "")
+  [name, code]
+end
 inline_pages = ["index.html", "404.html"] + Dir.glob(File.join(SITE, "media", "*", "index.html")).sort.map { |f| f.delete_prefix("#{SITE}/") }
 check(failures, "the build has the home page, the 404 and at least one media page to check (#{inline_pages.size} pages)") do
   inline_pages.size >= 3
 end
 inline_pages.each do |page|
   html = read(File.join(SITE, page)).to_s
+  css_name = page == "index.html" && html.match?(/<body\b[^>]*\bclass="[^"]*\bis-live\b/) ? "dot.css" : "jodidaniel.css"
+  css_source_code = css_sources.fetch(css_name)
+  css_source_rules = css_source_code.count("{")
   styles = html.scan(%r{<style\b[^>]*>(.*?)</style>}m).flatten
   inline = styles.find { |s| s.include?("@font-face") }.to_s
   sheet_links = html.scan(/<link\b[^>]*>/m).select { |t| t.match?(/\brel="stylesheet"/) }
-  check(failures, "#{page} has no <link rel=stylesheet> to jodidaniel.css (nothing render-blocking)") do
-    sheet_links.none? { |t| t.include?("jodidaniel.css") }
+  check(failures, "#{page} has no <link rel=stylesheet> to #{css_name} (nothing render-blocking)") do
+    sheet_links.none? { |t| t.include?(css_name) }
   end
   check(failures, "#{page} inlines the stylesheet in a <style> element") do
     !inline.empty? && inline.include?("body") && inline.include?("@media")
   end
-  check(failures, "#{page} inline CSS is minified: no comments, no newlines, under 78% of the source without comments (#{inline.bytesize} of #{css_source_code.bytesize} bytes)") do
-    !inline.empty? && !inline.include?("/*") && !inline.include?("\n") && inline.bytesize < css_source_code.bytesize * 0.78
+  # dot.css is written dense already, so only jodidaniel.css has the size test.
+  shrink = css_name == "jodidaniel.css" ? 0.78 : 1.0
+  check(failures, "#{page} inline CSS is minified: no comments, no newlines, under #{(shrink * 100).round}% of #{css_name} without comments (#{inline.bytesize} of #{css_source_code.bytesize} bytes)") do
+    !inline.empty? && !inline.include?("/*") && !inline.include?("\n") && inline.bytesize < css_source_code.bytesize * shrink
   end
-  check(failures, "#{page} inline CSS keeps every rule of the source (#{css_source_rules} braces)") do
+  check(failures, "#{page} inline CSS keeps every rule of #{css_name} (#{css_source_rules} braces)") do
     inline.count("{") == css_source_rules && inline.count("}") == css_source_rules
   end
   inline_font_urls = inline.scan(/url\(\s*["']?([^"')\s]+\.woff2)["']?\s*\)/).flatten
@@ -1124,17 +1135,25 @@ inline_pages.each do |page|
 end
 
 puts
-puts "== The font files are the three variable ones, within the weight budget =="
-# Three variable files carry every weight the page sets: Fraunces roman (with
-# its optical-size axis), Fraunces italic and Public Sans. Sizes are checked on
-# the shipped bytes, and SOURCES.txt records each file's sha256.
+puts "== The font files are the four variable ones, each look within the weight budget =="
+# Three variable files carry every weight jodidaniel.css sets: Fraunces roman
+# (with its optical-size axis), Fraunces italic and Public Sans. The full home
+# page's dot.css sets only Mona Sans (width and weight axes), so no page loads
+# both sets: the budget is per look. Sizes are checked on the shipped bytes,
+# and SOURCES.txt records each file's sha256.
 FONT_BUDGET_BYTES = 160_000
+FONT_LOOKS = {
+  "jodidaniel.css" => %w[fraunces-latin-opsz-normal.woff2 fraunces-latin-wght-italic.woff2 public-sans-latin-wght-normal.woff2],
+  "dot.css" => %w[mona-sans-latin-wdth-normal.woff2]
+}.freeze
 font_file_names = Dir.glob(File.join(SITE, "assets", "fonts", "*.woff2")).map { |f| File.basename(f) }.sort
-check(failures, "exactly the three declared font files ship (#{font_file_names.join(", ")})") do
-  font_file_names == %w[fraunces-latin-opsz-normal.woff2 fraunces-latin-wght-italic.woff2 public-sans-latin-wght-normal.woff2]
+check(failures, "exactly the four declared font files ship (#{font_file_names.join(", ")})") do
+  font_file_names == FONT_LOOKS.values.flatten.sort
 end
-font_bytes = font_file_names.sum { |f| File.size(File.join(SITE, "assets", "fonts", f)) }
-check(failures, "the font files total at most #{FONT_BUDGET_BYTES} bytes (#{font_bytes})") { font_bytes <= FONT_BUDGET_BYTES }
+FONT_LOOKS.each do |look, files|
+  look_bytes = files.sum { |f| File.file?(File.join(SITE, "assets", "fonts", f)) ? File.size(File.join(SITE, "assets", "fonts", f)) : 0 }
+  check(failures, "the #{look} font files total at most #{FONT_BUDGET_BYTES} bytes (#{look_bytes})") { look_bytes <= FONT_BUDGET_BYTES }
+end
 sources_txt = read(File.join(SITE, "assets", "fonts", "SOURCES.txt")).to_s
 check(failures, "SOURCES.txt records the sha256 of every self-hosted font file, matching the shipped bytes") do
   font_files = Dir.glob(File.join(SITE, "assets", "fonts", "*.woff2"))
