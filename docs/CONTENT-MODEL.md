@@ -272,14 +272,14 @@ each forced by what the section actually needs:
   existing ones — the trade-off every other section's `weight` field makes
   in the other direction (an explicit, editor-controlled order that has to
   be kept in sync by hand).
-- **`start_date` must stay a quoted `"YYYY-MM-DD"` string, never a bare
-  date.** Decap's `string` widget always writes a quoted scalar, so a
-  Decap-saved value parses as a Ruby/YAML String. A hand edit that drops the
-  quotes (`start_date: 2026-09-17`) gets auto-resolved to a YAML timestamp
-  (a `Date` object) instead, and `sort: 'start_date'` on a mix of Strings
-  and Dates compares mismatched types — `scripts/verify-build-artifacts.rb`
-  asserts every `_events/*.md`'s `start_date` is a String matching
-  `\A\d{4}-\d{2}-\d{2}\z` for exactly this reason. The admin seam uses the
+- **`start_date` may be saved with or without quotes.** Decap's `string`
+  widget writes `start_date: 2027-01-14` bare, which YAML reads as a `Date`;
+  a hand edit may quote it, which stays a String. `sort: 'start_date'` cannot
+  compare the two, so `_plugins/event_dates.rb` turns every event's
+  `start_date` and `end_date` into the same ISO String before any page
+  renders (`ruby scripts/test-event-dates.rb`).
+  `scripts/verify-build-artifacts.rb` accepts either spelling but fails any
+  value that is not a real `YYYY-MM-DD` day. The admin seam uses the
   equivalent `pattern: ['^[0-9]{4}-[0-9]{2}-[0-9]{2}$', ...]`. Its
   backslash-free spelling survives the whole-fragment YAML round-trip that a
   platform field-library `$ref` activates while keeping the same date shape.
