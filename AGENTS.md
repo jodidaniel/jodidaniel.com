@@ -60,8 +60,14 @@ every mark: a green highlighter (headings, bold bio phrases, whatever the
 pointer or keyboard is on) and a red pen (the caret before the lead, the ring
 round the current role, the 404's strike). Surfaces are
 color fields, rounded cards and a floating dock; the fonts are Fraunces
-and Public Sans, self-hosted (`assets/fonts/SOURCES.txt`). Three things to know
-before changing it:
+and Public Sans, self-hosted (`assets/fonts/SOURCES.txt`). **The full home page
+(coming-soon mode off) uses "The Dot" look instead**: `assets/css/dot.css`, one
+family (Mona Sans), black-green ink on white and a single persimmon dot over
+the "i" in Jodi (the h1 keeps the real letter; `.ji-g` clips its tittle). The
+coming-soon page, `media.html` and the 404 keep `jodidaniel.css`. On preview
+hosts only, `assets/js/brush-preview.js` adds a switcher for brushstroke ideas
+on the hero; remove it once one is chosen. Three things to know before
+changing the marked-up look:
 
 - **Every derived mark is computed, never typed**: the photo's name tag is the
   first Experience item whose period says "present", and the same test rings
