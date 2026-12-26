@@ -206,6 +206,12 @@ unless OPEN_PASS
   media_order_passed = system(RbConfig.ruby, File.join(__dir__, "test-media-order.rb"))
   check(failures, "scripts/test-media-order.rb passes (output above)") { media_order_passed == true }
 
+  puts "== unit tests: scripts/test-event-dates.rb =="
+  $stdout.flush
+  # Upcoming Events dates sort the same whether Decap saved them quoted or not.
+  event_dates_passed = system(RbConfig.ruby, File.join(__dir__, "test-event-dates.rb"))
+  check(failures, "scripts/test-event-dates.rb passes (output above)") { event_dates_passed == true }
+
   puts "== unit tests: scripts/test-photo-shape.rb =="
   $stdout.flush
   # The About photo's frame follows the uploaded file's shape (_plugins/photo_shape.rb).
@@ -1312,6 +1318,15 @@ end
 no_shown_events = shown_events_src.empty?
 
 EVENT_DATE_RE = /\A\d{4}-\d{2}-\d{2}\z/
+# An event date as its ISO String, or nil when it is not a YYYY-MM-DD day.
+def event_iso_date(value)
+  return value.iso8601 if value.is_a?(Date)
+  return nil unless value.is_a?(String) && value.match?(EVENT_DATE_RE)
+
+  Date.iso8601(value).iso8601
+rescue Date::Error
+  nil
+end
 events_by_slug = {}
 events_src.each do |src|
   slug = File.basename(src, ".md")
@@ -1342,23 +1357,20 @@ events_src.each do |src|
   check(failures, "_events/#{slug}.md front matter is a YAML mapping") { fm.is_a?(Hash) && !fm.empty? }
   next unless fm.is_a?(Hash)
 
-  check(failures, "_events/#{slug}.md start_date is a String \"YYYY-MM-DD\" (not a YAML Date)") do
-    # Decap's `string` widget always writes a quoted scalar, so YAML parses
-    # it as a String -- but a hand edit that drops the quotes (`start_date:
-    # 2026-09-17` bare) gets auto-resolved to a Ruby Date by YAML's
-    # timestamp rule instead. `sort: 'start_date'` on a mix of Strings and
-    # Dates compares mismatched types, so this has to stay a String on
-    # every entry or the sort silently misorders (or raises) the moment one
-    # entry drifts.
-    fm["start_date"].is_a?(String) && fm["start_date"].match?(EVENT_DATE_RE)
-  end
-  # end_date is optional; when set it must be the same quoted ISO shape (the
+  # Decap's `string` widget saves `start_date: 2027-01-14` without quotes,
+  # which YAML reads as a Date; a hand edit may quote it, which stays a
+  # String. _plugins/event_dates.rb turns both into the same ISO String before
+  # the layout sorts on it, so either spelling is accepted here, as long as it
+  # is a real YYYY-MM-DD day.
+  start_iso = event_iso_date(fm["start_date"])
+  check(failures, "_events/#{slug}.md start_date is a YYYY-MM-DD date") { !start_iso.nil? }
+  # end_date is optional; when set it must be a YYYY-MM-DD date too (the
   # browser compares it as a string to drop a finished event) and not before
   # the start, or the event would vanish before it began.
   if fm.key?("end_date") && !(fm["end_date"].nil? || fm["end_date"] == "")
-    check(failures, "_events/#{slug}.md end_date is a String \"YYYY-MM-DD\" on or after start_date") do
-      fm["end_date"].is_a?(String) && fm["end_date"].match?(EVENT_DATE_RE) &&
-        fm["start_date"].is_a?(String) && fm["end_date"] >= fm["start_date"]
+    check(failures, "_events/#{slug}.md end_date is a YYYY-MM-DD date on or after start_date") do
+      end_iso = event_iso_date(fm["end_date"])
+      !end_iso.nil? && !start_iso.nil? && end_iso >= start_iso
     end
   end
   check(failures, "_events/#{slug}.md has a non-empty title") do
