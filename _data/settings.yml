@@ -22,6 +22,24 @@ section_headings:
   media_authored_heading: Written by Jodi
   media_coverage_heading: Appearances & Coverage
   education_heading: Education
+section_pages:
+  expertise:
+    heading: What Jodi Works On
+    see_all_label: All her areas of work
+  experience:
+    heading: Where She's Worked
+    see_all_label: Her full career
+  accomplishments:
+    heading: What She Helped Build
+    see_all_label: Everything she helped build
+    home_count: 4
+  media:
+    heading: Writing, Talks & Press
+    see_all_label: All writing, talks & press
+    home_count: 2
+    all_label: All
+    filter_label: Show only
+    undated_label: Undated
 share:
   image: /assets/images/uploads/share-card.png
   image_alt: Portrait of Jodi Daniel beside her name

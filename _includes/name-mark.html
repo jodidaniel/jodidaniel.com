@@ -1,0 +1,9 @@
+{%- comment -%}
+  Her name, one word per span. A first name ending in "i" keeps its real
+  letter (search engines, copy and paste and screen readers all get "Jodi");
+  dot.css clips its tittle and draws the persimmon dot instead.
+{%- endcomment -%}
+{%- assign nm = site.data.header.name | split: " " -%}
+{%- assign first = nm.first -%}
+{%- assign last_ch = first | slice: -1 -%}{%- assign stem_len = first.size | minus: 1 -%}
+<span class="w">{% if last_ch == "i" %}{{ first | slice: 0, stem_len | escape }}<span class="ji"><span class="ji-g">i</span></span>{% else %}{{ first | escape }}{% endif %}</span>{% for w in nm offset: 1 %} <span class="w">{{ w | escape }}</span>{% endfor %}

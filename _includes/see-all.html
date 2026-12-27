@@ -1,0 +1,10 @@
+{%- comment -%}
+  The pill at the end of a shortened home section, linking to the section's
+  own page. Its words are _data/settings.yml `section_pages.<anchor>.see_all_label`;
+  with no page or no words, nothing renders. Params: `anchor`.
+{%- endcomment -%}
+{%- include section-page-url.html anchor=include.anchor -%}
+{%- assign see_all_label = settings.section_pages[include.anchor].see_all_label | default: "" | strip -%}
+{%- if section_page_url != "" and see_all_label != "" -%}
+<p class="see-all-row"><a class="see-all" href="{{ section_page_url | escape }}">{{ see_all_label | escape }}<span class="see-all-arrow" aria-hidden="true"></span></a></p>
+{%- endif -%}

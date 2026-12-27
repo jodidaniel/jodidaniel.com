@@ -473,4 +473,66 @@ module A11yRules
     end
     !base.nil? && !override.nil? && override > base
   end
+
+  # --- the color bands of assets/css/dot.css -----------------------------------------------
+  # Each color set is a block of custom properties: the default ("paint") in `:root`, every
+  # other in `html[data-colors=<id>]`, which inherits what it does not set. Returns
+  # { set id => { "--name" => value } }, var() references left as written. Lexical tokens only.
+  BAND_ROLES = %w[ink head sub].freeze
+  CATEGORY_DOTS = 5
+  MIN_GRAPHIC_RATIO = 3.0
+
+  def band_color_sets(css)
+    text = css.gsub(%r{/\*.*?\*/}m, "")
+    sets = {}
+    text.scan(/(?<![\w-])(:root|html\[data-colors=([a-z]+)\])\s*\{([^}]*)\}/) do |_selector, id, body|
+      vars = (sets[id || "paint"] ||= {})
+      body.scan(/(--[\w-]+)\s*:\s*([^;]+?)\s*(?:;|\z)/) { |name, value| vars[name] = value }
+    end
+    base = sets["paint"] || {}
+    sets.to_h { |id, vars| [id, base.merge(vars)] }
+  end
+
+  # A custom property's value with var() references followed (depth-limited); nil if unknown.
+  def band_value(vars, name, depth = 0)
+    value = vars[name]
+    return nil if value.nil? || depth > 5
+
+    ref = value[/\Avar\(\s*(--[\w-]+)\s*\)\z/, 1]
+    ref ? band_value(vars, ref, depth + 1) : value
+  end
+
+  # Every band's text colors (ink, head, sub) must reach MIN_RATIO on its field, and every
+  # category dot MIN_GRAPHIC_RATIO on white, in every color set. Returns readable problems.
+  def band_contrast_problems(css)
+    sets = band_color_sets(css)
+    return ["no color sets found"] if sets.empty?
+
+    sets.flat_map do |id, vars|
+      bands = vars.keys.filter_map { |k| k[/\A--band-([a-z]+)-bg\z/, 1] }.uniq
+      problems = bands.empty? ? ["#{id}: no --band-*-bg values"] : []
+      bands.each do |band|
+        bg = band_value(vars, "--band-#{band}-bg")
+        BAND_ROLES.each do |role|
+          fg = band_value(vars, "--band-#{band}-#{role}")
+          unless parse_hex(fg) && parse_hex(bg)
+            problems << "#{id}: #{band} #{role} #{fg.inspect} on #{bg.inspect} is not a pair of hex colors"
+            next
+          end
+          ratio = contrast_ratio(fg, bg)
+          problems << format("%s: %s %s %s on %s = %.2f:1", id, band, role, fg, bg, ratio) if ratio < MIN_RATIO
+        end
+      end
+      (1..CATEGORY_DOTS).each do |n|
+        dot = band_value(vars, "--cat-#{n}")
+        if parse_hex(dot).nil?
+          problems << "#{id}: --cat-#{n} #{dot.inspect} is not a hex color"
+        elsif contrast_ratio(dot, "#ffffff") < MIN_GRAPHIC_RATIO
+          problems << format("%s: category dot --cat-%d %s on #ffffff = %.2f:1", id, n, dot, contrast_ratio(dot, "#ffffff"))
+        end
+      end
+      problems
+    end
+  end
+
 end

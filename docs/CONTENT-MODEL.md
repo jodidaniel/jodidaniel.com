@@ -13,7 +13,7 @@ data file:
 | `_data/about.yml`    | `photo`, `intro_heading`, `lead`, `bio[]`, `nav[]` | **About** (`site_about`) |
 | `_data/contact.yml`  | `heading`, `intro`, `links[]`                  | **Contact** (`site_contact`) |
 | `_data/e2e_publish_loop.yml` | `test_fixture`, `marker`, `image`: the only data the platform's publish tests change. No layout reads it; the theme prints it at `/e2e/data/e2e-publish-loop/` (noindex, in no sitemap, feed or listing) | Not in the sidebar: `e2e_fixture` has `hide: true` (cms-platform#1367) |
-| `_data/settings.yml` | `site_live` (coming-soon mode), `coming_soon`, `seo` (site name, launch title, Google description), `footer`, `back_to_top_label`, `skip_link_label`, `section_headings`, `share` (link-preview picture and search-engine-only facts) | **Site Settings** (`site_settings`) |
+| `_data/settings.yml` | `site_live` (coming-soon mode), `coming_soon`, `seo` (site name, launch title, Google description), `footer`, `back_to_top_label`, `skip_link_label`, `section_headings`, `section_pages` (the four section pages' headings, "see all" button text and how much the home page shows), `share` (link-preview picture and search-engine-only facts) | **Site Settings** (`site_settings`) |
 | `_data/not_found.yml` | `heading`, `message`, `home_link_label`, `skip_link_label` — the 404 page (`404.html` → `_layouts/not-found.html`) | **Site Settings** → "Page-Not-Found Page" (`site_settings` file `not_found`) |
 
 **The About photo can be any shape.** `photo` is one image path; the owner
@@ -86,7 +86,7 @@ honestly.
   - `section_headings` read as labels a person would say out loud (Jodi's
     2026-08-30 feedback). `media_authored_heading` / `media_coverage_heading`
     split what she wrote from what was written about her; see the
-    `media_authored_cats` / `media_coverage_cats` comment in `_layouts/home.html`.
+    `media_authored_cats` / `media_coverage_cats` comment in `_includes/media-categories.html`.
   - `back_to_top_label` and `skip_link_label` are accessible labels kept
     editable under the site's "every visible string" rule (#198, WCAG 2.4.1).
 - **Open**: `_includes/home-seo.html` calls `{% seo %}` with the share titles led
@@ -121,7 +121,7 @@ About card itself, so a pill pointing at its own container isn't a meaningful
 destination.
 
 **This options list is DUAL-MAINTAINED with `_layouts/home.html`**, exactly
-like `media_authored_cats` / `media_coverage_cats` there vs. the media
+like `media_authored_cats` / `media_coverage_cats` (`_includes/media-categories.html`) vs. the media
 `category` select `options:`
 (see "Outbound link label + PDF button label" below): adding, removing, or
 renaming a `<section id="...">` in the layout means editing this options list
@@ -142,6 +142,57 @@ every section, so there is nothing built to check anchors against), and it
 prints a `note` saying so. The verifier's second, coming-soon-off pass (issue #306,
 see "What the build verifies" further down) runs it for real against a
 disposable build with coming-soon mode forced off, where a skip is a failure.
+
+### Section pages: `/work/`, `/career/`, `/built/`, `/writing/`
+
+The full home page is short: four sections show a summary and end with a pill
+button to a page of their own that lists everything. No new kind of content —
+each page reads the same collection as its home section.
+
+| Page | Home section (`section_anchor`) | Home page shows | The page shows |
+|---|---|---|---|
+| `/work/` (`work.html`) | `expertise` | titles only | every area with its description |
+| `/career/` (`career.html`) | `experience` | period, role, organization | the timeline with descriptions |
+| `/built/` (`built.html`) | `accomplishments` | the first `home_count` (default 4) | all |
+| `/writing/` (`writing.html`) | `media` | the newest `home_count` per category (default 2) | every item, one column, newest first, grouped by year, a dot in its category's color, category filter buttons |
+
+- **Copy**: `_data/settings.yml` `section_pages.<anchor>` — `heading` (the page's
+  h1 and tab title; blank falls back to `section_headings.<anchor>_heading`),
+  `see_all_label` (the pill), `home_count`, and for `media` also `all_label`,
+  `filter_label` and `undated_label`. `/admin`: Site Settings → Section Pages.
+- **Wiring**: each page is a root file with `layout: section-page` and
+  `section_anchor:`. `_includes/section-page-url.html` finds a section's page by
+  that key, so the home intro nav links a section to its page when one exists
+  (Events, Education and Contact still jump down the page; the dock keeps
+  in-page anchors) and `_includes/see-all.html` renders the pill. The nav's
+  `anchor` closed set is unchanged: the four sections are still on the home
+  page, so the verifier's anchor checks still hold.
+- **Coming-soon mode**: `_layouts/section-page.html` renders only the
+  coming-soon shell while `site_live` is false (noindex, the site name as the
+  title, no heading), and `_plugins/section_pages.rb` keeps the pages out of
+  `sitemap.xml` and sets their `title` only once live
+  (`ruby scripts/test-section-pages.rb`). The launch preview gets the full
+  pages the same way it gets the full home page: the platform's
+  `launch-preview` job rewrites `site_live` to true in its build tree.
+  `scripts/verify-build-artifacts.rb` checks both states (its "section pages"
+  group), including that no bio title appears on a coming-soon section page.
+- **Year groups on `/writing/`**: the `media_year` filter
+  (`_plugins/media_order.rb`): the owner's "Ongoing" text, else the year of
+  `sort_date`, else `undated_label`. The groups follow `newest_first`, so they
+  come out in list order. `/media/<slug>/`'s back link returns to the item's row
+  on `/writing/`.
+- **Color bands**: every home section is a flat band, and each section page's
+  header is its section's band. All band colors are `--band-<section>-{bg,ink,head,sub}`
+  custom properties in `assets/css/dot.css`; `--cat-1..5` color the category
+  dots. A color set is one block of those values (`:root` is the default,
+  "Paint"; `html[data-colors=sea|earth|quiet]` the others).
+  `A11yRules.band_contrast_problems` (`scripts/a11y_rules.rb`) fails the build
+  if any set's text is under 4.5:1 on its band or a dot under 3:1 on white.
+  `assets/js/color-sets.js` is a preview-only review aid (it returns at once
+  unless the host is `preview-*.jodidaniel.com` or local) that switches sets
+  and carries `?colors=<id>` across internal links; remove it and
+  `_includes/color-sets.html` once a set is chosen, and make that set the
+  `:root` values.
 
 ### Repeating sections → folder collections (one file per item, ordered by `weight`)
 
@@ -375,7 +426,8 @@ the item's optional archived **`pdf`** next to the outbound **`article_url`**,
 each with an optional per-item button-label override (`link_label`,
 `pdf_label`) — see "Outbound link label + PDF button label" below.
 
-The home page's media rows link **straight to `article_url`** (a new tab).
+The media rows (the home page's newest few per category, and every row on
+`/writing/`, both from `_includes/media-row.html`) link **straight to `article_url`** (a new tab).
 A row keeps `/media/<slug>/` as its target only when that page offers
 something the source does not: a published PDF (the PDF button's three
 conditions). `article_url` is optional ("Article URL" in `/admin`): an item
@@ -468,7 +520,7 @@ the `media_authored_cats` / `media_coverage_cats` lists below:
   **This map is the THIRD leg of a three-way dual-maintenance triangle**,
   alongside the `category` select `options:` in `admin/collections.site.yml`
   and the `media_authored_cats`/`media_coverage_cats` lists in
-  `_layouts/home.html` (see "Media is special" above) — adding, renaming, or
+  `_includes/media-categories.html`, which the home page and `/writing/` both read (see "Media is special" above) — adding, renaming, or
   moving a category between groups means editing all three, or the new/moved
   category silently falls back to "Read the article" on its own page, drops
   out of the home page's grouped list, or both.
@@ -703,7 +755,7 @@ page's links once the site is live.
 file collections above — and **nothing else**. The generic platform
 collections (posts / tags / projects / pages / e2e) are hidden by
 `cms.base_collections: []` in `_config.yml` (an empty keep-list hides them all;
-honored by `cms-platform-theme` >= v0.1.7). This single-page bio has no blog.
+honored by `cms-platform-theme` >= v0.1.7). This bio (a home page plus four section pages) has no blog.
 
 The admin UI itself is **delivered by the gem** (`cms-platform-theme`), not
 vendored here. The only admin file this repo owns is the **site seam**

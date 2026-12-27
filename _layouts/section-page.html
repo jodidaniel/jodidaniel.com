@@ -1,0 +1,76 @@
+{%- comment -%}
+  A section's own page: /work/, /career/, /built/ and /writing/ (root files
+  with `section_anchor:` naming the home section they expand). `site_live`
+  gates it exactly like home.html: while false only the coming-soon shell
+  renders, with no heading or title in the <head>, noindex, and
+  _plugins/section_pages.rb keeps the page out of the sitemap. The heading is
+  `page.title`, which that plugin sets from _data/settings.yml
+  `section_pages.<anchor>.heading` only once the site is live.
+{%- endcomment -%}
+{%- assign settings = site.data.settings -%}
+{%- assign live = settings.site_live -%}
+{%- assign anchor = page.section_anchor -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{%- include head-start.html dot=live -%}
+    {%- if live -%}
+    {%- comment -%} Shared links lead with her name, as on the home page (home-seo.html). {%- endcomment -%}
+    {%- capture seo_html -%}{% seo %}{%- endcapture -%}
+    {%- assign share_prefix = site.data.header.name | default: site.title | append: " | " -%}
+    {%- capture og_open %}<meta property="og:title" content="{% endcapture -%}
+    {%- capture og_led %}<meta property="og:title" content="{{ share_prefix | escape }}{% endcapture -%}
+    {%- capture tw_open %}<meta name="twitter:title" content="{% endcapture -%}
+    {%- capture tw_led %}<meta name="twitter:title" content="{{ share_prefix | escape }}{% endcapture -%}
+    {%- assign seo_html = seo_html | replace: og_open, og_led | replace: tw_open, tw_led -%}
+    {{ seo_html }}
+    {%- else -%}
+    <title>{{ site.title | escape }}</title>
+    <meta name="robots" content="noindex,nofollow">
+    {%- endif -%}
+    {% include favicon.html %}
+    {%- if live -%}<style>{% inline_css '/assets/css/dot.css' %}</style>{%- else -%}<style>{% inline_css '/assets/css/jodidaniel.css' %}</style>{%- endif -%}
+</head>
+<body id="top" class="{% if live %}is-live section-page{% else %}is-gated{% endif %}">
+    {%- if live -%}
+    <a class="skip-link" href="#main">{{ settings.skip_link_label | default: 'Skip to main content' | escape }}</a>
+    <script>document.documentElement.classList.add('js');</script>
+    <script>(function(d){var h=d.documentElement,f=function(){h.classList.add('fonts')};if(d.fonts&&d.fonts.load){d.fonts.load('900 1em "Mona Sans"').then(f,f);setTimeout(f,3000)}else f()})(document);</script>
+    {%- endif -%}
+    <div class="site-wrapper">
+        {%- unless live -%}
+        <header class="masthead animate-in delay-1">
+            <div class="wrap masthead-row">
+                <h1>{{ site.data.header.name | escape }}</h1>
+                {%- include header-tagline.html -%}
+            </div>
+        </header>
+        {%- endunless -%}
+
+        {%- if live -%}
+        {%- comment -%} A slim header in the section's own color: her name (home) and the page's heading. {%- endcomment -%}
+        <header class="page-band band band-{{ anchor | escape }}">
+            <div class="wrap">
+                <p class="site-name"><a href="{{ '/' | relative_url }}">{% include name-mark.html %}</a></p>
+                {%- if page.title and page.title != "" -%}
+                <h1 class="page-title">{{ page.title | escape }}</h1>
+                {%- endif -%}
+            </div>
+        </header>
+        <main id="main" tabindex="-1" class="page-main page-{{ anchor | escape }}">
+            <div class="wrap">
+            {%- case anchor -%}
+            {%- when "expertise" -%}{%- include expertise-list.html full=true hl=2 -%}
+            {%- when "experience" -%}{%- include experience-list.html full=true hl=2 -%}
+            {%- when "accomplishments" -%}{%- include accomplishments-list.html hl=2 -%}
+            {%- when "media" -%}{%- include writing-list.html -%}
+            {%- endcase -%}
+            </div>
+        </main>
+        {%- include color-sets.html -%}
+        {%- endif -%}
+
+        {%- include site-footer.html class="site-footer" -%}
+    </div>
+</body>
+</html>

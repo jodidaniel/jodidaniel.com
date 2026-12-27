@@ -88,16 +88,9 @@
             <div class="wrap">
             <div class="intro-section{% if has_photo %} has-photo photo-{{ photo_kind | escape }}{% endif %}">
                 <div class="intro-text">
-                    {%- assign nm = site.data.header.name | split: " " -%}
-                    {%- assign first = nm.first -%}
-                    {%- assign last_ch = first | slice: -1 -%}{%- assign stem_len = first.size | minus: 1 -%}
                     <header class="masthead"><div class="masthead-row">
-                    {%- comment -%}
-                      One word per line. A first name ending in "i" keeps its real
-                      letter (search engines, copy and paste and screen readers all
-                      get "Jodi"); dot.css clips its tittle and draws the persimmon dot instead.
-                    {%- endcomment -%}
-                    <h1><span class="w">{% if last_ch == "i" %}{{ first | slice: 0, stem_len | escape }}<span class="ji"><span class="ji-g">i</span></span>{% else %}{{ first | escape }}{% endif %}</span>{% for w in nm offset: 1 %} <span class="w">{{ w | escape }}</span>{% endfor %}</h1>
+                    {%- comment -%} One word per line (name-mark.html). {%- endcomment -%}
+                    <h1>{% include name-mark.html %}</h1>
                     {%- include header-tagline.html -%}
                     </div></header>
                     {%- if about.intro_heading and about.intro_heading != "" -%}
@@ -119,7 +112,13 @@
                         {%- for n in about.nav -%}
                         {%- comment -%} No events, no Events section: its link would go nowhere. {%- endcomment -%}
                         {%- if n.anchor == "events" and site.events.size == 0 -%}{%- continue -%}{%- endif -%}
+                        {%- comment -%} A section with its own page (/work/, /writing/, ...) links there; the rest jump down this page. {%- endcomment -%}
+                        {%- include section-page-url.html anchor=n.anchor -%}
+                        {%- if section_page_url != "" -%}
+                        <li><a href="{{ section_page_url | escape }}">{{ n.label | escape }}</a></li>
+                        {%- else -%}
                         <li><a href="#{{ n.anchor | escape }}">{{ n.label | escape }}</a></li>
+                        {%- endif -%}
                         {%- endfor -%}
                         </ol>
                     </nav>
@@ -181,7 +180,7 @@
         {%- endcomment -%}
         {%- assign events_sorted = site.events | sort: 'start_date' -%}
         {%- if events_sorted and events_sorted != empty -%}
-        <section id="events" class="sec sec-notice" data-reveal>
+        <section id="events" class="sec sec-notice band band-events" data-reveal>
             <div class="wrap sec-grid">
             {%- include section-head.html heading=settings.section_headings.events_heading -%}
             <div class="sec-body events-list">
@@ -210,77 +209,46 @@
         <script src="{{ '/assets/js/upcoming-events.js' | relative_url }}"></script>
         {%- endif -%}
 
-        {%- assign expertise_sorted = site.expertise | sort_by_weight -%}
-        {%- if expertise_sorted and expertise_sorted != empty -%}
-        <section id="expertise" class="sec" data-reveal>
+        {%- if site.expertise and site.expertise != empty -%}
+        <section id="expertise" class="sec band band-expertise" data-reveal>
             <div class="wrap sec-grid">
             {%- include section-head.html heading=settings.section_headings.expertise_heading -%}
-            <div class="sec-body expertise-grid">
-                {%- for e in expertise_sorted -%}
-                <div class="expertise-card">
-                    <h3>{{ e.title | escape }}</h3>
-                    <p>{{ e.description | escape }}</p>
-                </div>
-                {%- endfor -%}
+            <div class="sec-main">
+            {%- include expertise-list.html -%}
+            {%- include see-all.html anchor="expertise" -%}
             </div>
             </div>
         </section>
         {%- endif -%}
 
-        {%- assign experience_sorted = site.experience | sort_by_weight -%}
-        {%- if experience_sorted and experience_sorted != empty -%}
-        <section id="experience" class="sec" data-reveal>
+        {%- if site.experience and site.experience != empty -%}
+        <section id="experience" class="sec band band-experience" data-reveal>
             <div class="wrap sec-grid">
             {%- include section-head.html heading=settings.section_headings.experience_heading -%}
-            {%- comment -%} The current role (its period says "present") has its dates ringed in pen. {%- endcomment -%}
-            <div class="sec-body timeline">
-                {%- for x in experience_sorted -%}
-                {%- assign period_lc = x.period | downcase -%}
-                {%- assign is_current = false -%}
-                {%- if period_lc contains "present" -%}{%- assign is_current = true -%}{%- endif -%}
-                <div class="timeline-item">
-                    <div class="period-col">
-                        <div class="period{% if is_current %} is-current{% endif %}">{{ x.period | escape }}{% if is_current %}{% include pen-ring.html %}{% endif %}</div>
-                    </div>
-                    <div class="timeline-body">
-                        <h3>{{ x.title | escape }}</h3>
-                        <div class="org">{{ x.org | escape }}</div>
-                        <p>{{ x.description | escape }}</p>
-                    </div>
-                </div>
-                {%- endfor -%}
+            <div class="sec-main">
+            {%- include experience-list.html -%}
+            {%- include see-all.html anchor="experience" -%}
             </div>
             </div>
         </section>
         {%- endif -%}
 
-        {%- assign accomplishments_sorted = site.accomplishments | sort_by_weight -%}
-        {%- if accomplishments_sorted and accomplishments_sorted != empty -%}
-        <section id="accomplishments" class="sec sec-ink" data-reveal>
+        {%- if site.accomplishments and site.accomplishments != empty -%}
+        <section id="accomplishments" class="sec band band-accomplishments" data-reveal>
             <div class="wrap sec-grid">
             {%- include section-head.html heading=settings.section_headings.accomplishments_heading -%}
-            {%- comment -%} Each one is ticked off (CSS) as the list scrolls in. {%- endcomment -%}
-            <ol class="sec-body accomplishments-list">
-                {%- for a in accomplishments_sorted -%}
-                <li>
-                    <h3>{{ a.title | escape }}</h3>
-                    <p>{{ a.text | escape }}</p>
-                </li>
-                {%- endfor -%}
-            </ol>
+            <div class="sec-main">
+            {%- comment -%} The first few, in /admin order; the rest are on /built/. {%- endcomment -%}
+            {%- assign acc_home = settings.section_pages.accomplishments.home_count | default: 4 | plus: 0 -%}
+            {%- include accomplishments-list.html limit=acc_home -%}
+            {%- include see-all.html anchor="accomplishments" -%}
+            </div>
             </div>
         </section>
         {%- endif -%}
 
-        {%- comment -%}
-          Media comes in two GROUPS of categories: what she wrote (authored)
-          and appearances/coverage. These lists move together with the
-          `case page.category` labels in _layouts/media.html and the
-          `category` select options in admin/collections.site.yml;
-          scripts/verify-build-artifacts.rb cross-checks all three.
-        {%- endcomment -%}
-        {%- assign media_authored_cats = "Articles & Commentary|Briefs, Testimony & Reports" | split: "|" -%}
-        {%- assign media_coverage_cats = "Talks & Panels|Podcasts & Interviews|Press Coverage" | split: "|" -%}
+        {%- comment -%} The two groups of categories (what she wrote, and appearances/coverage) and their order. {%- endcomment -%}
+        {%- include media-categories.html -%}
         {%- comment -%}
           Each category lists "Ongoing" first, then newest date first, undated
           last, ties by file name: the `newest_first` filter in
@@ -292,17 +260,16 @@
           stamps `feed_exclude` on anything named `e2e-`.
         {%- endcomment -%}
         {%- assign all_media_sorted = site.media | where_exp: "item", "item.test_fixture != true and item.feed_exclude != true" -%}
+        {%- assign media_home = settings.section_pages.media.home_count | default: 2 | plus: 0 -%}
         {%- if all_media_sorted and all_media_sorted != empty -%}
-        <section id="media" class="sec sec-index" data-reveal>
+        <section id="media" class="sec sec-index band band-media" data-reveal>
             <div class="wrap sec-grid">
             {%- include section-head.html heading=settings.section_headings.media_heading -%}
             {%- comment -%}
               Grouped by kind, one compact row each, a card per category, so
               the whole list is about one screen on a desktop however long it
-              grows. Each category is a <details>, open in the markup, so everything is
-              there without script; on a phone the script below folds all but
-              the first, which turns five long lists into five tappable
-              headings.
+              grows. Each category is a <details>, open in the markup, and
+              shows only its newest few rows; the full list is /writing/.
             {%- endcomment -%}
             <div class="sec-body">
             <div class="index-grid">
@@ -327,47 +294,14 @@
             {%- endif -%}
             <div class="media-grid">
                 {%- for category in group_cats -%}
+                  {%- comment -%} The newest few per category; every item is on /writing/. {%- endcomment -%}
                   {%- assign category_items = all_media_sorted | where: "category", category | newest_first -%}
                   {%- if category_items and category_items != empty -%}
                   <details class="media-category" open>
                       <summary><h3><span class="cat-name">{{ category | escape }}</span></h3></summary>
                       <ul class="media-list">
-                          {%- for item in category_items -%}
-                          <li id="media-{{ item.slug | escape }}">
-                              {%- comment -%}
-                                A row links straight to the item's own `article_url`. Only an
-                                item with a published PDF (the same three conditions as the PDF
-                                button in _layouts/media.html) keeps its /media/<slug>/ page as
-                                the target, since that page is the one place the PDF is offered.
-                                item.url is that page: Jekyll's DocumentDrop shadows a
-                                front-matter `url`. An item with neither (a talk with no page of
-                                its own) is plain text, not a link: its own page would only
-                                repeat the row. scripts/media_rules.rb `home_href` mirrors this.
-                              {%- endcomment -%}
-                              {%- assign item_pdf = false -%}
-                              {%- if item.pdf_public == true and item.pdf_archive_file and item.pdf_archive_file != "" -%}
-                                {%- assign item_pdf_suffix = item.pdf_archive_file | slice: -4, 4 -%}
-                                {%- if item_pdf_suffix == ".pdf" -%}{%- assign item_pdf = true -%}{%- endif -%}
-                              {%- endif -%}
-                              {%- assign item_article = item.article_url | default: "" | strip | safe_link_url -%}
-                              {%- if item_pdf -%}
-                              <a href="{{ item.url | relative_url | escape }}">
-                              {%- elsif item_article != "" -%}
-                              <a href="{{ item_article | escape }}" target="_blank" rel="noopener">
-                              {%- else -%}
-                              <div class="m-row">
-                              {%- endif -%}
-                                  <span class="m-title">{{ item.title | escape }}</span>
-                                  <span class="m-meta"><span class="source">{{ item.source | escape }}</span>
-                                  {%- assign item_when = item | media_when -%}
-                                  {%- if item_when != "" %} <span class="m-date">{{ item_when | escape }}</span>{%- endif -%}
-                                  </span>
-                              {%- if item_pdf or item_article != "" -%}
-                              </a>
-                              {%- else -%}
-                              </div>
-                              {%- endif -%}
-                          </li>
+                          {%- for item in category_items limit: media_home -%}
+                          {%- include media-row.html item=item -%}
                           {%- endfor -%}
                       </ul>
                   </details>
@@ -378,6 +312,7 @@
             {%- endif -%}
             {%- endfor -%}
             </div>
+            {%- include see-all.html anchor="media" -%}
             </div>
             </div>
         </section>
@@ -385,7 +320,7 @@
 
         {%- assign education_sorted = site.education | sort_by_weight -%}
         {%- if education_sorted and education_sorted != empty -%}
-        <section id="education" class="sec" data-reveal>
+        <section id="education" class="sec band band-education" data-reveal>
             <div class="wrap sec-grid">
             {%- include section-head.html heading=settings.section_headings.education_heading -%}
             <div class="sec-body education-grid">
@@ -403,7 +338,7 @@
 
         {%- assign contact = site.data.contact -%}
         {%- if contact and contact.links and contact.links != empty -%}
-        <section id="contact" class="sec sec-contact contact-section" data-reveal>
+        <section id="contact" class="sec sec-contact contact-section band band-contact" data-reveal>
             <div class="wrap sec-grid">
             {%- include section-head.html heading=contact.heading -%}
             <div class="sec-body">
@@ -463,8 +398,7 @@
               2. The dock: shown past the header, highlights the current
                  section's link and keeps it in view, draws reading progress.
                  The photo's color disc drifts a little as the hero scrolls.
-              3. On a phone, folds every media category but the first, and
-                 reopens whichever one holds the row a link points at.
+              3. Reopens whichever media category holds the row a link points at.
               4. #198 items 1 + 3: smooth-scroll the contents links and the
                  back-to-top link from script (CSS smooth scroll would also
                  slow every keyboard Tab), then move focus to the target.
@@ -532,9 +466,6 @@
                 var holder = row && row.closest ? row.closest('details') : null;
                 if (holder && !holder.open) { holder.open = true; row.scrollIntoView({ block: 'start' }); }
             }
-            if (window.matchMedia && window.matchMedia('(max-width: 767px)').matches) {
-                categories.forEach(function (category, i) { if (i > 0) { category.open = false; } });
-            }
             openForHash();
             window.addEventListener('hashchange', openForHash);
 
@@ -557,6 +488,7 @@
             });
         })();
         </script>
+        {%- include color-sets.html -%}
         </main>
         {%- endif -%}{%- comment -%} end: full-site sections (site_live) {%- endcomment -%}
 

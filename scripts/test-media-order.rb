@@ -79,4 +79,12 @@ class MediaOrderTest < Minitest::Test
     assert_equal "Ongoing", media_when("date_display" => " Ongoing ")
     assert_equal "", media_when({})
   end
+
+  def test_media_year_is_ongoing_then_the_year_then_blank
+    assert_equal "Ongoing", media_year("date_display" => " Ongoing ", "sort_date" => "2019-01-01")
+    assert_equal "2018", media_year("date_display" => "Spring 2018", "sort_date" => "2018-06-01")
+    assert_equal "2026", media_year("sort_date" => Date.new(2026, 5, 14))
+    assert_equal "", media_year("date_display" => "2018")
+    assert_equal "", media_year("sort_date" => "not a date")
+  end
 end

@@ -1,0 +1,10 @@
+{%- comment -%}
+  The Writing, Talks & Press categories, in page order, in two GROUPS: what
+  she wrote (authored) and appearances/coverage. The home page and /writing/
+  both read these lists. They move together with the `case page.category`
+  labels in _layouts/media.html and the `category` select options in
+  admin/collections.site.yml; scripts/verify-build-artifacts.rb cross-checks all three.
+{%- endcomment -%}
+{%- assign media_authored_cats = "Articles & Commentary|Briefs, Testimony & Reports" | split: "|" -%}
+{%- assign media_coverage_cats = "Talks & Panels|Podcasts & Interviews|Press Coverage" | split: "|" -%}
+{%- assign media_all_cats = media_authored_cats | concat: media_coverage_cats -%}

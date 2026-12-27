@@ -1,0 +1,13 @@
+{%- comment -%} Expertise: titles only on the home page, with descriptions when `include.full`. {%- endcomment -%}
+{%- assign hl = include.hl | default: 3 -%}
+{%- assign expertise_sorted = site.expertise | sort_by_weight -%}
+<div class="sec-body expertise-grid{% unless include.full %} is-brief{% endunless %}">
+    {%- for e in expertise_sorted -%}
+    <div class="expertise-card">
+        <h{{ hl | plus: 0 }}>{{ e.title | escape }}</h{{ hl | plus: 0 }}>
+        {%- if include.full and e.description and e.description != "" -%}
+        <p>{{ e.description | escape }}</p>
+        {%- endif -%}
+    </div>
+    {%- endfor -%}
+</div>

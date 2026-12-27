@@ -45,6 +45,7 @@ require_relative "person_rules"
 require_relative "a11y_rules"
 require_relative "../_plugins/weight_order"
 require_relative "source_copy_rules"
+require_relative "../_plugins/section_pages"
 # After a11y_rules, which may put the bundle on the load path: a `require "json"` before it
 # activates the default json gem, and `bundler/setup` then dies on the Gemfile.lock pin.
 require "json"
@@ -205,6 +206,12 @@ unless OPEN_PASS
   puts "== unit tests: scripts/test-media-order.rb =="
   media_order_passed = system(RbConfig.ruby, File.join(__dir__, "test-media-order.rb"))
   check(failures, "scripts/test-media-order.rb passes (output above)") { media_order_passed == true }
+
+  puts "== unit tests: scripts/test-section-pages.rb =="
+  $stdout.flush
+  # /work/, /career/, /built/ and /writing/ follow coming-soon mode (_plugins/section_pages.rb).
+  section_pages_passed = system(RbConfig.ruby, File.join(__dir__, "test-section-pages.rb"))
+  check(failures, "scripts/test-section-pages.rb passes (output above)") { section_pages_passed == true }
 
   puts "== unit tests: scripts/test-event-dates.rb =="
   $stdout.flush
@@ -452,6 +459,10 @@ media_tests.each do |src|
   check(failures, "publish test item _media/#{slug}.md is not on the home page") do
     home = read(File.join(SITE, "index.html")).to_s
     !home.empty? && MediaRules.row_index(home, src, media_front_matter(src)).nil? && !home.include?(slug)
+  end
+  check(failures, "publish test item _media/#{slug}.md is not on /writing/") do
+    writing = read(File.join(SITE, "writing", "index.html")).to_s
+    !writing.empty? && MediaRules.row_index(writing, src, media_front_matter(src)).nil? && !writing.include?(slug)
   end
 end
 
@@ -720,44 +731,56 @@ end
 # A hidden media item is found by its row id, not its title: two of her talks can
 # share a title, and showing one must not read as the hidden other one leaking.
 home_for_drafts = read(File.join(SITE, "index.html")).to_s
+# /writing/ lists every item, so a draft would show there first.
+writing_for_drafts = read(File.join(SITE, "writing", "index.html")).to_s
 media_drafts.each do |src|
   fm = media_front_matter(src) || {}
   check(failures, "home page does not show the draft _media/#{File.basename(src)}") do
     !MediaRules.row_rendered?(home_for_drafts, src, fm)
+  end
+  check(failures, "/writing/ does not show the draft _media/#{File.basename(src)}") do
+    !MediaRules.row_rendered?(writing_for_drafts, src, fm)
   end
 end
 draft_titles = Dir[File.join(ROOT, "_accomplishments", "*.md")].filter_map do |src|
   fm = media_front_matter(src)
   fm["title"].to_s if fm && fm["published"] == false
 end
+built_for_drafts = read(File.join(SITE, "built", "index.html")).to_s
 draft_titles.reject(&:empty?).each do |title|
   check(failures, "home page does not show the draft #{title.inspect}") do
     !MediaRules.title_rendered?(home_for_drafts, title)
   end
+  check(failures, "/built/ does not show the draft #{title.inspect}") do
+    !MediaRules.title_rendered?(built_for_drafts, title)
+  end
 end
 
-# Every media link the home page actually renders must resolve to a built file.
-# Vacuous while site_live is false (coming-soon mode hides the section) — the per-item
-# page assertions above cover both coming-soon states.
+# Every media link the home page and /writing/ actually render must resolve to a
+# built file. Vacuous while site_live is false (coming-soon mode hides both lists) —
+# the per-item page assertions above cover both coming-soon states. The home page
+# shows only the newest few per category, so every row is checked on /writing/,
+# which lists them all with the same row markup (_includes/media-row.html).
 home_html = read(File.join(SITE, "index.html"))
-home_media_links = home_html.to_s.scan(%r{href="(/media/[^"]*)"}).flatten.uniq
+writing_html = read(File.join(SITE, "writing", "index.html"))
+home_media_links = (home_html.to_s + writing_html.to_s).scan(%r{href="(/media/[^"]*)"}).flatten.uniq
 if OPEN_PASS
   # A row links out to its article_url and keeps /media/<slug>/ only for an item
   # with a public PDF (MediaRules.home_href); the fixtures include one.
-  check(failures, "built home page links a public-PDF item to its media page") { !home_media_links.empty? }
+  check(failures, "built /writing/ links a public-PDF item to its media page") { writing_html.to_s.include?('href="/media/') }
   media_src.each do |src|
     fm = media_front_matter(src) || {}
     href = MediaRules.home_href(src, fm)
     if href
-      check(failures, "home row for _media/#{File.basename(src)} links to #{href}") do
-        home_html.to_s.include?(%(href="#{CGI.escapeHTML(href)}"))
+      check(failures, "/writing/ row for _media/#{File.basename(src)} links to #{href}") do
+        writing_html.to_s.include?(%(href="#{CGI.escapeHTML(href)}"))
       end
     else
       # No article and no public PDF: the row is plain text. Read the row's own
       # <li> (ids are unique) and require no link in it at all.
       row_id = %(id="media-#{MediaRules.page_slug(src, fm)}")
-      row = home_html.to_s[/<li #{Regexp.escape(row_id)}>.*?<\/li>/m]
-      check(failures, "home row for _media/#{File.basename(src)} (no article, no public PDF) is plain text, not a link") do
+      row = writing_html.to_s[/<li #{Regexp.escape(row_id)}[^>]*>.*?<\/li>/m]
+      check(failures, "/writing/ row for _media/#{File.basename(src)} (no article, no public PDF) is plain text, not a link") do
         !row.nil? && !row.include?("<a ") && row.include?(%(class="m-row"))
       end
     end
@@ -767,7 +790,7 @@ if OPEN_PASS
   end
 end
 home_media_links.each do |href|
-  check(failures, "home page link #{href} resolves in _site") do
+  check(failures, "home page or /writing/ link #{href} resolves in _site") do
     File.exist?(File.join(SITE, href.sub(%r{\A/}, ""), "index.html"))
   end
 end
@@ -782,9 +805,9 @@ if OPEN_PASS
            .group_by { |_, fm, _| fm["category"] }.each do |category, items|
     # Each item's row id, which is unique even where two rows link to the same URL.
     expected = JodiMediaOrder.order(items).map { |_, fm, src| %(id="media-#{MediaRules.page_slug(src, fm)}") }
-    found = expected.select { |id| home_html.to_s.include?(id) }
-                    .sort_by { |id| home_html.to_s.index(id) }
-    check(failures, "#{category}: built page lists items newest date first, undated last, ties by file name " \
+    found = expected.select { |id| writing_html.to_s.include?(id) }
+                    .sort_by { |id| writing_html.to_s.index(id) }
+    check(failures, "#{category}: built /writing/ lists items newest date first, undated last, ties by file name " \
                     "-- found #{found.inspect}, expected #{expected.inspect}") { found == expected }
   end
 end
@@ -869,14 +892,14 @@ media_src.each do |src|
         page.include?(CGI.escapeHTML(article))
       end
     end
-    # Issue #359: the back link returns to THIS item on the home page, not the
-    # top of the section. The home page must carry the matching element id.
+    # Issue #359: the back link returns to THIS item's row, not the top of the
+    # list. Every row is on /writing/, which must carry the matching element id.
     page_slug = MediaRules.page_slug(src, media_front_matter(src))
-    check(failures, "/media/#{slug}/ back link targets its own item (#media-#{page_slug})") do
-      page.match?(%r{media-detail__back">\s*<a href="[^"]*/#media-#{Regexp.escape(page_slug)}">})
+    check(failures, "/media/#{slug}/ back link targets its own item on /writing/ (/writing/#media-#{page_slug})") do
+      page.match?(%r{media-detail__back">\s*<a href="/writing/#media-#{Regexp.escape(page_slug)}">})
     end
-    check(failures, "home page has id=\"media-#{page_slug}\" for /media/#{slug}/'s back link") do
-      home_html.to_s.include?(%(id="media-#{page_slug}"))
+    check(failures, "/writing/ has id=\"media-#{page_slug}\" for /media/#{slug}/'s back link") do
+      writing_html.to_s.include?(%(id="media-#{page_slug}"))
     end
     label = page[ARTICLE_LABEL_RE, 1]
     article_labels[slug] = label unless article.empty?
@@ -1100,13 +1123,16 @@ css_sources = %w[jodidaniel.css dot.css].to_h do |name|
   code = File.read(File.join(ROOT, "assets", "css", name), encoding: "utf-8").gsub(%r{/\*.*?\*/}m, "")
   [name, code]
 end
-inline_pages = ["index.html", "404.html"] + Dir.glob(File.join(SITE, "media", "*", "index.html")).sort.map { |f| f.delete_prefix("#{SITE}/") }
+SECTION_PAGES = { "work" => "expertise", "career" => "experience", "built" => "accomplishments", "writing" => "media" }.freeze
+section_page_files = SECTION_PAGES.keys.map { |dir| "#{dir}/index.html" }
+inline_pages = ["index.html", "404.html"] + section_page_files + Dir.glob(File.join(SITE, "media", "*", "index.html")).sort.map { |f| f.delete_prefix("#{SITE}/") }
 check(failures, "the build has the home page, the 404 and at least one media page to check (#{inline_pages.size} pages)") do
   inline_pages.size >= 3
 end
 inline_pages.each do |page|
   html = read(File.join(SITE, page)).to_s
-  css_name = page == "index.html" && html.match?(/<body\b[^>]*\bclass="[^"]*\bis-live\b/) ? "dot.css" : "jodidaniel.css"
+  dot_page = page == "index.html" || section_page_files.include?(page)
+  css_name = dot_page && html.match?(/<body\b[^>]*\bclass="[^"]*\bis-live\b/) ? "dot.css" : "jodidaniel.css"
   css_source_code = css_sources.fetch(css_name)
   css_source_rules = css_source_code.count("{")
   styles = html.scan(%r{<style\b[^>]*>(.*?)</style>}m).flatten
@@ -1193,9 +1219,9 @@ puts "== Media: authored vs. appearances are separated =="
 # the two — Featured Articles held both a blog she writes AND an interview
 # where a reporter quotes her, which read as if she'd written the interview.
 # The five categories now live in two GROUPS (media_authored_cats /
-# media_coverage_cats in _layouts/home.html) and are dual-maintained across
+# media_coverage_cats in _includes/media-categories.html) and are dual-maintained across
 # THREE places: this seam's `category` options, those two lists in
-# _layouts/home.html, and the `{% case page.category %}` default-label map in
+# that include, and the `{% case page.category %}` default-label map in
 # _layouts/media.html. Each leg below guards one of the three; the last group
 # guards the actual invariant the owner asked for.
 KNOWN_MEDIA_CATEGORIES = [
@@ -1242,10 +1268,11 @@ end
 # literal `split: "|"` string — the same text-level technique this script
 # already uses elsewhere (ARTICLE_LABEL_RE, PDF_HREF_RE) to read templated
 # content that isn't itself a structured format.
-home_layout_src = read(File.join(ROOT, "_layouts", "home.html"))
+# The lists live in _includes/media-categories.html, which the home page and /writing/ both read.
+home_layout_src = read(File.join(ROOT, "_includes", "media-categories.html"))
 authored_cats_literal = home_layout_src && home_layout_src[/assign media_authored_cats = "([^"]*)" \| split: "\|"/, 1]
 coverage_cats_literal = home_layout_src && home_layout_src[/assign media_coverage_cats = "([^"]*)" \| split: "\|"/, 1]
-check(failures, "_layouts/home.html defines media_authored_cats and media_coverage_cats") do
+check(failures, "_includes/media-categories.html defines media_authored_cats and media_coverage_cats") do
   !authored_cats_literal.nil? && !coverage_cats_literal.nil?
 end
 authored_categories = authored_cats_literal.to_s.split("|")
@@ -1256,7 +1283,7 @@ seam_category_field = media_seam_fields["category"]
 seam_category_options = (seam_category_field && seam_category_field["options"]).to_a.sort
 check(
   failures,
-  "seam's category options == union of _layouts/home.html's two category lists -- " \
+  "seam's category options == union of _includes/media-categories.html's two category lists -- " \
   "seam has #{seam_category_options.inspect}, layout has #{layout_categories.inspect}"
 ) { seam_category_options == layout_categories }
 
@@ -1488,8 +1515,8 @@ if escape_home_html && (escape_home_html.include?('<section id="events"') ||
       next unless value.is_a?(String) && !value.strip.empty?
 
       expected = CGI.escapeHTML(value)
-      check(failures, "index.html prints _media/#{slug}.md #{field} escaped (expected #{expected.inspect})") do
-        escape_home_html.include?(expected)
+      check(failures, "writing/index.html prints _media/#{slug}.md #{field} escaped (expected #{expected.inspect})") do
+        writing_html.to_s.include?(expected)
       end
       check(failures, "media/#{slug}/index.html prints #{field} escaped (expected #{expected.inspect})") do
         !item_page.nil? && item_page.include?(expected)
@@ -1667,6 +1694,7 @@ suppressed_outlines.each { |selector| puts "       ^ #{selector}" }
 
 header_name = YAML.safe_load(read(File.join(ROOT, "_data", "header.yml")) || "")["name"].to_s
 a11y_pages = { "home page" => [File.join(SITE, "index.html"), true] }
+SECTION_PAGES.each_key { |dir| a11y_pages["/#{dir}/ page"] = [File.join(SITE, dir, "index.html"), false] }
 media_src.each do |src|
   a11y_pages["#{File.basename(src, '.md')} item page"] = [MediaRules.page_path(SITE, src, media_front_matter(src)), false]
 end
@@ -1680,6 +1708,159 @@ if a11y_open
   end
 else
   gate_hidden(failures, "the built-page landmark/skip-link/heading checks")
+end
+
+puts "== section pages (/work/, /career/, /built/, /writing/) follow coming-soon mode =="
+# The four pages expand four home sections, so they carry the bio and must be
+# hidden exactly like the home page while the site is coming soon: only the
+# coming-soon shell, noindex, no heading in the <head> or body, and no entry in
+# sitemap.xml (_layouts/section-page.html + _plugins/section_pages.rb). Once
+# live, each is in the sitemap with its /admin heading as its title and h1.
+settings_for_pages = YAML.safe_load(read(File.join(ROOT, "_data", "settings.yml")) || "") || {}
+pages_live = settings_for_pages["site_live"] == true
+header_name_for_pages = (YAML.safe_load(read(File.join(ROOT, "_data", "header.yml")) || "") || {})["name"].to_s
+sitemap_xml = read(File.join(SITE, "sitemap.xml")).to_s
+item_titles = lambda do |dir|
+  Dir[File.join(ROOT, dir, "*.md")].filter_map do |src|
+    fm = media_front_matter(src)
+    fm["title"].to_s if fm && fm["published"] != false && !fm["title"].to_s.strip.empty?
+  end
+end
+item_field = lambda do |dir, field|
+  Dir[File.join(ROOT, dir, "*.md")].filter_map do |src|
+    fm = media_front_matter(src)
+    fm[field].to_s if fm && fm["published"] != false && !fm[field].to_s.strip.empty?
+  end
+end
+bio_strings = %w[_expertise _experience _accomplishments _media].flat_map { |dir| item_titles.call(dir) }.uniq
+check(failures, "there are bio titles to look for on the section pages (#{bio_strings.size})") { bio_strings.size > 20 }
+SECTION_PAGES.each do |dir, anchor|
+  html = read(File.join(SITE, dir, "index.html"))
+  check(failures, "/#{dir}/ is built") { !html.nil? }
+  next unless html
+
+  heading = JodiSectionPages.heading(settings_for_pages, anchor)
+  check(failures, "/#{dir}/ has a heading in _data/settings.yml (section_pages.#{anchor}.heading or its section heading)") { !heading.empty? }
+  in_sitemap = sitemap_xml.include?("/#{dir}/</loc>")
+  body = html.sub(%r{\A.*?<body\b}m, "<body")
+  if pages_live
+    check(failures, "/#{dir}/ is in sitemap.xml once the site is live") { in_sitemap }
+    check(failures, "/#{dir}/ <title> starts with its heading #{heading.inspect}") do
+      # jekyll-seo-tag sets typographic apostrophes in the title.
+      html.match?(%r{<title>#{Regexp.escape(CGI.escapeHTML(heading.gsub("'", "\u2019")))} \| })
+    end
+    check(failures, "/#{dir}/ share title leads with her name") do
+      html.include?(%(<meta property="og:title" content="#{CGI.escapeHTML(header_name_for_pages)} | ))
+    end
+    check(failures, "/#{dir}/ has its heading as the page's h1") do
+      html.include?(%(<h1 class="page-title">#{CGI.escapeHTML(heading)}</h1>))
+    end
+    check(failures, "/#{dir}/ links home from her name and loads the color-set switcher") do
+      html.include?('<p class="site-name"><a href="/">') && html.include?('src="/assets/js/color-sets.js"')
+    end
+  else
+    check(failures, "/#{dir}/ is NOT in sitemap.xml while the site is coming soon") { !in_sitemap }
+    check(failures, "/#{dir}/ is noindex and serves only the site name as its title while coming soon") do
+      html.include?('<meta name="robots" content="noindex,nofollow">') &&
+        html.include?("<title>#{CGI.escapeHTML(settings_for_pages.dig("seo", "site_title").to_s)}</title>") &&
+        !html.include?('property="og:title"')
+    end
+    check(failures, "/#{dir}/ renders only the coming-soon shell (no <main>, no heading #{heading.inspect})") do
+      body.include?('class="is-gated"') && !body.include?("<main") &&
+        !body.include?(CGI.escapeHTML(heading))
+    end
+    leaked = bio_strings.select { |t| html.include?(CGI.escapeHTML(t)) }
+    check(failures, "/#{dir}/ leaks no bio title while coming soon (found #{leaked.first(3).inspect})") { leaked.empty? }
+  end
+end
+
+if pages_live
+  home_live = home_html.to_s
+  about_for_pages = YAML.safe_load(read(File.join(ROOT, "_data", "about.yml")) || "") || {}
+  intro_nav = home_live[%r{<nav class="intro-nav">.*?</nav>}m].to_s
+  about_for_pages["nav"].to_a.each do |entry|
+    anchor = entry.is_a?(Hash) ? entry["anchor"].to_s : ""
+    dir = SECTION_PAGES.key(anchor)
+    next if anchor == "events" && no_shown_events
+
+    target = dir ? "/#{dir}/" : "##{anchor}"
+    check(failures, "home intro nav #{entry["label"].to_s.inspect} links to #{target}") do
+      intro_nav.include?(%(href="#{target}"))
+    end
+  end
+  SECTION_PAGES.each do |dir, anchor|
+    label = settings_for_pages.dig("section_pages", anchor, "see_all_label").to_s
+    section = home_live[%r{<section id="#{anchor}".*?</section>}m].to_s
+    check(failures, "home #{anchor} section ends with its #{label.inspect} pill to /#{dir}/") do
+      !label.empty? && section.include?(%(<a class="see-all" href="/#{dir}/">#{CGI.escapeHTML(label)}<))
+    end
+  end
+
+  # Shortened on the home page, whole on its own page.
+  home_expertise = home_live[%r{<section id="expertise".*?</section>}m].to_s
+  home_experience = home_live[%r{<section id="experience".*?</section>}m].to_s
+  work_html = read(File.join(SITE, "work", "index.html")).to_s
+  career_html = read(File.join(SITE, "career", "index.html")).to_s
+  built_html = read(File.join(SITE, "built", "index.html")).to_s
+  { "_expertise" => [home_expertise, work_html, "/work/"], "_experience" => [home_experience, career_html, "/career/"] }.each do |dir, (home_part, page_html, page_name)|
+    item_titles.call(dir).each do |title|
+      check(failures, "home and #{page_name} both show #{dir} title #{title.inspect}") do
+        home_part.include?(CGI.escapeHTML(title)) && page_html.include?(CGI.escapeHTML(title))
+      end
+    end
+    item_field.call(dir, "description").each do |desc|
+      check(failures, "#{dir} description #{desc[0, 40].inspect}... is on #{page_name}, not on the home page") do
+        page_html.include?(CGI.escapeHTML(desc)) && !home_part.include?(CGI.escapeHTML(desc))
+      end
+    end
+  end
+  acc_all = item_titles.call("_accomplishments")
+  acc_count = settings_for_pages.dig("section_pages", "accomplishments", "home_count").to_i
+  home_acc = home_live[%r{<section id="accomplishments".*?</section>}m].to_s
+  check(failures, "home shows #{[acc_count, acc_all.size].min} of #{acc_all.size} accomplishments (section_pages.accomplishments.home_count)") do
+    acc_count.positive? && home_acc.scan("<li>").size == [acc_count, acc_all.size].min
+  end
+  acc_all.each do |title|
+    check(failures, "/built/ shows accomplishment #{title.inspect}") { built_html.include?(CGI.escapeHTML(title)) }
+  end
+  media_count = settings_for_pages.dig("section_pages", "media", "home_count").to_i
+  home_media = home_live[%r{<section id="media".*?</section>}m].to_s
+  media_src.group_by { |src| (media_front_matter(src) || {})["category"] }.each do |category, items|
+    shown = items.count { |src| MediaRules.row_rendered?(home_media, src, media_front_matter(src)) }
+    check(failures, "home shows the newest #{[media_count, items.size].min} of #{items.size} #{category} items (section_pages.media.home_count)") do
+      media_count.positive? && shown == [media_count, items.size].min
+    end
+  end
+  check(failures, "/writing/ shows every media item (#{media_src.size})") do
+    media_src.all? { |src| MediaRules.row_rendered?(writing_html.to_s, src, media_front_matter(src)) }
+  end
+  check(failures, "/writing/ has the category filter (hidden until scripted) and year groups") do
+    writing_html.to_s.include?('id="writing-filter"') && writing_html.to_s.match?(/<div class="writing-filter"[^>]* hidden>/) &&
+      writing_html.to_s.include?('<h2 class="writing-year-heading">')
+  end
+  check(failures, "home page loads the color-set switcher") { home_live.include?('src="/assets/js/color-sets.js"') }
+else
+  gate_hidden(failures, "the home nav / see-all / shortened-section checks")
+end
+
+puts "== color bands: every set meets WCAG AA; the switcher runs only on preview hosts =="
+dot_css_src = read(File.join(ROOT, "assets", "css", "dot.css")).to_s
+band_problems = A11yRules.band_contrast_problems(dot_css_src)
+check(failures, "every color set's band text reaches #{A11yRules::MIN_RATIO}:1 and every category dot #{A11yRules::MIN_GRAPHIC_RATIO}:1 on white") do
+  band_problems.empty?
+end
+band_problems.each { |problem| puts "       ^ #{problem}" }
+css_set_ids = A11yRules.band_color_sets(dot_css_src).keys.sort
+color_js = read(File.join(ROOT, "assets", "js", "color-sets.js")).to_s
+js_set_ids = color_js.scan(/\{ id: '([a-z]+)', label:/).flatten.sort
+check(failures, "the switcher's sets #{js_set_ids.inspect} are the stylesheet's #{css_set_ids.inspect}, four of them") do
+  js_set_ids == css_set_ids && css_set_ids.size == 4
+end
+# The first statement after the IIFE opens is the host gate: nothing runs on jodidaniel.com.
+gate_line = "if (!/^preview-[a-z0-9-]+\\.jodidaniel\\.com$/.test(host) && host !== 'localhost' && host !== '127.0.0.1') { return; }"
+check(failures, "assets/js/color-sets.js returns before doing anything unless the host is a preview or local one") do
+  body = color_js.sub(%r{\A/\*.*?\*/}m, "").strip
+  body.start_with?("(function () {\n    var host = window.location.hostname;\n    #{gate_line}")
 end
 
 puts "== headings: each media page's h1 is its item title; the home page keeps the site name =="

@@ -1,0 +1,25 @@
+{%- comment -%}
+  The career timeline: date, role and organization, plus the description when
+  `include.full`. The current role (its period says "present") has its dates marked.
+{%- endcomment -%}
+{%- assign hl = include.hl | default: 3 -%}
+{%- assign experience_sorted = site.experience | sort_by_weight -%}
+<div class="sec-body timeline{% unless include.full %} is-brief{% endunless %}">
+    {%- for x in experience_sorted -%}
+    {%- assign period_lc = x.period | downcase -%}
+    {%- assign is_current = false -%}
+    {%- if period_lc contains "present" -%}{%- assign is_current = true -%}{%- endif -%}
+    <div class="timeline-item">
+        <div class="period-col">
+            <div class="period{% if is_current %} is-current{% endif %}">{{ x.period | escape }}{% if is_current %}{% include pen-ring.html %}{% endif %}</div>
+        </div>
+        <div class="timeline-body">
+            <h{{ hl | plus: 0 }}>{{ x.title | escape }}</h{{ hl | plus: 0 }}>
+            <div class="org">{{ x.org | escape }}</div>
+            {%- if include.full and x.description and x.description != "" -%}
+            <p>{{ x.description | escape }}</p>
+            {%- endif -%}
+        </div>
+    </div>
+    {%- endfor -%}
+</div>

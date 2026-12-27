@@ -1,0 +1,12 @@
+{%- comment -%} Accomplishments, in /admin order: the first `include.limit` of them, or all with no limit. {%- endcomment -%}
+{%- assign hl = include.hl | default: 3 -%}
+{%- assign accomplishments_sorted = site.accomplishments | sort_by_weight -%}
+{%- assign acc_limit = include.limit | default: accomplishments_sorted.size | plus: 0 -%}
+<ol class="sec-body accomplishments-list">
+    {%- for a in accomplishments_sorted limit: acc_limit -%}
+    <li>
+        <h{{ hl | plus: 0 }}>{{ a.title | escape }}</h{{ hl | plus: 0 }}>
+        <p>{{ a.text | escape }}</p>
+    </li>
+    {%- endfor -%}
+</ol>
