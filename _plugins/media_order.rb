@@ -5,6 +5,7 @@
 #
 #   {% assign items = site.media | where: "category", cat | newest_first %}
 #   {{ item | media_when }}   the date as the page shows it
+#   {{ item | media_year }}   its group on /writing/: "Ongoing", a year, or ""
 #
 # The rule, in full:
 #   * anything "Ongoing" (`date_display`, such as the Data Advisor blog as a
@@ -89,6 +90,17 @@ module JodiMediaOrder
 
       day = JodiMediaOrder.date_of(data)
       day ? day.strftime("%B %Y") : ""
+    end
+
+    # The heading of the item's group on /writing/: the owner's own "Ongoing"
+    # text, else the year of `sort_date`, else "" (the page's undated label).
+    # Same ranks as `order`, so the groups come out in list order.
+    def media_year(item)
+      data = JodiMediaOrder.data_of(item)
+      return data["date_display"].to_s.strip if JodiMediaOrder.ongoing?(data)
+
+      day = JodiMediaOrder.date_of(data)
+      day ? day.year.to_s : ""
     end
   end
 end

@@ -67,6 +67,9 @@
       - { name: published, label: "Hidden", widget: hidden-switch, default: true, hint: "You do not need to touch this to publish. Turn it on only to keep an item off the site without deleting it." }
       - { name: title, label: "Label (bold lead-in)", widget: string }
       - { name: text,  label: "Text", widget: text }
+      # Which list the item is in: the What She Helped Build section and /built/,
+      # or the page of her other accomplishments (honors, boards, roles).
+      - { name: group, label: "Where It Shows", widget: select, default: "built", options: [{ label: "What She Helped Build (things she helped create)", value: "built" }, { label: "Other accomplishments page (honors, boards and roles)", value: "other" }], hint: "What She Helped Build is for things she helped create, such as rules, frameworks, programs and reports. Honors, rankings, boards, committees and other roles go on the other accomplishments page." }
       - { name: weight, label: "Position in the list", widget: position, label_field: title, hint: "Use the arrows to move this item up or down. The site lists the items in this order." }
 
   - name: media
@@ -332,6 +335,48 @@
               - { name: media_authored_heading,  label: "Written Work Label", widget: string, hint: "The small label above the first group in the writing, talks and press section, for the articles, briefs and testimony you wrote." }
               - { name: media_coverage_heading,  label: "Appearances Label", widget: string, hint: "The small label above the second group in the writing, talks and press section, for the talks, interviews and press about you." }
               - { name: education_heading,       label: "Education Heading", widget: string }
+          # The four sections that the home page shortens, each with a page of
+          # its own (/work/, /career/, /built/, /writing/: _layouts/section-page.html).
+          - name: section_pages
+            label: "Section Pages"
+            widget: object
+            hint: "The home page shows a short version of four sections, each ending with a button to that section's own page, which lists everything. These are the words on those buttons and pages, and how much the home page shows."
+            fields:
+              - name: expertise
+                label: "What Jodi Works On"
+                widget: object
+                fields:
+                  - { name: heading, label: "Page Heading", widget: string, required: false, hint: "The large heading on the page that lists every area with its description. It is also the page's name in the browser tab. Leave blank to use the Expertise Heading." }
+                  - { name: see_all_label, label: "Button Text", widget: string, hint: "The button under the list of areas on the home page, which opens the page." }
+              - name: experience
+                label: "Where She's Worked"
+                widget: object
+                fields:
+                  - { name: heading, label: "Page Heading", widget: string, required: false, hint: "The large heading on the page that lists every role with its description. It is also the page's name in the browser tab. Leave blank to use the Experience Heading." }
+                  - { name: see_all_label, label: "Button Text", widget: string, hint: "The button under the roles on the home page, which opens the page." }
+              - name: accomplishments
+                label: "What She Helped Build"
+                widget: object
+                fields:
+                  - { name: heading, label: "Page Heading", widget: string, required: false, hint: "The large heading on the page that lists every accomplishment. It is also the page's name in the browser tab. Leave blank to use the Accomplishments Heading." }
+                  - { name: see_all_label, label: "Button Text", widget: string, hint: "The button under the accomplishments on the home page, which opens the page." }
+                  - { name: home_count, label: "How Many on the Home Page", widget: number, value_type: int, min: 1, max: 20, default: 4, hint: "The home page shows this many, from the top of the Accomplishments list. The page shows them all." }
+              - name: recognition
+                label: "Other Accomplishments"
+                widget: object
+                fields:
+                  - { name: heading, label: "Page Heading", widget: string, hint: "The large heading on the page of her other accomplishments: honors, rankings, boards and roles. It is also the page's name in the browser tab." }
+                  - { name: see_all_label, label: "Button Text", widget: string, hint: "The button that opens that page, under What She Helped Build on the home page and on its own page." }
+              - name: media
+                label: "Writing, Talks & Press"
+                widget: object
+                fields:
+                  - { name: heading, label: "Page Heading", widget: string, required: false, hint: "The large heading on the page that lists every article, talk and press item, newest first. It is also the page's name in the browser tab. Leave blank to use the Writing, Talks & Press Heading." }
+                  - { name: see_all_label, label: "Button Text", widget: string, hint: "The button under the writing, talks and press on the home page, which opens the page." }
+                  - { name: home_count, label: "How Many per Kind on the Home Page", widget: number, value_type: int, min: 1, max: 10, default: 2, hint: "The home page shows this many of the newest items of each kind (articles, talks, press and so on). The page shows them all." }
+                  - { name: all_label, label: "Show-Everything Button", widget: string, hint: "On the page, the first of the buttons above the list: it shows every kind again after a visitor picks one." }
+                  - { name: filter_label, label: "Buttons Description", widget: string, required: false, hint: "Read aloud to people who use screen readers before the buttons above the list, for example \"Show only\"." }
+                  - { name: undated_label, label: "Heading for Items With No Date", widget: string, required: false, hint: "The page groups items under the year of their date. Items with no date come last, under this heading." }
           - name: share
             label: "Link Previews and Search Facts (not shown on the page)"
             widget: object

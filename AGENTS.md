@@ -43,9 +43,12 @@ health law and policy leader (partner and chair of the Healthcare and FDA Regula
 practice at Wilson Sonsini; previously partner and managing director at Crowell & Moring;
 founding policy director at ONC/HHS).
 
-It is a **single-page bio in coming-soon mode** built on Jekyll and the
+It is a **bio site in coming-soon mode** built on Jekyll and the
 [`cms-platform`](https://github.com/Adam-S-Daniel/cms-platform) theme/CI. The
-page is `index.html` (`layout: home` → site-local `_layouts/home.html`); its
+home page is `index.html` (`layout: home` → site-local `_layouts/home.html`), a
+short page of colored section bands; four of its sections have a page of their
+own that lists everything: `/work/`, `/career/`, `/built/` and `/writing/`, plus `/recognition/` for her other accomplishments
+(`layout: section-page`; "Section pages" in `docs/CONTENT-MODEL.md`). All the
 copy comes from per-section data + collections (see below), all editable via
 `/admin`. `mockup.html` is the **original copy mockup**: the bio copy on the
 live site started verbatim from it; it does not describe the look (the
@@ -64,6 +67,10 @@ and Public Sans, self-hosted (`assets/fonts/SOURCES.txt`). **The full home page
 (coming-soon mode off) uses "The Dot" look instead**: `assets/css/dot.css`, one
 family (Mona Sans), black-green ink on white and a single persimmon dot over
 the "i" in Jodi (the h1 keeps the real letter; `.ji-g` clips its tittle). The
+section pages use it too. Each section is a flat color band whose colors are
+the `--band-*` custom properties in `dot.css` (one block per color set; the
+build checks every set's contrast), and a preview-only switcher,
+`assets/js/color-sets.js`, tries the other sets. The
 coming-soon page, `media.html` and the 404 keep `jodidaniel.css`. Three things to
 know before changing the marked-up look:
 
@@ -126,7 +133,10 @@ boss signs off on the copy. The mode is a single boolean,
 
 `_layouts/home.html` assigns `live = settings.site_live` and wraps **every** bio
 section (about, events, expertise, experience, accomplishments, media,
-education, contact) in `{% if live %}`. When `site_live` is `false`, only the
+education, contact) in `{% if live %}`. The four section pages
+(`_layouts/section-page.html`) do the same, and `_plugins/section_pages.rb`
+keeps them out of `sitemap.xml` and gives them no title until the site is
+live; any new page that shows bio content must follow both. When `site_live` is `false`, only the
 coming-soon shell renders: the name (`_data/header.yml`), `coming_soon.tagline`, and
 `coming_soon.copyright` (all from `_data/settings.yml`). The full bio copy is
 present in the data/collections but is **not rendered** — so there is zero bio
@@ -249,8 +259,9 @@ platform script by hand: that is how the proxy stack got targeted.
 
 ## Quick orientation for a fresh session
 
-- Single-page bio in coming-soon mode. The switch is `_data/settings.yml` `site_live` (default
-  `false`); `_layouts/home.html` wraps bio sections in `{% if live %}`.
+- Bio site in coming-soon mode: a short home page plus `/work/`, `/career/`, `/built/`, `/writing/`.
+  The switch is `_data/settings.yml` `site_live` (default `false`); `_layouts/home.html` and
+  `_layouts/section-page.html` wrap bio content in `{% if live %}`.
 - Content lives in `_data/{header,about,contact,settings}.yml` (singletons) +
   the `_expertise/_experience/_accomplishments/_media/_education/_events`
   folder collections (ordered by `weight`, `output: false` — **except `media`**,
@@ -322,7 +333,7 @@ platform script by hand: that is how the proxy stack got targeted.
   `docs/CONTENT-MODEL.md`.
 - **The one standing exception is the media category list, and it lives in
   three places that must move together**: the `media_authored_cats` /
-  `media_coverage_cats` lists in `_layouts/home.html` (drive grouping, order,
+  `media_coverage_cats` lists in `_includes/media-categories.html`, read by the home page and `/writing/` (drive grouping, order,
   and the rendered `<h3>` label, and which of the two GROUPS — authored work
   vs. appearances/coverage, the owner's split of what she wrote from what was
   written about her — a category renders under), the `{% case page.category

@@ -1,0 +1,64 @@
+{%- comment -%}
+  /writing/: every Writing, Talks & Press item in one column, "Ongoing" first,
+  then newest first, grouped under the year of its date (media_year in
+  _plugins/media_order.rb), undated last under section_pages.media.undated_label.
+  Each row carries a dot in its category's color (`cat-1` .. `cat-5`, the
+  category's place in media-categories.html). The filter buttons are `hidden`
+  until the script below runs, so without script the page is simply the list.
+{%- endcomment -%}
+{%- include media-categories.html -%}
+{%- assign sp_media = settings.section_pages.media -%}
+{%- assign writing_items = site.media | where_exp: "item", "item.test_fixture != true and item.feed_exclude != true" | newest_first -%}
+{%- if writing_items and writing_items != empty -%}
+<div class="writing-filter" id="writing-filter" role="group"{% if sp_media.filter_label and sp_media.filter_label != "" %} aria-label="{{ sp_media.filter_label | escape }}"{% endif %} hidden>
+    <button type="button" class="wf-btn" data-filter="" aria-pressed="true">{{ sp_media.all_label | default: "All" | escape }}</button>
+    {%- for cat in media_all_cats -%}
+    {%- assign cat_items = writing_items | where: "category", cat -%}
+    {%- if cat_items.size > 0 -%}
+    <button type="button" class="wf-btn cat-{{ forloop.index | escape }}" data-filter="{{ forloop.index | escape }}" aria-pressed="false"><span class="cat-dot" aria-hidden="true"></span>{{ cat | escape }}</button>
+    {%- endif -%}
+    {%- endfor -%}
+</div>
+<div class="writing-list" id="writing-list">
+    {%- assign writing_group = nil -%}
+    {%- for item in writing_items -%}
+    {%- assign item_group = item | media_year -%}
+    {%- if forloop.first or item_group != writing_group -%}
+    {%- unless forloop.first -%}</ul></section>{%- endunless -%}
+    {%- assign writing_group = item_group -%}
+    {%- assign group_label = item_group -%}
+    {%- if group_label == "" -%}{%- assign group_label = sp_media.undated_label | default: "" -%}{%- endif -%}
+    <section class="writing-year">
+    {%- if group_label != "" -%}<h2 class="writing-year-heading">{{ group_label | escape }}</h2>{%- endif -%}
+    <ul class="media-list writing-items">
+    {%- endif -%}
+    {%- assign item_cat = 0 -%}
+    {%- for cat in media_all_cats -%}{%- if cat == item.category -%}{%- assign item_cat = forloop.index -%}{%- endif -%}{%- endfor -%}
+    {%- include media-row.html item=item cat=item_cat -%}
+    {%- if forloop.last -%}</ul></section>{%- endif -%}
+    {%- endfor -%}
+</div>
+<script>
+(function () {
+    {%- comment -%}
+      The category filter: one button pressed at a time ("All" shows every
+      row). A year with no row left showing is hidden with its heading.
+    {%- endcomment -%}
+    var bar = document.getElementById('writing-filter');
+    var list = document.getElementById('writing-list');
+    if (!bar || !list) { return; }
+    var buttons = Array.prototype.slice.call(bar.querySelectorAll('button[data-filter]'));
+    var rows = Array.prototype.slice.call(list.querySelectorAll('li[data-cat]'));
+    var years = Array.prototype.slice.call(list.querySelectorAll('.writing-year'));
+    function show(key) {
+        buttons.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-filter') === key ? 'true' : 'false'); });
+        rows.forEach(function (r) { r.hidden = key !== '' && r.getAttribute('data-cat') !== key; });
+        years.forEach(function (y) { y.hidden = !y.querySelector('li[data-cat]:not([hidden])'); });
+    }
+    buttons.forEach(function (b) {
+        b.addEventListener('click', function () { show(b.getAttribute('data-filter')); });
+    });
+    bar.hidden = false;
+})();
+</script>
+{%- endif -%}

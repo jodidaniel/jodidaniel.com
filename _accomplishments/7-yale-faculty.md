@@ -1,6 +1,7 @@
 ---
-title: "Teaching at Yale"
-text: "Adjunct assistant professor at Yale School of Medicine, teaching the next generation of health leaders"
+title: "Yale School of Medicine"
+text: "Adjunct assistant professor"
 published: true
 weight: 7
+group: other
 ---

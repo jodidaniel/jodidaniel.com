@@ -173,8 +173,13 @@
             </div>
             {%- endif -%}
 
+            {%- comment -%} Back to this item's row on /writing/ (the full list), or on the home page if that page is gone. {%- endcomment -%}
+            {%- include section-page-url.html anchor="media" -%}
+            {%- assign back_base = section_page_url | default: "" -%}
+            {%- if back_base == "" -%}{%- assign back_base = '/' | relative_url -%}{%- endif -%}
+            {%- assign back_label = settings.section_pages.media.heading | default: settings.section_headings.media_heading | default: "Media" -%}
             <p class="media-detail__back">
-                <a href="{{ '/#media-' | append: page.slug | relative_url | escape }}"><span class="back-label">{{ settings.section_headings.media_heading | default: "Media" | escape }}</span></a>
+                <a href="{{ back_base | append: '#media-' | append: page.slug | escape }}"><span class="back-label">{{ back_label | escape }}</span></a>
             </p>
         </article>
         </main>
