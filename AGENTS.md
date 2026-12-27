@@ -47,7 +47,7 @@ It is a **bio site in coming-soon mode** built on Jekyll and the
 [`cms-platform`](https://github.com/Adam-S-Daniel/cms-platform) theme/CI. The
 home page is `index.html` (`layout: home` → site-local `_layouts/home.html`), a
 short page of colored section bands; four of its sections have a page of their
-own that lists everything: `/work/`, `/career/`, `/built/` and `/writing/`
+own that lists everything: `/work/`, `/career/`, `/built/` and `/writing/`, plus `/recognition/` for her other accomplishments
 (`layout: section-page`; "Section pages" in `docs/CONTENT-MODEL.md`). All the
 copy comes from per-section data + collections (see below), all editable via
 `/admin`. `mockup.html` is the **original copy mockup**: the bio copy on the

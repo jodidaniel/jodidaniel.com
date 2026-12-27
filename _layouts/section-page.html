@@ -1,5 +1,5 @@
 {%- comment -%}
-  A section's own page: /work/, /career/, /built/ and /writing/ (root files
+  A section's own page: /work/, /career/, /built/, /recognition/ and /writing/ (root files
   with `section_anchor:` naming the home section they expand). `site_live`
   gates it exactly like home.html: while false only the coming-soon shell
   renders, with no heading or title in the <head>, noindex, and
@@ -49,7 +49,7 @@
 
         {%- if live -%}
         {%- comment -%} A slim header in the section's own color: her name (home) and the page's heading. {%- endcomment -%}
-        <header class="page-band band band-{{ anchor | escape }}">
+        <header class="page-band band band-{{ page.band | default: anchor | escape }}">
             <div class="wrap">
                 <p class="site-name"><a href="{{ '/' | relative_url }}">{% include name-mark.html %}</a></p>
                 {%- if page.title and page.title != "" -%}
@@ -62,7 +62,8 @@
             {%- case anchor -%}
             {%- when "expertise" -%}{%- include expertise-list.html full=true hl=2 -%}
             {%- when "experience" -%}{%- include experience-list.html full=true hl=2 -%}
-            {%- when "accomplishments" -%}{%- include accomplishments-list.html hl=2 -%}
+            {%- when "accomplishments" -%}{%- include accomplishments-list.html hl=2 -%}{%- include see-all.html anchor="recognition" -%}
+            {%- when "recognition" -%}{%- include accomplishments-list.html hl=2 group="other" -%}{%- include see-all.html anchor="accomplishments" -%}
             {%- when "media" -%}{%- include writing-list.html -%}
             {%- endcase -%}
             </div>

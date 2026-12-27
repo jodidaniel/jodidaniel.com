@@ -67,6 +67,9 @@
       - { name: published, label: "Hidden", widget: hidden-switch, default: true, hint: "You do not need to touch this to publish. Turn it on only to keep an item off the site without deleting it." }
       - { name: title, label: "Label (bold lead-in)", widget: string }
       - { name: text,  label: "Text", widget: text }
+      # Which list the item is in: the What She Helped Build section and /built/,
+      # or the page of her other accomplishments (honors, boards, roles).
+      - { name: group, label: "Where It Shows", widget: select, default: "built", options: [{ label: "What She Helped Build (things she helped create)", value: "built" }, { label: "Other accomplishments page (honors, boards and roles)", value: "other" }], hint: "What She Helped Build is for things she helped create, such as rules, frameworks, programs and reports. Honors, rankings, boards, committees and other roles go on the other accomplishments page." }
       - { name: weight, label: "Position in the list", widget: position, label_field: title, hint: "Use the arrows to move this item up or down. The site lists the items in this order." }
 
   - name: media
@@ -358,6 +361,12 @@
                   - { name: heading, label: "Page Heading", widget: string, required: false, hint: "The large heading on the page that lists every accomplishment. It is also the page's name in the browser tab. Leave blank to use the Accomplishments Heading." }
                   - { name: see_all_label, label: "Button Text", widget: string, hint: "The button under the accomplishments on the home page, which opens the page." }
                   - { name: home_count, label: "How Many on the Home Page", widget: number, value_type: int, min: 1, max: 20, default: 4, hint: "The home page shows this many, from the top of the Accomplishments list. The page shows them all." }
+              - name: recognition
+                label: "Other Accomplishments"
+                widget: object
+                fields:
+                  - { name: heading, label: "Page Heading", widget: string, hint: "The large heading on the page of her other accomplishments: honors, rankings, boards and roles. It is also the page's name in the browser tab." }
+                  - { name: see_all_label, label: "Button Text", widget: string, hint: "The button that opens that page, under What She Helped Build on the home page and on its own page." }
               - name: media
                 label: "Writing, Talks & Press"
                 widget: object

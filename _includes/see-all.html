@@ -1,10 +1,21 @@
 {%- comment -%}
-  The pill at the end of a shortened home section, linking to the section's
-  own page. Its words are _data/settings.yml `section_pages.<anchor>.see_all_label`;
-  with no page or no words, nothing renders. Params: `anchor`.
+  The pill at the end of a shortened section, linking to the section's own
+  page. Its words are _data/settings.yml `section_pages.<anchor>.see_all_label`;
+  with no page or no words, nothing renders. Params: `anchor`, and `also`, a
+  second section page whose pill sits beside it.
 {%- endcomment -%}
-{%- include section-page-url.html anchor=include.anchor -%}
-{%- assign see_all_label = settings.section_pages[include.anchor].see_all_label | default: "" | strip -%}
+{%- assign see_all_links = "" -%}
+{%- assign see_all_anchors = include.anchor | append: "," | append: include.also | split: "," -%}
+{%- capture see_all_links -%}
+{%- for see_all_anchor in see_all_anchors -%}
+{%- if see_all_anchor == "" -%}{%- continue -%}{%- endif -%}
+{%- include section-page-url.html anchor=see_all_anchor -%}
+{%- assign see_all_label = settings.section_pages[see_all_anchor].see_all_label | default: "" | strip -%}
 {%- if section_page_url != "" and see_all_label != "" -%}
-<p class="see-all-row"><a class="see-all" href="{{ section_page_url | escape }}">{{ see_all_label | escape }}<span class="see-all-arrow" aria-hidden="true"></span></a></p>
+<a class="see-all" href="{{ section_page_url | escape }}">{{ see_all_label | escape }}<span class="see-all-arrow" aria-hidden="true"></span></a>
+{%- endif -%}
+{%- endfor -%}
+{%- endcapture -%}
+{%- if see_all_links != "" -%}
+<p class="see-all-row">{{ see_all_links }}</p>
 {%- endif -%}

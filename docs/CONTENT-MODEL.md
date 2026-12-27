@@ -146,14 +146,16 @@ disposable build with coming-soon mode forced off, where a skip is a failure.
 ### Section pages: `/work/`, `/career/`, `/built/`, `/writing/`
 
 The full home page is short: four sections show a summary and end with a pill
-button to a page of their own that lists everything. No new kind of content —
+button to a page of their own that lists everything, and her other
+accomplishments (honors, boards, roles) have a fifth page, `/recognition/`. No new kind of content —
 each page reads the same collection as its home section.
 
 | Page | Home section (`section_anchor`) | Home page shows | The page shows |
 |---|---|---|---|
 | `/work/` (`work.html`) | `expertise` | titles only | every area with its description |
 | `/career/` (`career.html`) | `experience` | period, role, organization | the timeline with descriptions |
-| `/built/` (`built.html`) | `accomplishments` | the first `home_count` (default 4) | all |
+| `/built/` (`built.html`) | `accomplishments` | the first `home_count` (default 4) of the `group: built` items | every `group: built` item |
+| `/recognition/` (`recognition.html`) | none (`section_anchor: recognition`, `band: accomplishments`) | nothing; a second pill under What She Helped Build links here | every `group: other` item: honors, rankings, boards, roles |
 | `/writing/` (`writing.html`) | `media` | the newest `home_count` per category (default 2) | every item, one column, newest first, grouped by year, a dot in its category's color, category filter buttons |
 
 - **Copy**: `_data/settings.yml` `section_pages.<anchor>` — `heading` (the page's
@@ -209,7 +211,7 @@ ordered by `start_date`, not `weight`" below.
 |------------|-----------|-----------------|
 | `expertise`       | `_expertise/`       | `published` ("Hidden", first), `title`, `description`, `weight` |
 | `experience`      | `_experience/`      | `published` ("Hidden", first), `title`, `org`, `period`, `description`, `weight` |
-| `accomplishments` | `_accomplishments/` | `published` ("Hidden", first), `title`, `text`, `weight` |
+| `accomplishments` | `_accomplishments/` | `published` ("Hidden", first), `title`, `text`, `group` ("Where It Shows": `built`, things she helped create, shown under What She Helped Build and on `/built/`; `other`, everything else, on `/recognition/` only; no value counts as `built`), `weight` |
 | `media`           | `_media/`           | `published` ("Hidden", first), `category`, `title`, `sort_date` ("Date", optional), `date_display` ("Show the date as", optional), `source`, `article_url` (optional; blank renders the row as plain text), `link_label` (optional), `pdf_archive_file` (optional), `pdf_public` ("Let visitors download this PDF", default `false`), `pdf_label` (optional) |
 | `education`       | `_education/`       | `published` ("Hidden", first), `degree`, `field`, `school`, `weight` |
 | `events`          | `_events/`          | `published` ("Hidden", first), `title`, `org`, `start_date`, `end_date` (optional), `date_display`, `location`, `session` (optional), `event_url` (optional) |

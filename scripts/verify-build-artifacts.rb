@@ -1124,7 +1124,9 @@ css_sources = %w[jodidaniel.css dot.css].to_h do |name|
   [name, code]
 end
 SECTION_PAGES = { "work" => "expertise", "career" => "experience", "built" => "accomplishments", "writing" => "media" }.freeze
-section_page_files = SECTION_PAGES.keys.map { |dir| "#{dir}/index.html" }
+# Pages that expand no home section of their own: her other accomplishments.
+ALL_SECTION_PAGES = SECTION_PAGES.merge("recognition" => "recognition").freeze
+section_page_files = ALL_SECTION_PAGES.keys.map { |dir| "#{dir}/index.html" }
 inline_pages = ["index.html", "404.html"] + section_page_files + Dir.glob(File.join(SITE, "media", "*", "index.html")).sort.map { |f| f.delete_prefix("#{SITE}/") }
 check(failures, "the build has the home page, the 404 and at least one media page to check (#{inline_pages.size} pages)") do
   inline_pages.size >= 3
@@ -1694,7 +1696,7 @@ suppressed_outlines.each { |selector| puts "       ^ #{selector}" }
 
 header_name = YAML.safe_load(read(File.join(ROOT, "_data", "header.yml")) || "")["name"].to_s
 a11y_pages = { "home page" => [File.join(SITE, "index.html"), true] }
-SECTION_PAGES.each_key { |dir| a11y_pages["/#{dir}/ page"] = [File.join(SITE, dir, "index.html"), false] }
+ALL_SECTION_PAGES.each_key { |dir| a11y_pages["/#{dir}/ page"] = [File.join(SITE, dir, "index.html"), false] }
 media_src.each do |src|
   a11y_pages["#{File.basename(src, '.md')} item page"] = [MediaRules.page_path(SITE, src, media_front_matter(src)), false]
 end
@@ -1734,7 +1736,7 @@ item_field = lambda do |dir, field|
 end
 bio_strings = %w[_expertise _experience _accomplishments _media].flat_map { |dir| item_titles.call(dir) }.uniq
 check(failures, "there are bio titles to look for on the section pages (#{bio_strings.size})") { bio_strings.size > 20 }
-SECTION_PAGES.each do |dir, anchor|
+ALL_SECTION_PAGES.each do |dir, anchor|
   html = read(File.join(SITE, dir, "index.html"))
   check(failures, "/#{dir}/ is built") { !html.nil? }
   next unless html
@@ -1772,6 +1774,19 @@ SECTION_PAGES.each do |dir, anchor|
     leaked = bio_strings.select { |t| html.include?(CGI.escapeHTML(t)) }
     check(failures, "/#{dir}/ leaks no bio title while coming soon (found #{leaked.first(3).inspect})") { leaked.empty? }
   end
+end
+
+Dir[File.join(ROOT, "_accomplishments", "*.md")].sort.each do |src|
+  group = (media_front_matter(src) || {})["group"]
+  check(failures, "#{File.basename(src)} says where it shows (group: built or other, found #{group.inspect})") do
+    %w[built other].include?(group)
+  end
+end
+acc_seam = seam_yaml.is_a?(Array) ? seam_yaml.find { |c| c.is_a?(Hash) && c["name"] == "accomplishments" } : nil
+acc_group_field = (acc_seam && acc_seam["fields"]).to_a.find { |f| f.is_a?(Hash) && f["name"] == "group" }
+check(failures, "admin seam's accomplishments offer the Where It Shows select (built / other)") do
+  acc_group_field && acc_group_field["widget"] == "select" &&
+    acc_group_field["options"].to_a.map { |o| o.is_a?(Hash) ? o["value"] : o }.sort == %w[built other]
 end
 
 if pages_live
@@ -1814,14 +1829,37 @@ if pages_live
       end
     end
   end
-  acc_all = item_titles.call("_accomplishments")
+  # What She Helped Build lists the items she helped create (`group: built`);
+  # the rest (`group: other`: honors, boards, roles) are only on /recognition/.
+  recognition_html = read(File.join(SITE, "recognition", "index.html")).to_s
+  acc_shown = Dir[File.join(ROOT, "_accomplishments", "*.md")].sort.filter_map do |src|
+    fm = media_front_matter(src)
+    fm if fm && fm["published"] != false
+  end
+  acc_built = acc_shown.reject { |fm| fm["group"] == "other" }.map { |fm| fm["title"].to_s }
+  acc_other = acc_shown.select { |fm| fm["group"] == "other" }.map { |fm| fm["title"].to_s }
   acc_count = settings_for_pages.dig("section_pages", "accomplishments", "home_count").to_i
   home_acc = home_live[%r{<section id="accomplishments".*?</section>}m].to_s
-  check(failures, "home shows #{[acc_count, acc_all.size].min} of #{acc_all.size} accomplishments (section_pages.accomplishments.home_count)") do
-    acc_count.positive? && home_acc.scan("<li>").size == [acc_count, acc_all.size].min
+  check(failures, "home shows #{[acc_count, acc_built.size].min} of #{acc_built.size} helped-build accomplishments (section_pages.accomplishments.home_count)") do
+    acc_count.positive? && home_acc.scan("<li>").size == [acc_count, acc_built.size].min
   end
-  acc_all.each do |title|
-    check(failures, "/built/ shows accomplishment #{title.inspect}") { built_html.include?(CGI.escapeHTML(title)) }
+  check(failures, "there are accomplishments in both groups (#{acc_built.size} built, #{acc_other.size} other)") do
+    !acc_built.empty? && !acc_other.empty?
+  end
+  acc_built.each do |title|
+    check(failures, "/built/ shows helped-build #{title.inspect}, and /recognition/ does not") do
+      built_html.include?(CGI.escapeHTML(title)) && !recognition_html.include?(CGI.escapeHTML(title))
+    end
+  end
+  acc_other.each do |title|
+    check(failures, "/recognition/ shows #{title.inspect}, and neither the home page nor /built/ does") do
+      recognition_html.include?(CGI.escapeHTML(title)) && !built_html.include?(CGI.escapeHTML(title)) &&
+        !home_live.include?(CGI.escapeHTML(title))
+    end
+  end
+  check(failures, "home What She Helped Build, and /built/, link to /recognition/; /recognition/ links back to /built/") do
+    home_acc.include?('<a class="see-all" href="/recognition/">') && built_html.include?('<a class="see-all" href="/recognition/">') &&
+      recognition_html.include?('<a class="see-all" href="/built/">')
   end
   media_count = settings_for_pages.dig("section_pages", "media", "home_count").to_i
   home_media = home_live[%r{<section id="media".*?</section>}m].to_s

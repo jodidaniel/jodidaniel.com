@@ -216,10 +216,10 @@ html[data-colors=quiet]{
 .sec{padding:4.5rem 0}
 
 /* shortened home sections and their "see all" pill */
-.see-all-row{margin-top:2.5rem}
+.see-all-row{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2.5rem}
 .see-all{display:inline-flex;align-items:center;gap:.65rem;padding:.7rem 1.3rem;border:2px solid currentColor;border-radius:99px;font-weight:700;font-size:.98rem;line-height:1.2;text-decoration:none;transition:background .2s,color .2s}
 .see-all-arrow{width:.5em;height:.5em;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg);margin-left:-.1em}
-.see-all:hover,.see-all:focus-visible{background:var(--fg);color:var(--bg)}
+.see-all:hover,.see-all:focus-visible{background:var(--fg,var(--ink));color:var(--bg,#fff)}
 .expertise-grid.is-brief{gap:0 3rem}
 .expertise-grid.is-brief .expertise-card{border-top:1px solid color-mix(in srgb,currentColor 35%,transparent);padding:.9rem 0 1rem}
 .timeline.is-brief .timeline-item{padding:.85rem 0;border-top:1px solid color-mix(in srgb,currentColor 18%,transparent)}

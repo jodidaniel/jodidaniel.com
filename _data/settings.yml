@@ -33,6 +33,9 @@ section_pages:
     heading: What She Helped Build
     see_all_label: Everything she helped build
     home_count: 4
+  recognition:
+    heading: Honors, Boards & Service
+    see_all_label: Honors, boards & service
   media:
     heading: Writing, Talks & Press
     see_all_label: All writing, talks & press

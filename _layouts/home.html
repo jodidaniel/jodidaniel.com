@@ -241,7 +241,8 @@
             {%- comment -%} The first few, in /admin order; the rest are on /built/. {%- endcomment -%}
             {%- assign acc_home = settings.section_pages.accomplishments.home_count | default: 4 | plus: 0 -%}
             {%- include accomplishments-list.html limit=acc_home -%}
-            {%- include see-all.html anchor="accomplishments" -%}
+            {%- comment -%} Two pills: the rest of what she helped build, and her other accomplishments. {%- endcomment -%}
+            {%- include see-all.html anchor="accomplishments" also="recognition" -%}
             </div>
             </div>
         </section>
