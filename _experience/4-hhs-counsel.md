@@ -1,4 +1,5 @@
 ---
+published: true
 title: "Senior Counsel for Health IT"
 org: "Office of the General Counsel, HHS"
 period: "2000–2005"

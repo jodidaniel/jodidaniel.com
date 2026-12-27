@@ -25,18 +25,27 @@ cms:
   repository: jodidaniel/jodidaniel.com
   # oauth-proxy stack `jodidaniel-com-oauth-proxy` (us-east-1) ApiUrl output.
   # The rendered Decap config uses this as backend.base_url + auth_endpoint
-  # prod/auth; the GitHub OAuth App callback is <base>/prod/callback.
+  # prod/auth; the sign-in GitHub App's callback is <base>/prod/callback.
   oauth_base_url: "https://zkrofo300b.execute-api.us-east-1.amazonaws.com"
   # Single-page bio: hide the platform's generic blog collections
   # (posts/tags/projects/pages/e2e) from /admin so Jodi sees only her own
   # section editors. `base_collections` is a KEEP-LIST; [] hides them all.
   # (Honored by cms-platform-theme >= v0.1.7.)
   base_collections: []
-  # The origin the editor is served from once the admin host exists
-  # (cms-platform#517; runbook in cms-platform docs/ADMIN-AUTH-SECURITY.md).
-  # Inert while /admin is still served from the apex: the admin scripts act on
-  # it only when the page's own origin equals it.
+  # The origin the editor is served from: admin.jodidaniel.com since
+  # 2026-11-18 (cms-platform#517; runbook in cms-platform
+  # docs/ADMIN-AUTH-SECURITY.md). The admin scripts act on it only when the
+  # page's own origin equals it.
   admin_origin: https://admin.jodidaniel.com
+  # Visitor analytics at /admin/analytics/ (cms-platform docs/SITE-ANALYTICS.md):
+  # the page and its link appear only with this set; data comes from the
+  # analytics-api stack and the daily analytics-rollup workflow.
+  analytics:
+    api_url: https://analytics-api.jodidaniel.com
+    modules:
+      log_archive: scrambled-ips
+      report: goaccess
+      trends: athena
   # Coming-soon mode, declared for /admin (cms-platform >= v0.1.95).
   #
   # This site ships coming-soon behind `site_live` in _data/settings.yml, and
@@ -71,13 +80,27 @@ cms:
     category: "Talks & Panels"
     link_label: "About the event"
     timezone: America/New_York
+  # Private PDF copy of each new media item (cms-platform >= v0.1.203,
+  # docs/MEDIA-ARCHIVE.md "Automatic capture"). The daily
+  # publish-scheduled-posts run saves a copy of each _media item's
+  # article_url that has no pdf_archive_file yet into the private archive
+  # bucket, then opens one auto-merging cms/ PR that fills the file name in
+  # with pdf_public: false. It also needs the MEDIA_ARCHIVE_CAPTURE_ROLE_ARN
+  # repo secret (the bootstrap stack's MediaArchiveCaptureRoleArn output).
+  pdf_archive:
+    bucket: jodidaniel-com-media-archive
+    timezone: America/New_York
+    # Event pages are reused for next year's event: their copies must name
+    # Jodi, unless they are archive captures from on or before the event.
+    name_required_categories: ["Talks & Panels"]
 
 collections:
   projects: { output: false, permalink: /projects/:slug/ }
   tags: { output: true, permalink: /tags/:slug/ }
   e2e: { output: true, permalink: /e2e/:slug/ }
   # Per-section data collections for the bio home page. output:false → these are
-  # editable content (one file per item, ordered by `weight`) read by
+  # editable content (one file per item, ordered by `weight`, except `media` by
+  # date and `events` by `start_date`) read by
   # _layouts/home.html as site.expertise / site.experience / etc., NOT published
   # as standalone pages. Decap edits them via the folder collections in
   # admin/collections.site.yml.
@@ -123,7 +146,8 @@ plugins:
 #   - singletons → _data/header.yml, _data/about.yml, _data/contact.yml,
 #     _data/settings.yml (the latter holds site_live, the coming-soon mode switch, + coming-soon copy)
 #   - repeating sections → the expertise/experience/accomplishments/media/
-#     education collections above (one file per item, ordered by `weight`)
+#     education collections above (one file per item; ordered by `weight`, except
+#     media by date)
 # admin/collections.site.yml splices the matching Decap file+folder collections
 # into the base config at the `# __SITE_COLLECTIONS__` marker; cms.base_collections
 # (above) hides the generic base collections so /admin shows only these.
@@ -158,8 +182,7 @@ exclude:
   - CLAUDE.md
   - README.md
   - "*.env"
-  # The single-page mockup is kept in the repo as the design reference for the
-  # home layout + jodidaniel.css, but it is NOT a page Jekyll should publish.
+  # The single-page mockup is kept in the repo as the original copy mockup, but it is NOT a page Jekyll should publish.
   - mockup.html
   # The e2e lane checks the platform out into .cms-platform/ and (for the
   # local lane) PLACES the harness at <site>/e2e. Neither is site content;

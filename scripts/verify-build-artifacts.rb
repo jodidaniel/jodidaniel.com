@@ -45,6 +45,7 @@ require_relative "person_rules"
 require_relative "a11y_rules"
 require_relative "../_plugins/weight_order"
 require_relative "source_copy_rules"
+require_relative "../_plugins/section_pages"
 # After a11y_rules, which may put the bundle on the load path: a `require "json"` before it
 # activates the default json gem, and `bundler/setup` then dies on the Gemfile.lock pin.
 require "json"
@@ -205,6 +206,18 @@ unless OPEN_PASS
   puts "== unit tests: scripts/test-media-order.rb =="
   media_order_passed = system(RbConfig.ruby, File.join(__dir__, "test-media-order.rb"))
   check(failures, "scripts/test-media-order.rb passes (output above)") { media_order_passed == true }
+
+  puts "== unit tests: scripts/test-section-pages.rb =="
+  $stdout.flush
+  # /work/, /career/, /built/ and /writing/ follow coming-soon mode (_plugins/section_pages.rb).
+  section_pages_passed = system(RbConfig.ruby, File.join(__dir__, "test-section-pages.rb"))
+  check(failures, "scripts/test-section-pages.rb passes (output above)") { section_pages_passed == true }
+
+  puts "== unit tests: scripts/test-event-dates.rb =="
+  $stdout.flush
+  # Upcoming Events dates sort the same whether Decap saved them quoted or not.
+  event_dates_passed = system(RbConfig.ruby, File.join(__dir__, "test-event-dates.rb"))
+  check(failures, "scripts/test-event-dates.rb passes (output above)") { event_dates_passed == true }
 
   puts "== unit tests: scripts/test-photo-shape.rb =="
   $stdout.flush
@@ -428,14 +441,30 @@ puts "== media items resolve (no 404) =="
 # `output: false` that address was never written and all 15 links 404'd
 # (proven on preview-pr176 before the fix). The outbound article link now
 # lives in `article_url`, and each item renders a real page.
-# Drafts (`published: false`, the "Show on site" switch in /admin) are dropped
+# Drafts (`published: false`, the Hidden switch on in /admin) are dropped
 # from `site.media` by Jekyll, so every built-output check below runs over the
 # published entries only. The drafts get their own block right after: their
 # source rules still hold, and they must NOT reach the built site.
 media_src_all = Dir[File.join(ROOT, "_media", "*.md")].sort
 media_drafts = media_src_all.select { |src| media_front_matter(src)&.fetch("published", true) == false }
-media_src = media_src_all - media_drafts
+# The platform's publish test puts a throw-away item here for a few minutes
+# (cms-platform#1367). The site must build with it and list it nowhere, so the
+# checks over real entries leave it out.
+media_tests = (media_src_all - media_drafts).select { |src| MediaRules.publish_test_item?(src, media_front_matter(src)) }
+media_src = media_src_all - media_drafts - media_tests
 check(failures, "_media/ has entries to check") { !media_src.empty? }
+
+media_tests.each do |src|
+  slug = File.basename(src, ".md")
+  check(failures, "publish test item _media/#{slug}.md is not on the home page") do
+    home = read(File.join(SITE, "index.html")).to_s
+    !home.empty? && MediaRules.row_index(home, src, media_front_matter(src)).nil? && !home.include?(slug)
+  end
+  check(failures, "publish test item _media/#{slug}.md is not on /writing/") do
+    writing = read(File.join(SITE, "writing", "index.html")).to_s
+    !writing.empty? && MediaRules.row_index(writing, src, media_front_matter(src)).nil? && !writing.include?(slug)
+  end
+end
 
 media_drafts.each do |src|
   slug = File.basename(src, ".md")
@@ -702,44 +731,56 @@ end
 # A hidden media item is found by its row id, not its title: two of her talks can
 # share a title, and showing one must not read as the hidden other one leaking.
 home_for_drafts = read(File.join(SITE, "index.html")).to_s
+# /writing/ lists every item, so a draft would show there first.
+writing_for_drafts = read(File.join(SITE, "writing", "index.html")).to_s
 media_drafts.each do |src|
   fm = media_front_matter(src) || {}
   check(failures, "home page does not show the draft _media/#{File.basename(src)}") do
     !MediaRules.row_rendered?(home_for_drafts, src, fm)
+  end
+  check(failures, "/writing/ does not show the draft _media/#{File.basename(src)}") do
+    !MediaRules.row_rendered?(writing_for_drafts, src, fm)
   end
 end
 draft_titles = Dir[File.join(ROOT, "_accomplishments", "*.md")].filter_map do |src|
   fm = media_front_matter(src)
   fm["title"].to_s if fm && fm["published"] == false
 end
+built_for_drafts = read(File.join(SITE, "built", "index.html")).to_s
 draft_titles.reject(&:empty?).each do |title|
   check(failures, "home page does not show the draft #{title.inspect}") do
     !MediaRules.title_rendered?(home_for_drafts, title)
   end
+  check(failures, "/built/ does not show the draft #{title.inspect}") do
+    !MediaRules.title_rendered?(built_for_drafts, title)
+  end
 end
 
-# Every media link the home page actually renders must resolve to a built file.
-# Vacuous while site_live is false (coming-soon mode hides the section) — the per-item
-# page assertions above cover both coming-soon states.
+# Every media link the home page and /writing/ actually render must resolve to a
+# built file. Vacuous while site_live is false (coming-soon mode hides both lists) —
+# the per-item page assertions above cover both coming-soon states. The home page
+# shows only the newest few per category, so every row is checked on /writing/,
+# which lists them all with the same row markup (_includes/media-row.html).
 home_html = read(File.join(SITE, "index.html"))
-home_media_links = home_html.to_s.scan(%r{href="(/media/[^"]*)"}).flatten.uniq
+writing_html = read(File.join(SITE, "writing", "index.html"))
+home_media_links = (home_html.to_s + writing_html.to_s).scan(%r{href="(/media/[^"]*)"}).flatten.uniq
 if OPEN_PASS
   # A row links out to its article_url and keeps /media/<slug>/ only for an item
   # with a public PDF (MediaRules.home_href); the fixtures include one.
-  check(failures, "built home page links a public-PDF item to its media page") { !home_media_links.empty? }
+  check(failures, "built /writing/ links a public-PDF item to its media page") { writing_html.to_s.include?('href="/media/') }
   media_src.each do |src|
     fm = media_front_matter(src) || {}
     href = MediaRules.home_href(src, fm)
     if href
-      check(failures, "home row for _media/#{File.basename(src)} links to #{href}") do
-        home_html.to_s.include?(%(href="#{CGI.escapeHTML(href)}"))
+      check(failures, "/writing/ row for _media/#{File.basename(src)} links to #{href}") do
+        writing_html.to_s.include?(%(href="#{CGI.escapeHTML(href)}"))
       end
     else
       # No article and no public PDF: the row is plain text. Read the row's own
       # <li> (ids are unique) and require no link in it at all.
       row_id = %(id="media-#{MediaRules.page_slug(src, fm)}")
-      row = home_html.to_s[/<li #{Regexp.escape(row_id)}>.*?<\/li>/m]
-      check(failures, "home row for _media/#{File.basename(src)} (no article, no public PDF) is plain text, not a link") do
+      row = writing_html.to_s[/<li #{Regexp.escape(row_id)}[^>]*>.*?<\/li>/m]
+      check(failures, "/writing/ row for _media/#{File.basename(src)} (no article, no public PDF) is plain text, not a link") do
         !row.nil? && !row.include?("<a ") && row.include?(%(class="m-row"))
       end
     end
@@ -749,7 +790,7 @@ if OPEN_PASS
   end
 end
 home_media_links.each do |href|
-  check(failures, "home page link #{href} resolves in _site") do
+  check(failures, "home page or /writing/ link #{href} resolves in _site") do
     File.exist?(File.join(SITE, href.sub(%r{\A/}, ""), "index.html"))
   end
 end
@@ -764,9 +805,9 @@ if OPEN_PASS
            .group_by { |_, fm, _| fm["category"] }.each do |category, items|
     # Each item's row id, which is unique even where two rows link to the same URL.
     expected = JodiMediaOrder.order(items).map { |_, fm, src| %(id="media-#{MediaRules.page_slug(src, fm)}") }
-    found = expected.select { |id| home_html.to_s.include?(id) }
-                    .sort_by { |id| home_html.to_s.index(id) }
-    check(failures, "#{category}: built page lists items newest date first, undated last, ties by file name " \
+    found = expected.select { |id| writing_html.to_s.include?(id) }
+                    .sort_by { |id| writing_html.to_s.index(id) }
+    check(failures, "#{category}: built /writing/ lists items newest date first, undated last, ties by file name " \
                     "-- found #{found.inspect}, expected #{expected.inspect}") { found == expected }
   end
 end
@@ -851,14 +892,14 @@ media_src.each do |src|
         page.include?(CGI.escapeHTML(article))
       end
     end
-    # Issue #359: the back link returns to THIS item on the home page, not the
-    # top of the section. The home page must carry the matching element id.
+    # Issue #359: the back link returns to THIS item's row, not the top of the
+    # list. Every row is on /writing/, which must carry the matching element id.
     page_slug = MediaRules.page_slug(src, media_front_matter(src))
-    check(failures, "/media/#{slug}/ back link targets its own item (#media-#{page_slug})") do
-      page.match?(%r{media-detail__back">\s*<a href="[^"]*/#media-#{Regexp.escape(page_slug)}">})
+    check(failures, "/media/#{slug}/ back link targets its own item on /writing/ (/writing/#media-#{page_slug})") do
+      page.match?(%r{media-detail__back">\s*<a href="/writing/#media-#{Regexp.escape(page_slug)}">})
     end
-    check(failures, "home page has id=\"media-#{page_slug}\" for /media/#{slug}/'s back link") do
-      home_html.to_s.include?(%(id="media-#{page_slug}"))
+    check(failures, "/writing/ has id=\"media-#{page_slug}\" for /media/#{slug}/'s back link") do
+      writing_html.to_s.include?(%(id="media-#{page_slug}"))
     end
     label = page[ARTICLE_LABEL_RE, 1]
     article_labels[slug] = label unless article.empty?
@@ -1031,14 +1072,17 @@ google_font_refs.first(5).each { |f| puts "       Google Fonts reference: #{f.de
 
 site_css = read(File.join(SITE, "assets", "css", "jodidaniel.css"))
 font_faces = site_css.to_s.scan(/@font-face\s*\{[^}]*\}/m)
+# dot.css (the full home page's look) declares Mona Sans; the swap and url
+# checks below cover its @font-face too.
+dot_font_faces = read(File.join(SITE, "assets", "css", "dot.css")).to_s.scan(/@font-face\s*\{[^}]*\}/m)
 check(failures, "jodidaniel.css declares @font-face rules for Fraunces and Public Sans") do
   font_faces.any? { |b| b.include?("'Fraunces'") } && font_faces.any? { |b| b.include?("'Public Sans'") }
 end
 check(failures, "every @font-face sets font-display: swap (no invisible text while it loads)") do
-  !font_faces.empty? && font_faces.all? { |b| b.match?(/font-display:\s*swap\b/) }
+  !font_faces.empty? && !dot_font_faces.empty? && (font_faces + dot_font_faces).all? { |b| b.match?(/font-display:\s*swap\b/) }
 end
 WOFF2_MAGIC = "wOF2".b
-font_urls = font_faces.flat_map { |b| b.scan(/url\(\s*['"]?([^'")\s]+)['"]?\s*\)/).flatten }
+font_urls = (font_faces + dot_font_faces).flat_map { |b| b.scan(/url\(\s*['"]?([^'")\s]+)['"]?\s*\)/).flatten }
 check(failures, "every @font-face url() is a same-site woff2 file that exists and starts with the woff2 magic") do
   !font_urls.empty? && font_urls.all? do |u|
     path = File.expand_path(u, File.join(SITE, "assets", "css"))
@@ -1047,7 +1091,7 @@ check(failures, "every @font-face url() is a same-site woff2 file that exists an
   end
 end
 check(failures, "assets/fonts/ ships an OFL license file for each family beside the fonts") do
-  %w[OFL-Fraunces.txt OFL-PublicSans.txt SOURCES.txt].all? do |n|
+  %w[OFL-Fraunces.txt OFL-PublicSans.txt OFL-MonaSans.txt SOURCES.txt].all? do |n|
     File.file?(File.join(SITE, "assets", "fonts", n))
   end
 end
@@ -1073,28 +1117,41 @@ puts "== The stylesheet is inlined and minified on the home, 404 and media pages
 # 4G: first contentful paint 648 -> ~400 ms). The 404 inlines it too. The
 # readable file stays the edited source. Parsed with scans of lexical tokens
 # (<link>, <style>, url(), braces), not a CSS parser.
-css_source = File.read(File.join(ROOT, "assets", "css", "jodidaniel.css"), encoding: "utf-8")
-css_source_code = css_source.gsub(%r{/\*.*?\*/}m, "")
-css_source_rules = css_source_code.count("{")
-inline_pages = ["index.html", "404.html"] + Dir.glob(File.join(SITE, "media", "*", "index.html")).sort.map { |f| f.delete_prefix("#{SITE}/") }
+# The full home page (body.is-live) inlines dot.css, The Dot look; every other
+# page, the coming-soon shell included, inlines jodidaniel.css.
+css_sources = %w[jodidaniel.css dot.css].to_h do |name|
+  code = File.read(File.join(ROOT, "assets", "css", name), encoding: "utf-8").gsub(%r{/\*.*?\*/}m, "")
+  [name, code]
+end
+SECTION_PAGES = { "work" => "expertise", "career" => "experience", "built" => "accomplishments", "writing" => "media" }.freeze
+# Pages that expand no home section of their own: her other accomplishments.
+ALL_SECTION_PAGES = SECTION_PAGES.merge("recognition" => "recognition").freeze
+section_page_files = ALL_SECTION_PAGES.keys.map { |dir| "#{dir}/index.html" }
+inline_pages = ["index.html", "404.html"] + section_page_files + Dir.glob(File.join(SITE, "media", "*", "index.html")).sort.map { |f| f.delete_prefix("#{SITE}/") }
 check(failures, "the build has the home page, the 404 and at least one media page to check (#{inline_pages.size} pages)") do
   inline_pages.size >= 3
 end
 inline_pages.each do |page|
   html = read(File.join(SITE, page)).to_s
+  dot_page = page == "index.html" || section_page_files.include?(page)
+  css_name = dot_page && html.match?(/<body\b[^>]*\bclass="[^"]*\bis-live\b/) ? "dot.css" : "jodidaniel.css"
+  css_source_code = css_sources.fetch(css_name)
+  css_source_rules = css_source_code.count("{")
   styles = html.scan(%r{<style\b[^>]*>(.*?)</style>}m).flatten
   inline = styles.find { |s| s.include?("@font-face") }.to_s
   sheet_links = html.scan(/<link\b[^>]*>/m).select { |t| t.match?(/\brel="stylesheet"/) }
-  check(failures, "#{page} has no <link rel=stylesheet> to jodidaniel.css (nothing render-blocking)") do
-    sheet_links.none? { |t| t.include?("jodidaniel.css") }
+  check(failures, "#{page} has no <link rel=stylesheet> to #{css_name} (nothing render-blocking)") do
+    sheet_links.none? { |t| t.include?(css_name) }
   end
   check(failures, "#{page} inlines the stylesheet in a <style> element") do
     !inline.empty? && inline.include?("body") && inline.include?("@media")
   end
-  check(failures, "#{page} inline CSS is minified: no comments, no newlines, under 78% of the source without comments (#{inline.bytesize} of #{css_source_code.bytesize} bytes)") do
-    !inline.empty? && !inline.include?("/*") && !inline.include?("\n") && inline.bytesize < css_source_code.bytesize * 0.78
+  # dot.css is written dense already, so only jodidaniel.css has the size test.
+  shrink = css_name == "jodidaniel.css" ? 0.78 : 1.0
+  check(failures, "#{page} inline CSS is minified: no comments, no newlines, under #{(shrink * 100).round}% of #{css_name} without comments (#{inline.bytesize} of #{css_source_code.bytesize} bytes)") do
+    !inline.empty? && !inline.include?("/*") && !inline.include?("\n") && inline.bytesize < css_source_code.bytesize * shrink
   end
-  check(failures, "#{page} inline CSS keeps every rule of the source (#{css_source_rules} braces)") do
+  check(failures, "#{page} inline CSS keeps every rule of #{css_name} (#{css_source_rules} braces)") do
     inline.count("{") == css_source_rules && inline.count("}") == css_source_rules
   end
   inline_font_urls = inline.scan(/url\(\s*["']?([^"')\s]+\.woff2)["']?\s*\)/).flatten
@@ -1106,17 +1163,25 @@ inline_pages.each do |page|
 end
 
 puts
-puts "== The font files are the three variable ones, within the weight budget =="
-# Three variable files carry every weight the page sets: Fraunces roman (with
-# its optical-size axis), Fraunces italic and Public Sans. Sizes are checked on
-# the shipped bytes, and SOURCES.txt records each file's sha256.
+puts "== The font files are the four variable ones, each look within the weight budget =="
+# Three variable files carry every weight jodidaniel.css sets: Fraunces roman
+# (with its optical-size axis), Fraunces italic and Public Sans. The full home
+# page's dot.css sets only Mona Sans (width and weight axes), so no page loads
+# both sets: the budget is per look. Sizes are checked on the shipped bytes,
+# and SOURCES.txt records each file's sha256.
 FONT_BUDGET_BYTES = 160_000
+FONT_LOOKS = {
+  "jodidaniel.css" => %w[fraunces-latin-opsz-normal.woff2 fraunces-latin-wght-italic.woff2 public-sans-latin-wght-normal.woff2],
+  "dot.css" => %w[mona-sans-latin-wdth-normal.woff2]
+}.freeze
 font_file_names = Dir.glob(File.join(SITE, "assets", "fonts", "*.woff2")).map { |f| File.basename(f) }.sort
-check(failures, "exactly the three declared font files ship (#{font_file_names.join(", ")})") do
-  font_file_names == %w[fraunces-latin-opsz-normal.woff2 fraunces-latin-wght-italic.woff2 public-sans-latin-wght-normal.woff2]
+check(failures, "exactly the four declared font files ship (#{font_file_names.join(", ")})") do
+  font_file_names == FONT_LOOKS.values.flatten.sort
 end
-font_bytes = font_file_names.sum { |f| File.size(File.join(SITE, "assets", "fonts", f)) }
-check(failures, "the font files total at most #{FONT_BUDGET_BYTES} bytes (#{font_bytes})") { font_bytes <= FONT_BUDGET_BYTES }
+FONT_LOOKS.each do |look, files|
+  look_bytes = files.sum { |f| File.file?(File.join(SITE, "assets", "fonts", f)) ? File.size(File.join(SITE, "assets", "fonts", f)) : 0 }
+  check(failures, "the #{look} font files total at most #{FONT_BUDGET_BYTES} bytes (#{look_bytes})") { look_bytes <= FONT_BUDGET_BYTES }
+end
 sources_txt = read(File.join(SITE, "assets", "fonts", "SOURCES.txt")).to_s
 check(failures, "SOURCES.txt records the sha256 of every self-hosted font file, matching the shipped bytes") do
   font_files = Dir.glob(File.join(SITE, "assets", "fonts", "*.woff2"))
@@ -1156,9 +1221,9 @@ puts "== Media: authored vs. appearances are separated =="
 # the two — Featured Articles held both a blog she writes AND an interview
 # where a reporter quotes her, which read as if she'd written the interview.
 # The five categories now live in two GROUPS (media_authored_cats /
-# media_coverage_cats in _layouts/home.html) and are dual-maintained across
+# media_coverage_cats in _includes/media-categories.html) and are dual-maintained across
 # THREE places: this seam's `category` options, those two lists in
-# _layouts/home.html, and the `{% case page.category %}` default-label map in
+# that include, and the `{% case page.category %}` default-label map in
 # _layouts/media.html. Each leg below guards one of the three; the last group
 # guards the actual invariant the owner asked for.
 KNOWN_MEDIA_CATEGORIES = [
@@ -1181,10 +1246,9 @@ media_category_by_slug = {}
 media_src_fm_by_slug = {}
 media_src.each do |src|
   slug = File.basename(src, ".md")
-  raw = read(src)
-  fm_match = raw && raw.match(/\A---\s*\n(.*?)\n---\s*\n?/m)
-  fm = fm_match && YAML.safe_load(fm_match[1])
-  fm = {} unless fm.is_a?(Hash)
+  # media_front_matter permits Date: the /admin date picker saves `sort_date`
+  # unquoted, and a bare safe_load raises on it (cms-platform#1068).
+  fm = media_front_matter(src) || {}
   category = fm["category"]
   media_category_by_slug[slug] = category
   media_src_fm_by_slug[slug] = [src, fm]
@@ -1206,10 +1270,11 @@ end
 # literal `split: "|"` string — the same text-level technique this script
 # already uses elsewhere (ARTICLE_LABEL_RE, PDF_HREF_RE) to read templated
 # content that isn't itself a structured format.
-home_layout_src = read(File.join(ROOT, "_layouts", "home.html"))
+# The lists live in _includes/media-categories.html, which the home page and /writing/ both read.
+home_layout_src = read(File.join(ROOT, "_includes", "media-categories.html"))
 authored_cats_literal = home_layout_src && home_layout_src[/assign media_authored_cats = "([^"]*)" \| split: "\|"/, 1]
 coverage_cats_literal = home_layout_src && home_layout_src[/assign media_coverage_cats = "([^"]*)" \| split: "\|"/, 1]
-check(failures, "_layouts/home.html defines media_authored_cats and media_coverage_cats") do
+check(failures, "_includes/media-categories.html defines media_authored_cats and media_coverage_cats") do
   !authored_cats_literal.nil? && !coverage_cats_literal.nil?
 end
 authored_categories = authored_cats_literal.to_s.split("|")
@@ -1220,7 +1285,7 @@ seam_category_field = media_seam_fields["category"]
 seam_category_options = (seam_category_field && seam_category_field["options"]).to_a.sort
 check(
   failures,
-  "seam's category options == union of _layouts/home.html's two category lists -- " \
+  "seam's category options == union of _includes/media-categories.html's two category lists -- " \
   "seam has #{seam_category_options.inspect}, layout has #{layout_categories.inspect}"
 ) { seam_category_options == layout_categories }
 
@@ -1301,6 +1366,15 @@ end
 no_shown_events = shown_events_src.empty?
 
 EVENT_DATE_RE = /\A\d{4}-\d{2}-\d{2}\z/
+# An event date as its ISO String, or nil when it is not a YYYY-MM-DD day.
+def event_iso_date(value)
+  return value.iso8601 if value.is_a?(Date)
+  return nil unless value.is_a?(String) && value.match?(EVENT_DATE_RE)
+
+  Date.iso8601(value).iso8601
+rescue Date::Error
+  nil
+end
 events_by_slug = {}
 events_src.each do |src|
   slug = File.basename(src, ".md")
@@ -1331,23 +1405,20 @@ events_src.each do |src|
   check(failures, "_events/#{slug}.md front matter is a YAML mapping") { fm.is_a?(Hash) && !fm.empty? }
   next unless fm.is_a?(Hash)
 
-  check(failures, "_events/#{slug}.md start_date is a String \"YYYY-MM-DD\" (not a YAML Date)") do
-    # Decap's `string` widget always writes a quoted scalar, so YAML parses
-    # it as a String -- but a hand edit that drops the quotes (`start_date:
-    # 2026-09-17` bare) gets auto-resolved to a Ruby Date by YAML's
-    # timestamp rule instead. `sort: 'start_date'` on a mix of Strings and
-    # Dates compares mismatched types, so this has to stay a String on
-    # every entry or the sort silently misorders (or raises) the moment one
-    # entry drifts.
-    fm["start_date"].is_a?(String) && fm["start_date"].match?(EVENT_DATE_RE)
-  end
-  # end_date is optional; when set it must be the same quoted ISO shape (the
+  # Decap's `string` widget saves `start_date: 2027-01-14` without quotes,
+  # which YAML reads as a Date; a hand edit may quote it, which stays a
+  # String. _plugins/event_dates.rb turns both into the same ISO String before
+  # the layout sorts on it, so either spelling is accepted here, as long as it
+  # is a real YYYY-MM-DD day.
+  start_iso = event_iso_date(fm["start_date"])
+  check(failures, "_events/#{slug}.md start_date is a YYYY-MM-DD date") { !start_iso.nil? }
+  # end_date is optional; when set it must be a YYYY-MM-DD date too (the
   # browser compares it as a string to drop a finished event) and not before
   # the start, or the event would vanish before it began.
   if fm.key?("end_date") && !(fm["end_date"].nil? || fm["end_date"] == "")
-    check(failures, "_events/#{slug}.md end_date is a String \"YYYY-MM-DD\" on or after start_date") do
-      fm["end_date"].is_a?(String) && fm["end_date"].match?(EVENT_DATE_RE) &&
-        fm["start_date"].is_a?(String) && fm["end_date"] >= fm["start_date"]
+    check(failures, "_events/#{slug}.md end_date is a YYYY-MM-DD date on or after start_date") do
+      end_iso = event_iso_date(fm["end_date"])
+      !end_iso.nil? && !start_iso.nil? && end_iso >= start_iso
     end
   end
   check(failures, "_events/#{slug}.md has a non-empty title") do
@@ -1446,8 +1517,8 @@ if escape_home_html && (escape_home_html.include?('<section id="events"') ||
       next unless value.is_a?(String) && !value.strip.empty?
 
       expected = CGI.escapeHTML(value)
-      check(failures, "index.html prints _media/#{slug}.md #{field} escaped (expected #{expected.inspect})") do
-        escape_home_html.include?(expected)
+      check(failures, "writing/index.html prints _media/#{slug}.md #{field} escaped (expected #{expected.inspect})") do
+        writing_html.to_s.include?(expected)
       end
       check(failures, "media/#{slug}/index.html prints #{field} escaped (expected #{expected.inspect})") do
         !item_page.nil? && item_page.include?(expected)
@@ -1477,10 +1548,8 @@ MOVED_PAST_EVENTS = {
   "DirectTrust Annual Conference" => "https://directtrust.org/conference",
 }.freeze
 talk_urls = media_src.filter_map do |src|
-  raw = read(src)
-  fm_match = raw && raw.match(/\A---\s*\n(.*?)\n---\s*\n?/m)
-  fm = fm_match && YAML.safe_load(fm_match[1])
-  fm["article_url"] if fm.is_a?(Hash) && fm["category"] == "Talks & Panels"
+  fm = media_front_matter(src)
+  fm["article_url"] if fm && fm["category"] == "Talks & Panels"
 end
 upcoming_urls = events_by_slug.values.filter_map { |fm| fm["event_url"] if fm.is_a?(Hash) }
 MOVED_PAST_EVENTS.each do |name, url|
@@ -1497,9 +1566,8 @@ end
 puts "== Above the fold: blurb + nav (Jodi 2026-08-30 feedback) =="
 # Feedback item 2: the one-sentence `lead` and the nav pills both have to
 # land inside the first viewport; the full bio moves below them. The pixel
-# measurement itself isn't reproducible in pure Ruby (that's what
-# measure-fold.js is for -- see docs/CONTENT-MODEL.md) but the DOM ordering
-# that makes it *possible* is, and that's what a careless future edit -- one
+# measurement itself isn't reproducible in pure Ruby (check it in a browser)
+# but the DOM ordering that makes it *possible* is, and that's what a careless future edit -- one
 # that moves .intro-bio back above the nav, say -- would silently undo with
 # no build error. This checks that ordering, not the pixels.
 about_yaml_for_lead = YAML.safe_load(read(File.join(ROOT, "_data", "about.yml")) || "") || {}
@@ -1575,7 +1643,7 @@ end
 events_seam = seam_yaml.is_a?(Array) ? seam_yaml.find { |c| c.is_a?(Hash) && c["name"] == "events" } : nil
 check(failures, "admin seam has an `events` folder collection") { !events_seam.nil? }
 events_seam_field_names = (events_seam && events_seam["fields"]).to_a.filter_map { |f| f["name"] if f.is_a?(Hash) }.sort
-# `published` is read by Jekyll itself (the "Show on site" switch), not the layout.
+# `published` is read by Jekyll itself (the Hidden switch, inverted), not the layout.
 expected_event_fields = %w[date_display end_date event_url location org published session start_date title].sort
 check(
   failures,
@@ -1583,10 +1651,11 @@ check(
   "expected #{expected_event_fields.inspect}"
 ) { events_seam_field_names == expected_event_fields }
 
-# Decap shows a MISSING boolean as off, so an item without `published` would be
-# hidden the first time someone saves it in /admin. Every item in a collection
-# with the "Show on site" switch states it.
-%w[_accomplishments _media _events].each do |dir|
+# Every item in a collection with the Hidden switch states `published`. The
+# platform's `hidden-switch` widget reads a missing key as shown, but a plain boolean
+# (what these collections used until cms-platform v0.1.213) read it as off and
+# hid the item on its next save, and an explicit key is what Jekyll reads.
+%w[_expertise _experience _accomplishments _media _education _events].each do |dir|
   Dir.glob(File.join(dir, "*.md")).sort.each do |src|
     fm = YAML.safe_load(File.read(src, encoding: "UTF-8")[/\A---\s*\n(.*?)\n---/m, 1].to_s, permitted_classes: [Date]) || {}
     check(failures, "#{src} states published: true or false") { [true, false].include?(fm["published"]) }
@@ -1627,6 +1696,7 @@ suppressed_outlines.each { |selector| puts "       ^ #{selector}" }
 
 header_name = YAML.safe_load(read(File.join(ROOT, "_data", "header.yml")) || "")["name"].to_s
 a11y_pages = { "home page" => [File.join(SITE, "index.html"), true] }
+ALL_SECTION_PAGES.each_key { |dir| a11y_pages["/#{dir}/ page"] = [File.join(SITE, dir, "index.html"), false] }
 media_src.each do |src|
   a11y_pages["#{File.basename(src, '.md')} item page"] = [MediaRules.page_path(SITE, src, media_front_matter(src)), false]
 end
@@ -1640,6 +1710,195 @@ if a11y_open
   end
 else
   gate_hidden(failures, "the built-page landmark/skip-link/heading checks")
+end
+
+puts "== section pages (/work/, /career/, /built/, /writing/) follow coming-soon mode =="
+# The four pages expand four home sections, so they carry the bio and must be
+# hidden exactly like the home page while the site is coming soon: only the
+# coming-soon shell, noindex, no heading in the <head> or body, and no entry in
+# sitemap.xml (_layouts/section-page.html + _plugins/section_pages.rb). Once
+# live, each is in the sitemap with its /admin heading as its title and h1.
+settings_for_pages = YAML.safe_load(read(File.join(ROOT, "_data", "settings.yml")) || "") || {}
+pages_live = settings_for_pages["site_live"] == true
+header_name_for_pages = (YAML.safe_load(read(File.join(ROOT, "_data", "header.yml")) || "") || {})["name"].to_s
+sitemap_xml = read(File.join(SITE, "sitemap.xml")).to_s
+item_titles = lambda do |dir|
+  Dir[File.join(ROOT, dir, "*.md")].filter_map do |src|
+    fm = media_front_matter(src)
+    fm["title"].to_s if fm && fm["published"] != false && !fm["title"].to_s.strip.empty?
+  end
+end
+item_field = lambda do |dir, field|
+  Dir[File.join(ROOT, dir, "*.md")].filter_map do |src|
+    fm = media_front_matter(src)
+    fm[field].to_s if fm && fm["published"] != false && !fm[field].to_s.strip.empty?
+  end
+end
+bio_strings = %w[_expertise _experience _accomplishments _media].flat_map { |dir| item_titles.call(dir) }.uniq
+check(failures, "there are bio titles to look for on the section pages (#{bio_strings.size})") { bio_strings.size > 20 }
+ALL_SECTION_PAGES.each do |dir, anchor|
+  html = read(File.join(SITE, dir, "index.html"))
+  check(failures, "/#{dir}/ is built") { !html.nil? }
+  next unless html
+
+  heading = JodiSectionPages.heading(settings_for_pages, anchor)
+  check(failures, "/#{dir}/ has a heading in _data/settings.yml (section_pages.#{anchor}.heading or its section heading)") { !heading.empty? }
+  in_sitemap = sitemap_xml.include?("/#{dir}/</loc>")
+  body = html.sub(%r{\A.*?<body\b}m, "<body")
+  if pages_live
+    check(failures, "/#{dir}/ is in sitemap.xml once the site is live") { in_sitemap }
+    check(failures, "/#{dir}/ <title> starts with its heading #{heading.inspect}") do
+      # jekyll-seo-tag sets typographic apostrophes in the title.
+      html.match?(%r{<title>#{Regexp.escape(CGI.escapeHTML(heading.gsub("'", "\u2019")))} \| })
+    end
+    check(failures, "/#{dir}/ share title leads with her name") do
+      html.include?(%(<meta property="og:title" content="#{CGI.escapeHTML(header_name_for_pages)} | ))
+    end
+    check(failures, "/#{dir}/ has its heading as the page's h1") do
+      html.include?(%(<h1 class="page-title">#{CGI.escapeHTML(heading)}</h1>))
+    end
+    check(failures, "/#{dir}/ links home from her name and loads the color-set switcher") do
+      html.include?('<p class="site-name"><a href="/">') && html.include?('src="/assets/js/color-sets.js"')
+    end
+  else
+    check(failures, "/#{dir}/ is NOT in sitemap.xml while the site is coming soon") { !in_sitemap }
+    check(failures, "/#{dir}/ is noindex and serves only the site name as its title while coming soon") do
+      html.include?('<meta name="robots" content="noindex,nofollow">') &&
+        html.include?("<title>#{CGI.escapeHTML(settings_for_pages.dig("seo", "site_title").to_s)}</title>") &&
+        !html.include?('property="og:title"')
+    end
+    check(failures, "/#{dir}/ renders only the coming-soon shell (no <main>, no heading #{heading.inspect})") do
+      body.include?('class="is-gated"') && !body.include?("<main") &&
+        !body.include?(CGI.escapeHTML(heading))
+    end
+    leaked = bio_strings.select { |t| html.include?(CGI.escapeHTML(t)) }
+    check(failures, "/#{dir}/ leaks no bio title while coming soon (found #{leaked.first(3).inspect})") { leaked.empty? }
+  end
+end
+
+Dir[File.join(ROOT, "_accomplishments", "*.md")].sort.each do |src|
+  group = (media_front_matter(src) || {})["group"]
+  check(failures, "#{File.basename(src)} says where it shows (group: built or other, found #{group.inspect})") do
+    %w[built other].include?(group)
+  end
+end
+acc_seam = seam_yaml.is_a?(Array) ? seam_yaml.find { |c| c.is_a?(Hash) && c["name"] == "accomplishments" } : nil
+acc_group_field = (acc_seam && acc_seam["fields"]).to_a.find { |f| f.is_a?(Hash) && f["name"] == "group" }
+check(failures, "admin seam's accomplishments offer the Where It Shows select (built / other)") do
+  acc_group_field && acc_group_field["widget"] == "select" &&
+    acc_group_field["options"].to_a.map { |o| o.is_a?(Hash) ? o["value"] : o }.sort == %w[built other]
+end
+
+if pages_live
+  home_live = home_html.to_s
+  about_for_pages = YAML.safe_load(read(File.join(ROOT, "_data", "about.yml")) || "") || {}
+  intro_nav = home_live[%r{<nav class="intro-nav">.*?</nav>}m].to_s
+  about_for_pages["nav"].to_a.each do |entry|
+    anchor = entry.is_a?(Hash) ? entry["anchor"].to_s : ""
+    dir = SECTION_PAGES.key(anchor)
+    next if anchor == "events" && no_shown_events
+
+    target = dir ? "/#{dir}/" : "##{anchor}"
+    check(failures, "home intro nav #{entry["label"].to_s.inspect} links to #{target}") do
+      intro_nav.include?(%(href="#{target}"))
+    end
+  end
+  SECTION_PAGES.each do |dir, anchor|
+    label = settings_for_pages.dig("section_pages", anchor, "see_all_label").to_s
+    section = home_live[%r{<section id="#{anchor}".*?</section>}m].to_s
+    check(failures, "home #{anchor} section ends with its #{label.inspect} pill to /#{dir}/") do
+      !label.empty? && section.include?(%(<a class="see-all" href="/#{dir}/">#{CGI.escapeHTML(label)}<))
+    end
+  end
+
+  # Shortened on the home page, whole on its own page.
+  home_expertise = home_live[%r{<section id="expertise".*?</section>}m].to_s
+  home_experience = home_live[%r{<section id="experience".*?</section>}m].to_s
+  work_html = read(File.join(SITE, "work", "index.html")).to_s
+  career_html = read(File.join(SITE, "career", "index.html")).to_s
+  built_html = read(File.join(SITE, "built", "index.html")).to_s
+  { "_expertise" => [home_expertise, work_html, "/work/"], "_experience" => [home_experience, career_html, "/career/"] }.each do |dir, (home_part, page_html, page_name)|
+    item_titles.call(dir).each do |title|
+      check(failures, "home and #{page_name} both show #{dir} title #{title.inspect}") do
+        home_part.include?(CGI.escapeHTML(title)) && page_html.include?(CGI.escapeHTML(title))
+      end
+    end
+    item_field.call(dir, "description").each do |desc|
+      check(failures, "#{dir} description #{desc[0, 40].inspect}... is on #{page_name}, not on the home page") do
+        page_html.include?(CGI.escapeHTML(desc)) && !home_part.include?(CGI.escapeHTML(desc))
+      end
+    end
+  end
+  # What She Helped Build lists the items she helped create (`group: built`);
+  # the rest (`group: other`: honors, boards, roles) are only on /recognition/.
+  recognition_html = read(File.join(SITE, "recognition", "index.html")).to_s
+  acc_shown = Dir[File.join(ROOT, "_accomplishments", "*.md")].sort.filter_map do |src|
+    fm = media_front_matter(src)
+    fm if fm && fm["published"] != false
+  end
+  acc_built = acc_shown.reject { |fm| fm["group"] == "other" }.map { |fm| fm["title"].to_s }
+  acc_other = acc_shown.select { |fm| fm["group"] == "other" }.map { |fm| fm["title"].to_s }
+  acc_count = settings_for_pages.dig("section_pages", "accomplishments", "home_count").to_i
+  home_acc = home_live[%r{<section id="accomplishments".*?</section>}m].to_s
+  check(failures, "home shows #{[acc_count, acc_built.size].min} of #{acc_built.size} helped-build accomplishments (section_pages.accomplishments.home_count)") do
+    acc_count.positive? && home_acc.scan("<li>").size == [acc_count, acc_built.size].min
+  end
+  check(failures, "there are accomplishments in both groups (#{acc_built.size} built, #{acc_other.size} other)") do
+    !acc_built.empty? && !acc_other.empty?
+  end
+  acc_built.each do |title|
+    check(failures, "/built/ shows helped-build #{title.inspect}, and /recognition/ does not") do
+      built_html.include?(CGI.escapeHTML(title)) && !recognition_html.include?(CGI.escapeHTML(title))
+    end
+  end
+  acc_other.each do |title|
+    check(failures, "/recognition/ shows #{title.inspect}, and neither the home page nor /built/ does") do
+      recognition_html.include?(CGI.escapeHTML(title)) && !built_html.include?(CGI.escapeHTML(title)) &&
+        !home_live.include?(CGI.escapeHTML(title))
+    end
+  end
+  check(failures, "home What She Helped Build, and /built/, link to /recognition/; /recognition/ links back to /built/") do
+    home_acc.include?('<a class="see-all" href="/recognition/">') && built_html.include?('<a class="see-all" href="/recognition/">') &&
+      recognition_html.include?('<a class="see-all" href="/built/">')
+  end
+  media_count = settings_for_pages.dig("section_pages", "media", "home_count").to_i
+  home_media = home_live[%r{<section id="media".*?</section>}m].to_s
+  media_src.group_by { |src| (media_front_matter(src) || {})["category"] }.each do |category, items|
+    shown = items.count { |src| MediaRules.row_rendered?(home_media, src, media_front_matter(src)) }
+    check(failures, "home shows the newest #{[media_count, items.size].min} of #{items.size} #{category} items (section_pages.media.home_count)") do
+      media_count.positive? && shown == [media_count, items.size].min
+    end
+  end
+  check(failures, "/writing/ shows every media item (#{media_src.size})") do
+    media_src.all? { |src| MediaRules.row_rendered?(writing_html.to_s, src, media_front_matter(src)) }
+  end
+  check(failures, "/writing/ has the category filter (hidden until scripted) and year groups") do
+    writing_html.to_s.include?('id="writing-filter"') && writing_html.to_s.match?(/<div class="writing-filter"[^>]* hidden>/) &&
+      writing_html.to_s.include?('<h2 class="writing-year-heading">')
+  end
+  check(failures, "home page loads the color-set switcher") { home_live.include?('src="/assets/js/color-sets.js"') }
+else
+  gate_hidden(failures, "the home nav / see-all / shortened-section checks")
+end
+
+puts "== color bands: every set meets WCAG AA; the switcher runs only on preview hosts =="
+dot_css_src = read(File.join(ROOT, "assets", "css", "dot.css")).to_s
+band_problems = A11yRules.band_contrast_problems(dot_css_src)
+check(failures, "every color set's band text reaches #{A11yRules::MIN_RATIO}:1 and every category dot #{A11yRules::MIN_GRAPHIC_RATIO}:1 on white") do
+  band_problems.empty?
+end
+band_problems.each { |problem| puts "       ^ #{problem}" }
+css_set_ids = A11yRules.band_color_sets(dot_css_src).keys.sort
+color_js = read(File.join(ROOT, "assets", "js", "color-sets.js")).to_s
+js_set_ids = color_js.scan(/\{ id: '([a-z]+)', label:/).flatten.sort
+check(failures, "the switcher's sets #{js_set_ids.inspect} are the stylesheet's #{css_set_ids.inspect}, four of them") do
+  js_set_ids == css_set_ids && css_set_ids.size == 4
+end
+# The first statement after the IIFE opens is the host gate: nothing runs on jodidaniel.com.
+gate_line = "if (!/^preview-[a-z0-9-]+\\.jodidaniel\\.com$/.test(host) && host !== 'localhost' && host !== '127.0.0.1') { return; }"
+check(failures, "assets/js/color-sets.js returns before doing anything unless the host is a preview or local one") do
+  body = color_js.sub(%r{\A/\*.*?\*/}m, "").strip
+  body.start_with?("(function () {\n    var host = window.location.hostname;\n    #{gate_line}")
 end
 
 puts "== headings: each media page's h1 is its item title; the home page keeps the site name =="
@@ -1724,7 +1983,7 @@ jargon_offenders.each { |(kind, text)| puts "       ^ #{kind}: #{text}" }
 
 # "Publish" and "Draft" each mean ONE thing in /admin (cms-platform#1177):
 # Publish is the button, Draft is saved changes not yet published, and the
-# "Show on site" switch is shown/hidden. The owner read the button and the
+# Hidden switch is shown/hidden. The owner read the button and the
 # switch as the same action while "draft" named a switched-off item and
 # "publish" named the PDF switch. The platform runs the same two rules on its
 # own YAML (e2e/publish-words-lint.test.js); this runs them on the seam plus
@@ -1762,7 +2021,7 @@ check(failures, "no admin field label says \"publish\" except Publish Date (the 
   publish_offenders.empty?
 end
 publish_offenders.each { |text| puts "       ^ #{text}" }
-check(failures, "no Show on site label, hint, filter or summary says \"draft\" (draft means unpublished changes)") do
+check(failures, "no Hidden switch label, hint, filter or summary says \"draft\" (draft means unpublished changes)") do
   draft_offenders.empty?
 end
 draft_offenders.each { |text| puts "       ^ #{text}" }
@@ -2047,8 +2306,10 @@ def write_pdf_fixtures(media_dir)
       "title" => "Verifier fixture #{slug.delete_prefix(PDF_FIXTURE_PREFIX)}",
       "source" => "Synthetic entry",
       # One shared date, so the built-order check also pins that items with
-      # the same date are listed by file name (cms-platform#1178).
-      "sort_date" => "2026-10-01",
+      # the same date are listed by file name (cms-platform#1178). A Date, so
+      # YAML.dump writes it unquoted as the /admin date picker does, and every
+      # front-matter parse in the coming-soon-off pass meets one (cms-platform#1068).
+      "sort_date" => Date.new(2026, 10, 1),
       "article_url" => "https://example.com/#{slug}",
       "pdf_archive_file" => key,
       "pdf_public" => pdf_public,

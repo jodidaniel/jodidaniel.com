@@ -1,4 +1,5 @@
 ---
+published: true
 title: "Chair of Healthcare and FDA Regulatory Practice"
 org: "Wilson Sonsini Goodrich & Rosati"
 period: "2025–Present"

@@ -1,4 +1,5 @@
-/* The Dot preview look (brand-looks/source, base + dot). Preview only. */
+/* The Dot look (from PR 643), used by _layouts/home.html when site_live is on.
+   The coming-soon page keeps jodidaniel.css. */
 /* Shared skeleton for the three proposals. Each theme sets the tokens and
    adds its own signature. No cards, no scroll reveals, no decorative blobs. */
 *,*::before,*::after{box-sizing:border-box}
@@ -27,8 +28,6 @@ img{display:block;max-width:100%;height:auto}
 .intro-nav a{text-decoration:none;font-weight:600;font-size:.95rem;background:linear-gradient(currentColor,currentColor) left bottom/0 2px no-repeat;padding-bottom:2px;transition:background-size .25s ease}
 .intro-nav a:hover,.intro-nav a:focus-visible{background-size:100% 2px}
 .portrait{position:relative}
-.portrait figcaption{display:flex;flex-direction:column;margin-top:.75rem;font-size:.9rem;line-height:1.35}
-.plate-role{font-weight:700}
 .intro-bio{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:3rem;padding:3.5rem 0 1rem}
 .bio-para p{font-size:1.02rem}
 .bio-para:first-child p{font-size:clamp(1.3rem,2.2vw,1.65rem);line-height:1.4}
@@ -63,7 +62,6 @@ h3{font-family:var(--head-font);font-weight:700;font-size:1.15rem;line-height:1.
 .media-category summary{list-style:none;cursor:pointer}
 .media-category summary::-webkit-details-marker{display:none}
 .media-category h3{display:flex;align-items:baseline;gap:.5rem;font-size:1.05rem;padding-bottom:.5rem}
-.cat-count{font-family:var(--body-font);font-weight:500;font-size:.85rem;color:var(--muted)}
 .media-list li a{display:block;text-decoration:none;padding:.7rem 0}
 .m-title{display:block;font-weight:600;line-height:1.35}
 .m-meta{display:flex;justify-content:space-between;gap:1rem;font-size:.85rem;color:var(--muted);margin-top:.2rem}
@@ -117,14 +115,16 @@ h3{font-family:var(--head-font);font-weight:700;font-size:1.15rem;line-height:1.
 .tagline{max-width:none}
 .intro-nav ol{gap:.4rem 1.25rem}
 /* DOT. One typeface, black-green ink on white, and a single persimmon dot: the dot of the "i" in Jodi. It is the whole brand: it marks the current role, the place you are, the thing under your pointer. */
-@font-face{font-family:'Mona Sans';font-weight:200 900;font-stretch:75% 125%;src:url('/assets/fonts/mona-sans.woff2') format('woff2')}
-:root{--ground:#fff;--ink:#0e1f1b;--muted:#4b5a56;--dot:#ff5530;--dot-text:#d23a15;
+@font-face{font-family:'Mona Sans';font-weight:200 900;font-stretch:75% 125%;font-display:swap;src:url('../fonts/mona-sans-latin-wdth-normal.woff2') format('woff2')}
+:root{--ground:#fff;--ink:#0e1f1b;--muted:#4b5a56;--dot:#ff5530;
 --body-font:'Mona Sans',sans-serif;--head-font:'Mona Sans',sans-serif;--head-weight:800;--name-font:'Mona Sans',sans-serif;--name-weight:900;--name-track:-.045em}
 .intro-section{grid-template-columns:minmax(0,1fr) 20rem;align-items:end;padding:3.5rem 0 3.5rem}
 .masthead{padding-bottom:1.75rem}
-.masthead h1{font-size:clamp(5.4rem,13vw,11.5rem);line-height:.84;font-stretch:110%}
+.masthead h1{font-size:clamp(4.4rem,10.5vw,9.25rem);line-height:.84;font-stretch:110%}
 .masthead h1 .w{display:block}
 .ji{position:relative;display:inline-block}
+/* The name keeps a real "i"; .ji-g clips its tittle away (in Mona Sans 900 at 110% width the tittle ends .209em down and the stem starts .216em down) and the persimmon dot takes its place. */
+.ji-g{display:inline-block;clip-path:inset(.212em -.3em -.3em -.3em)}
 .ji::after{content:'';position:absolute;left:50%;top:.03em;width:.22em;height:.22em;margin-left:-.11em;border-radius:50%;background:var(--dot);animation:drop 1s cubic-bezier(.34,1.7,.5,1) .35s both}
 @keyframes drop{from{transform:translateY(-1.4em)}}
 .js:not(.fonts) .ji::after{visibility:hidden;animation-play-state:paused}
@@ -133,7 +133,7 @@ h3{font-family:var(--head-font);font-weight:700;font-size:1.15rem;line-height:1.
 .tagline{font-weight:500;font-size:clamp(1.2rem,2vw,1.5rem);margin-top:1.5rem}
 .intro-nav a{font-size:.95rem;background-image:linear-gradient(var(--dot),var(--dot))}
 .plate img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 25%}
-.plate-role::before,.period.is-current::before,.rh-nav a[aria-current]::before{content:'';display:inline-block;width:.6em;height:.6em;border-radius:50%;background:var(--dot);margin-right:.5em}
+.period.is-current::before,.rh-nav a[aria-current]::before{content:'';display:inline-block;width:.6em;height:.6em;border-radius:50%;background:var(--dot);margin-right:.5em}
 .bio-para:first-child p{font-weight:500;letter-spacing:-.015em}
 .intro-bio strong{font-weight:750}
 .section-title{font-stretch:108%;letter-spacing:-.03em}
@@ -141,30 +141,134 @@ h3{font-weight:750;letter-spacing:-.01em}
 .expertise-card h3{font-size:1.3rem}
 .period{font-weight:700}
 .period.is-current{color:var(--ink)}
-.sec-ink{background:var(--ink);color:#fff}
-.sec-ink p{color:#b4c4bf!important}
 
 .media-list li a{position:relative;transition:padding-left .2s ease,background .2s}
 .media-list li a::before{content:'';position:absolute;left:.5rem;top:1.25rem;width:.5rem;height:.5rem;border-radius:50%;background:var(--dot);transform:scale(0);transition:transform .2s cubic-bezier(.3,1.8,.5,1)}
 .media-list li a:hover{padding-left:1.6rem;background:none}
 .media-list li a:hover::before{transform:scale(1)}
 .media-list a:hover .m-title{text-decoration:none}
-.cat-count{color:var(--dot-text);font-weight:800}
 .degree{font-size:3rem;letter-spacing:-.04em;font-weight:900}
-.sec-contact{background:var(--dot);color:var(--ink)}
 .contact-intro{font-weight:900;letter-spacing:-.035em;font-stretch:108%;max-width:20ch}
 .contact-link{background:var(--ink);color:#fff;transition:background .2s,color .2s}
 .contact-link:hover{background:#fff;color:var(--ink)}
 .running-head{background:#fff;box-shadow:0 1px 0 rgba(14,31,27,.12)}
 @media (max-width:760px){.portrait{max-width:100%}.plate img{aspect-ratio:1/1}.intro-section{padding-top:2rem}}
 @media (max-width:760px){.intro-section{grid-template-columns:1fr}}
-.masthead h1 .w{white-space:nowrap}@media (max-width:760px){.masthead h1{font-size:clamp(4.6rem,25vw,6.4rem)}}
+.masthead h1 .w{white-space:nowrap}@media (max-width:760px){.masthead h1{font-size:clamp(3.8rem,21vw,5.4rem)}}
 @media (max-width:760px){.portrait{max-width:14rem}.plate img{aspect-ratio:4/5}}
-@media (max-width:760px){.portrait{max-width:11rem}}
 .running-row{overflow:hidden}.rh-nav{overflow-x:auto;white-space:nowrap;min-width:0}
 iframe{box-sizing:border-box;max-width:100%}iframe[width][height]{height:auto;aspect-ratio:16/9}table:not([class]){display:block;max-width:100%;overflow-x:auto}
 .accomplishments-list li h3::before{content:"";display:inline-block;width:.45em;height:.45em;border-radius:50%;background:var(--dot);margin-right:.5em;vertical-align:.12em}
 .sec-grid>*{min-width:0}@media (max-width:900px){.sec-grid{grid-template-columns:minmax(0,1fr)}}
 .media-list li a{box-sizing:border-box;max-width:100%}.index-grid>*,.media-grid>*{min-width:0}@media (max-width:900px){.index-grid{grid-template-columns:minmax(0,1fr)}}
 .sec{overflow-x:clip}
-@media (max-width:760px){.portrait{max-width:100%;display:grid;grid-template-columns:11rem minmax(0,1fr);column-gap:1.1rem;align-items:end}.portrait .disc{display:none}.portrait figcaption{margin-top:0;font-size:1rem}}
+@media (max-width:760px){.portrait .disc{display:none}}
+
+/* COLOR BANDS. Each home section is a full-width flat band, and so is the
+   header of its own page. Every color comes from the --band-<section>-*
+   variables below, so a color set is only a set of their values: "Paint" is
+   the default; html[data-colors=...] holds the others, which the preview-only
+   switcher (assets/js/color-sets.js) applies. Per band: bg (field), ink (text),
+   head (headings), sub (secondary text); every pair meets WCAG AA (4.5:1).
+   --cat-1..5 color the category dots on /writing/ (3:1 or more on white).
+   Persimmon (--dot) stays the one accent, and Contact keeps it in every set. */
+:root{
+--band-events-bg:#c4923a;--band-events-ink:#0e1f1b;--band-events-head:#0e1f1b;--band-events-sub:#2a2414;
+--band-expertise-bg:#1e4a6d;--band-expertise-ink:#fff;--band-expertise-head:#fff;--band-expertise-sub:#d3e0ea;
+--band-experience-bg:#fff;--band-experience-ink:#0e1f1b;--band-experience-head:#0e1f1b;--band-experience-sub:#4b5a56;
+--band-accomplishments-bg:#2c6e62;--band-accomplishments-ink:#fff;--band-accomplishments-head:#fff;--band-accomplishments-sub:#dcece7;
+--band-media-bg:#efe6ee;--band-media-ink:#0e1f1b;--band-media-head:#5a3558;--band-media-sub:#54475a;
+--band-education-bg:#7fa79d;--band-education-ink:#0e1f1b;--band-education-head:#0e1f1b;--band-education-sub:#1d302b;
+--band-contact-bg:var(--dot);--band-contact-ink:#0e1f1b;--band-contact-head:#0e1f1b;--band-contact-sub:#0e1f1b;
+--cat-1:#1e4a6d;--cat-2:#2c6e62;--cat-3:#9c7124;--cat-4:#5a3558;--cat-5:#4f7d72}
+html[data-colors=sea]{
+--band-events-bg:#b7cdd0;--band-events-ink:#0e1f1b;--band-events-head:#0e1f1b;--band-events-sub:#2b3c3f;
+--band-expertise-bg:#23405a;--band-expertise-ink:#fff;--band-expertise-head:#fff;--band-expertise-sub:#d0dce6;
+--band-accomplishments-bg:#3b6470;--band-accomplishments-ink:#fff;--band-accomplishments-head:#fff;--band-accomplishments-sub:#e0ecef;
+--band-media-bg:#e7eef1;--band-media-ink:#0e1f1b;--band-media-head:#23405a;--band-media-sub:#46545b;
+--band-education-bg:#8fb0b8;--band-education-ink:#0e1f1b;--band-education-head:#0e1f1b;--band-education-sub:#1c2d31;
+--cat-1:#23405a;--cat-2:#2f6f73;--cat-3:#7a6a3a;--cat-4:#56617d;--cat-5:#4e7a6c}
+html[data-colors=earth]{
+--band-events-bg:#c4923a;--band-events-ink:#0e1f1b;--band-events-head:#0e1f1b;--band-events-sub:#2a2414;
+--band-expertise-bg:#6b6a3a;--band-expertise-ink:#fff;--band-expertise-head:#fff;--band-expertise-sub:#ecebd8;
+--band-accomplishments-bg:#7a5236;--band-accomplishments-ink:#fff;--band-accomplishments-head:#fff;--band-accomplishments-sub:#efe2d8;
+--band-media-bg:#e8ebdc;--band-media-ink:#0e1f1b;--band-media-head:#4f4e24;--band-media-sub:#4c4d3c;
+--band-education-bg:#aba270;--band-education-ink:#0e1f1b;--band-education-head:#0e1f1b;--band-education-sub:#262414;
+--cat-1:#6b6a3a;--cat-2:#7a5236;--cat-3:#9c7124;--cat-4:#4f5a36;--cat-5:#7d6650}
+html[data-colors=quiet]{
+--band-events-bg:#f4ecdb;--band-events-ink:#0e1f1b;--band-events-head:#7a5a1e;--band-events-sub:#4d4633;
+--band-expertise-bg:#e6eef5;--band-expertise-ink:#0e1f1b;--band-expertise-head:#1e4a6d;--band-expertise-sub:#3e4d59;
+--band-accomplishments-bg:#e4f0ec;--band-accomplishments-ink:#0e1f1b;--band-accomplishments-head:#2c6e62;--band-accomplishments-sub:#3c4f4a;
+--band-media-bg:#f1eaf0;--band-media-ink:#0e1f1b;--band-media-head:#5a3558;--band-media-sub:#54475a;
+--band-education-bg:#e9f1ee;--band-education-ink:#0e1f1b;--band-education-head:#3f6b61;--band-education-sub:#3f4f4a}
+.band-events{--bg:var(--band-events-bg);--fg:var(--band-events-ink);--head:var(--band-events-head);--sub:var(--band-events-sub)}
+.band-expertise{--bg:var(--band-expertise-bg);--fg:var(--band-expertise-ink);--head:var(--band-expertise-head);--sub:var(--band-expertise-sub)}
+.band-experience{--bg:var(--band-experience-bg);--fg:var(--band-experience-ink);--head:var(--band-experience-head);--sub:var(--band-experience-sub)}
+.band-accomplishments{--bg:var(--band-accomplishments-bg);--fg:var(--band-accomplishments-ink);--head:var(--band-accomplishments-head);--sub:var(--band-accomplishments-sub)}
+.band-media{--bg:var(--band-media-bg);--fg:var(--band-media-ink);--head:var(--band-media-head);--sub:var(--band-media-sub)}
+.band-education{--bg:var(--band-education-bg);--fg:var(--band-education-ink);--head:var(--band-education-head);--sub:var(--band-education-sub)}
+.band-contact{--bg:var(--band-contact-bg);--fg:var(--band-contact-ink);--head:var(--band-contact-head);--sub:var(--band-contact-sub)}
+.band{background:var(--bg);color:var(--fg);--ink:var(--fg);--muted:var(--sub)}
+.band .section-title,.band .page-title,.band-media .media-category h3,.band-media .media-group-heading{color:var(--head)}
+.band :focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.band-contact .contact-link{background:#0e1f1b;color:#fff}
+.band-contact .contact-link:hover{background:#fff;color:#0e1f1b}
+.sec{padding:4.5rem 0}
+
+/* shortened home sections and their "see all" pill */
+.see-all-row{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2.5rem}
+.see-all{display:inline-flex;align-items:center;gap:.65rem;padding:.7rem 1.3rem;border:2px solid currentColor;border-radius:99px;font-weight:700;font-size:.98rem;line-height:1.2;text-decoration:none;transition:background .2s,color .2s}
+.see-all-arrow{width:.5em;height:.5em;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg);margin-left:-.1em}
+.see-all:hover,.see-all:focus-visible{background:var(--fg,var(--ink));color:var(--bg,#fff)}
+.expertise-grid.is-brief{gap:0 3rem}
+.expertise-grid.is-brief .expertise-card{border-top:1px solid color-mix(in srgb,currentColor 35%,transparent);padding:.9rem 0 1rem}
+.timeline.is-brief .timeline-item{padding:.85rem 0;border-top:1px solid color-mix(in srgb,currentColor 18%,transparent)}
+.timeline.is-brief .timeline-item:first-child{border-top:0}
+.band-accomplishments .accomplishments-list li h3::before{background:var(--dot)}
+
+/* section pages: a slim band header, then the full list on white */
+.page-band{padding:1.5rem 0 3rem}
+.site-name{margin:0 0 2.75rem;font-family:var(--name-font);font-weight:900;font-stretch:110%;letter-spacing:-.045em;font-size:1.7rem;line-height:1}
+.site-name a{text-decoration:none;display:inline-block}
+.site-name .w+.w{margin-left:.05em}
+.page-title{font-family:var(--head-font);font-weight:900;font-stretch:108%;letter-spacing:-.035em;font-size:clamp(2.6rem,7vw,5.25rem);line-height:.98;max-width:16ch}
+.page-main{padding:3.5rem 0 4.5rem}
+.page-main .timeline,.page-main .accomplishments-list{max-width:56rem}
+.page-main .accomplishments-list{grid-template-columns:1fr;gap:2rem}
+.page-main .accomplishments-list li:first-child p{font-size:inherit;max-width:none;margin-top:.35rem}
+.page-main .timeline-item{border-top:1px solid rgba(14,31,27,.12)}
+.page-main .timeline-item:first-child{border-top:0}
+
+.page-main .expertise-card h2,.page-main .timeline-body h2,.page-main .accomplishments-list h2{font-family:var(--head-font);font-weight:750;font-size:1.3rem;line-height:1.3;letter-spacing:-.01em}
+.page-main .timeline-body h2{font-size:1.15rem}
+.page-main .accomplishments-list li h2::before{content:"";display:inline-block;width:.45em;height:.45em;border-radius:50%;background:var(--dot);margin-right:.5em;vertical-align:.12em}
+
+/* /writing/ */
+.cat-1{--cat:var(--cat-1)}.cat-2{--cat:var(--cat-2)}.cat-3{--cat:var(--cat-3)}.cat-4{--cat:var(--cat-4)}.cat-5{--cat:var(--cat-5)}
+.writing-filter{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:2.5rem}
+.writing-filter[hidden]{display:none}
+.wf-btn{font:inherit;font-weight:650;font-size:.9rem;line-height:1.2;display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;border:2px solid var(--ink);border-radius:99px;background:#fff;color:var(--ink);cursor:pointer}
+.wf-btn:hover{background:#f1f3f2}
+.wf-btn[aria-pressed=true]{background:var(--ink);color:#fff}
+.wf-btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.cat-dot{flex:none;width:.65rem;height:.65rem;border-radius:50%;background:var(--cat)}
+.wf-btn[aria-pressed=true] .cat-dot{box-shadow:0 0 0 2px #fff}
+.writing-list{max-width:52rem}
+.writing-year{display:grid;grid-template-columns:6.5rem minmax(0,1fr);gap:1.5rem;padding:1.25rem 0;border-top:1px solid rgba(14,31,27,.12)}
+.writing-year[hidden],.writing-items li[hidden]{display:none}
+.writing-year-heading{font-weight:900;font-stretch:108%;letter-spacing:-.03em;font-size:1.7rem;line-height:1.1;position:sticky;top:1rem;align-self:start;padding-top:.55rem}
+.writing-items li>a,.writing-items li>.m-row{position:relative;display:block;padding:.7rem .5rem .7rem 1.6rem;margin:0 -.5rem}
+.writing-items li>a::before,.writing-items li>.m-row::before{content:'';position:absolute;left:.5rem;top:1.2rem;width:.55rem;height:.55rem;border-radius:50%;background:var(--cat,var(--muted));transform:none}
+.writing-items li>a:hover{padding-left:1.6rem;background:rgba(14,31,27,.04)}
+.writing-items li>a:hover .m-title{text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:2px}
+.m-cat{font-weight:650}
+.writing-items .m-meta{justify-content:flex-start;flex-wrap:wrap;gap:.1rem 1rem}
+@media (max-width:760px){
+  .sec{padding:3.25rem 0}
+  .page-band{padding:1.25rem 0 2.25rem}
+  .site-name{margin-bottom:2rem;font-size:1.45rem}
+  .page-main{padding:2.25rem 0 3rem}
+  .writing-year{grid-template-columns:1fr;gap:.25rem}
+  .writing-year-heading{position:static;padding-top:0}
+  .see-all-row{margin-top:2rem}
+}

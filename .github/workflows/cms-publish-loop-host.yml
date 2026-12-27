@@ -1,6 +1,6 @@
 # Thin caller — copied into a site repo as
-# `.github/workflows/cms-publish-loop-host.yml`. Owns the schedule / push
-# triggers + run-name; delegates the host-repo canary publish loop to the
+# `.github/workflows/cms-publish-loop-host.yml`. Owns the push / dispatch
+# triggers + run-name (its cron lives in .github/scheduler.yml); delegates the host-repo canary publish loop to the
 # platform's reusable workflow. The e2e harness + the cms-recursion-gate /
 # await-prod-deploy / post-failure-comment composites all live in the
 # platform repo. Keep `platform_ref` equal to the `@vX.Y.Z` pin on the
@@ -18,14 +18,34 @@ run-name: >-
 
 # Daily, since cms-platform#1068: the reusable's single-page loop
 # (`cms-publish-loop-single-page.spec.js`) publishes through this site's own
-# `media` folder collection and `_data/contact.yml`, then restores both. The
+# `media` folder collection and its hidden `_data/e2e_publish_loop.yml` entry,
+# then restores both; neither is ever on a public page (cms-platform#1367). The
 # four canary-collection specs self-skip here (`cms.base_collections: []`).
-# No push trigger: the examples/site caller's push paths are canary files this
-# site does not have. Off the hour, clear of canary-prod's 12:00 probe.
+# Off the hour, clear of canary-prod's 12:00 probe.
+#
+# Push: the examples/site caller's push paths are canary files this site does
+# not have, so this caller names its own. Both are changes the daily run used
+# to find a day or more late:
+# - this file, which every platform bump rewrites. The platform's recursion
+#   gate runs this loop, and only this loop, on a bump-only push, after the
+#   bump's own production deploy (cms-platform e2e/cms-recursion-churn.js).
+# - admin/**, whose seam (admin/collections.site.yml) the single-page spec
+#   reads its media labels from: relabeling the media form (#639, #646) left
+#   the loop red from Dec 4 to Dec 10, 2026.
+# - _config.yml, whose `cms:` block shapes the rendered /admin config.
+# admin/** and _config.yml are what adamdaniel.ai's prod loop watches on push.
+# Here this loop takes them: the prod loop has nothing to publish on a
+# single-page site (its reusable skips every step), so it stays manual.
+# The loop's own merges touch only `_media/` files and
+# `_data/e2e_publish_loop.yml`, never these paths, so it cannot re-fire itself.
 on:
-  schedule:
-    - cron: '23 12 * * *'
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/cms-publish-loop-host.yml
+      - admin/**
+      - _config.yml
 
 permissions:
   contents: read
@@ -34,9 +54,9 @@ permissions:
 
 jobs:
   host-loop:
-    uses: Adam-S-Daniel/cms-platform/.github/workflows/cms-publish-loop-host.yml@v0.1.202
+    uses: Adam-S-Daniel/cms-platform/.github/workflows/cms-publish-loop-host.yml@v0.1.249
     with:
       # Pin to the SAME ref as the `uses:` pin above so the harness matches.
-      platform_ref: v0.1.202
+      platform_ref: v0.1.249
     secrets:
       CMS_E2E_PAT: ${{ secrets.CMS_E2E_PAT }}

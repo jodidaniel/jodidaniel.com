@@ -2,49 +2,26 @@
 
 ## CI: the e2e lane surfaces many contexts but requires ONE
 
-`e2e-tests.yml` here is a thin caller; the platform reusable fans the Playwright
-suite out over a **`project` matrix — one job per Playwright project, the two
-admin projects as three `--shard` jobs each** (14 jobs since cms-platform
-v0.1.120, each on its own runner, each installing only its own browser engine)
-behind an aggregating `e2e` gate job. So a PR shows 14 informational
-`e2e / project (<slot>)` checks (e.g. `e2e / project (chromium-laptop)`,
-`e2e / project (webkit-iphone16-shard-1-of-3)`) plus the ONE required `e2e / e2e`, which is the
-gate. No ruleset names the per-project contexts, and nothing in this repo needed
-changing for it.
-
-Most of those jobs are nearly empty here: `cms.base_collections: []` means the
-generic-collection specs self-skip (see the platform's #33 guard registry), so a
-single-page bio exercises far fewer tests than a full consumer.
-
-Every project job runs at the SAME worker count (`150%` — 6 on a 4-vCPU runner);
-an earlier version of this line said the counts "differ per project by design",
-which was never true of the shipped config. Whole-suite `--shard` stays unused
-(it balances by test count, and per-test durations span 5 ms → 90 s); only the
-two admin projects are sharded, where the tests are of similar weight.
-
-The install restores apt's downloaded `.deb`s from a cache only a `main` run can
-save, so this repo's `warm-e2e-apt-cache.yml` re-seeds it daily (02:37 UTC, plus
-`workflow_dispatch`; not a required check). Without it a slow Ubuntu mirror can
-hold one lane for 20+ minutes — the v0.1.120 bump PR's own pre-seed run did
-exactly that (gate 1379 s). The measurements are in the platform's
+`e2e-tests.yml` here is a thin caller; the platform reusable fans the suite out
+into one informational `e2e / project (<slot>)` job per Playwright project
+behind the ONE required `e2e / e2e` gate. How the jobs, workers, shards and apt
+cache work, with the measurements, is in the platform's
 [`docs/E2E-PARALLELISM.md`](https://github.com/Adam-S-Daniel/cms-platform/blob/main/docs/E2E-PARALLELISM.md).
-To dial the workers down without a platform release, pass the reusable's
-`workers` input from this caller (e.g. `workers: "2"`).
+Two facts are specific to this site:
 
-**Expect ~150-210 s**, not a single number: three consecutive bump PRs of the
-same suite measured 148 s, 150 s and 210 s. The spread is per-lane browser-install
-variance (this repo's `webkit-iphone16` install ranged 29-61 s) plus runner
-allocation, not test time — so a 20% swing between two runs is not a regression.
-`webkit-iphone16` is the long pole here too (190 s on the v0.1.70 bump: 61 s
-install + 99 s tests), because WebKit runs the `@admin-read` specs several times
-slower than Chromium does.
+- Most of those jobs are nearly empty here: `cms.base_collections: []` means
+  the generic-collection specs self-skip (the platform's #33 guard registry),
+  so a single-page bio runs far fewer tests than a full consumer.
+- `warm-e2e-apt-cache.yml` re-seeds the apt cache daily (its cron is in
+  `.github/scheduler.yml`; also `workflow_dispatch`; not a required check).
+  To dial the workers down without a platform release, pass the reusable's
+  `workers` input from the `e2e-tests.yml` caller (e.g. `workers: "2"`).
 
 ## Workflow triggers and scheduled-run behavior
 
-- **The 9 PR-triggered callers no longer fire on `pull_request: edited`**
-  (`dependabot-auto-merge`, `deploy-preview`, `e2e-stub`, `e2e-tests`,
-  `parity-preview`, `platform-pin-consistency`, `preview-media`, `secrets-scan`,
-  `visual-regression`). A caller that skips emits **no check-run at all**, so an
+- **Every PR-triggered caller except `agent-checks` no longer fires on
+  `pull_request: edited`** (read the `pull_request.types` in each workflow for
+  the current set). A caller that skips emits **no check-run at all**, so an
   `edited` run WITHDRAWS a context an earlier run already reported green, and
   only a new SHA restores it — which a finished automated PR (a bump) never
   gets. The per-job `if:` that used to narrow `edited` to
@@ -87,14 +64,10 @@ checks those rules.
 Formerly tracked in AGENTS.md; all three are resolved.
 
 - ~~**#27 — saving fails: org OAuth App access restrictions.**~~ **RESOLVED.**
-  Login worked, but the `jodidaniel` GitHub **org** had OAuth App access
-  restrictions on and the CMS OAuth App (Client ID `Ov23li6Nb58IZi6Nj5SY`)
-  wasn't approved for the org, so Decap could authenticate (read) but
-  **couldn't persist** ("Failed to persist entry: API_ERROR … OAuth App
-  access restrictions"). An **org owner** approved the app (Settings →
-  Third-party access) — saving from `/admin` now works (login + persist both
-  succeed). adamdaniel never hit this (it's user-owned); jodidaniel was the
-  first org-owned consumer. See #27.
+  The `jodidaniel` org's OAuth App restrictions blocked saves from `/admin`
+  until an org owner approved the app. Editors now sign in through a GitHub App,
+  to which those restrictions do not apply; see cms-platform's
+  [`docs/ADMIN-AUTH-SECURITY.md`](https://github.com/Adam-S-Daniel/cms-platform/blob/main/docs/ADMIN-AUTH-SECURITY.md#rollout-record-2026-11-30).
 - ~~**`CMS_E2E_PAT` repo secret not provisioned.**~~ **RESOLVED.** The secret
   is provisioned and the token-driven CMS automation reusables —
   `cms-automerge-nudge`, `auto-resolve-newline-conflict`, `sweep-stale-cms-prs`

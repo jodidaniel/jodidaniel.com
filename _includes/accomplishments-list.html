@@ -1,0 +1,22 @@
+{%- comment -%}
+  Accomplishments, in /admin order. `include.group`: "other" lists the items
+  whose "Where It Shows" is the other accomplishments page (`group: other`);
+  anything else lists What She Helped Build (every other item, so one with no
+  group still shows there). `include.limit`: the first that many, else all.
+{%- endcomment -%}
+{%- assign hl = include.hl | default: 3 -%}
+{%- assign accomplishments_sorted = site.accomplishments | sort_by_weight -%}
+{%- if include.group == "other" -%}
+{%- assign accomplishments_sorted = accomplishments_sorted | where: "group", "other" -%}
+{%- else -%}
+{%- assign accomplishments_sorted = accomplishments_sorted | where_exp: "a", "a.group != 'other'" -%}
+{%- endif -%}
+{%- assign acc_limit = include.limit | default: accomplishments_sorted.size | plus: 0 -%}
+<ol class="sec-body accomplishments-list">
+    {%- for a in accomplishments_sorted limit: acc_limit -%}
+    <li>
+        <h{{ hl | plus: 0 }}>{{ a.title | escape }}</h{{ hl | plus: 0 }}>
+        <p>{{ a.text | escape }}</p>
+    </li>
+    {%- endfor -%}
+</ol>

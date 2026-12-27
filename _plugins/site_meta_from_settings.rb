@@ -17,7 +17,8 @@
 #
 # A blank or missing field leaves the value alone: `title:` in _config.yml stays
 # as the fallback site title; with no launch title the page serves the site
-# title alone, and with no launch description it serves none.
+# title alone, and with no launch description it serves none. Both launch
+# values apply only once `site_live` is true.
 #
 # Unit tests: scripts/test-site-meta.rb
 
@@ -43,7 +44,10 @@ module JodiSiteMeta
     # <subtitle>, which would serve the launch claim while the site is in coming-soon mode.
     live = settings.is_a?(Hash) && settings["site_live"] == true
     config["description"] = found["launch_description"] if live && found.key?("launch_description")
-    home_pages.each { |page| page.data["title"] = found["launch_title"] } if found.key?("launch_title")
+    # Gated the same way: in coming-soon mode the home page's title is the
+    # site name alone, so no page variable holds the launch claim for a
+    # template or plugin to print before go-live.
+    home_pages.each { |page| page.data["title"] = found["launch_title"] } if live && found.key?("launch_title")
     found
   end
 end

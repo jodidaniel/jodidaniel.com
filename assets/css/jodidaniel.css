@@ -1134,19 +1134,6 @@ section[tabindex="-1"]:focus {
     flex: 1;
 }
 
-.cat-count {
-    display: grid;
-    place-items: center;
-    min-width: 1.6rem;
-    height: 1.6rem;
-    padding-inline: 0.4rem;
-    border-radius: 999px;
-    background: var(--pink);
-    font-size: 0.75rem;
-    font-variant-numeric: tabular-nums;
-    transition: background-color 0.2s;
-}
-
 .media-category h3::after {
     content: "";
     flex: none;
@@ -1163,11 +1150,6 @@ section[tabindex="-1"]:focus {
 .media-category[open] h3::after {
     margin-bottom: -0.25rem;
     rotate: 225deg;
-}
-
-.media-category summary:hover .cat-count,
-.media-category summary:focus-visible .cat-count {
-    background: var(--marker);
 }
 
 .media-list li {

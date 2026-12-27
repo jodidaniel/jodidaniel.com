@@ -1,10 +1,11 @@
-Self-hosted web fonts (latin subset, woff2, variable). Both families are
+Self-hosted web fonts (latin subset, woff2, variable). All three families are
 licensed under the SIL Open Font License 1.1; the license texts sit beside the
-files (OFL-Fraunces.txt, OFL-PublicSans.txt) and travel with them, as the
-license requires.
+files (OFL-Fraunces.txt, OFL-PublicSans.txt, OFL-MonaSans.txt) and travel with
+them, as the license requires.
 
 The files are the unmodified "latin" builds from the Fontsource npm packages
-(fetched 2026-12-02 from registry.npmjs.org). Nothing was modified.
+(Fraunces and Public Sans fetched 2026-12-02, Mona Sans 2026-12-26, from
+registry.npmjs.org). Nothing was modified.
 
 fraunces-latin-opsz-normal.woff2
   Fraunces roman, variable: wght 100-900 and opsz 9-144. Display and body.
@@ -29,3 +30,12 @@ public-sans-latin-wght-normal.woff2
   Upstream: https://github.com/uswds/public-sans
   License: OFL-PublicSans.txt
   sha256 5ed4d31c988e73b258894244f209069ebe77dc7e564861954b21198b6de90d68
+
+mona-sans-latin-wdth-normal.woff2
+  Mona Sans roman, variable: wght 200-900 and wdth 75-125. The Dot look
+  (assets/css/dot.css): the only family the full home page loads.
+  Source: https://registry.npmjs.org/@fontsource-variable/mona-sans/-/mona-sans-5.3.1.tgz
+    (package/files/mona-sans-latin-wdth-normal.woff2)
+  Upstream: https://github.com/github/mona-sans
+  License: OFL-MonaSans.txt
+  sha256 5ea3740633e5ac7af56c13d7e8ec32bcae12e7723e53d34284469a8947ccb2f3

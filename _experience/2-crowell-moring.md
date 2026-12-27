@@ -1,4 +1,5 @@
 ---
+published: true
 title: "Partner & Managing Director"
 org: "Crowell & Moring LLP / Crowell Health Solutions"
 period: "2015–2025"

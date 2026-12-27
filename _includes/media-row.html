@@ -1,0 +1,38 @@
+{%- comment -%}
+  One Writing, Talks & Press row, on the home page and on /writing/.
+  A row links straight to the item's own `article_url`. Only an item with a
+  published PDF (the same three conditions as the PDF button in
+  _layouts/media.html) keeps its /media/<slug>/ page as the target, since that
+  page is the one place the PDF is offered. row_item.url is that page: Jekyll's
+  DocumentDrop shadows a front-matter `url`. An item with neither (a talk with
+  no page of its own) is plain text, not a link: its own page would only repeat
+  the row. scripts/media_rules.rb `home_href` mirrors this.
+  Params: `item`; `cat` (the category's place in the list, 1-5) adds the
+  category dot, its name and the filter key /writing/ uses.
+{%- endcomment -%}
+{%- assign row_item = include.item -%}
+<li id="media-{{ row_item.slug | escape }}"{% if include.cat %} class="cat-{{ include.cat | escape }}" data-cat="{{ include.cat | escape }}"{% endif %}>
+    {%- assign item_pdf = false -%}
+    {%- if row_item.pdf_public == true and row_item.pdf_archive_file and row_item.pdf_archive_file != "" -%}
+      {%- assign item_pdf_suffix = row_item.pdf_archive_file | slice: -4, 4 -%}
+      {%- if item_pdf_suffix == ".pdf" -%}{%- assign item_pdf = true -%}{%- endif -%}
+    {%- endif -%}
+    {%- assign item_article = row_item.article_url | default: "" | strip | safe_link_url -%}
+    {%- if item_pdf -%}
+    <a href="{{ row_item.url | relative_url | escape }}">
+    {%- elsif item_article != "" -%}
+    <a href="{{ item_article | escape }}" target="_blank" rel="noopener">
+    {%- else -%}
+    <div class="m-row">
+    {%- endif -%}
+        <span class="m-title">{{ row_item.title | escape }}</span>
+        <span class="m-meta">{% if include.cat %}<span class="m-cat">{{ row_item.category | escape }}</span>{% endif %}<span class="source">{{ row_item.source | escape }}</span>
+        {%- assign item_when = row_item | media_when -%}
+        {%- if item_when != "" %} <span class="m-date">{{ item_when | escape }}</span>{%- endif -%}
+        </span>
+    {%- if item_pdf or item_article != "" -%}
+    </a>
+    {%- else -%}
+    </div>
+    {%- endif -%}
+</li>

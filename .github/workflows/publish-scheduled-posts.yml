@@ -1,6 +1,6 @@
 # Thin caller — copied into a site repo as
-# `.github/workflows/publish-scheduled-posts.yml`. Owns the daily cron +
-# dispatch trigger + run-name; delegates the scheduled-post publish to
+# `.github/workflows/publish-scheduled-posts.yml`. Owns the
+# dispatch trigger + run-name (its cron lives in .github/scheduler.yml); delegates the scheduled-post publish to
 # the platform's reusable workflow. Keep `platform_ref` equal to the
 # `@vX.Y.Z` pin on the `uses:` line.
 #
@@ -15,18 +15,26 @@ run-name: >-
         && format('scheduled — {0}', github.event.schedule)
    || format('manual — @{0}', github.actor) }}
 on:
-  schedule:
-    - cron: '0 14 * * *'
   workflow_dispatch:
+    inputs:
+      # "posts" checks only for due posts (a site's 15-minute schedule in
+      # `.github/scheduler.yml`); empty runs every job (the daily run).
+      only:
+        type: string
+        default: ""
 # The reusable only reads the repo with GITHUB_TOKEN — every write (the
 # branch push, the PR, the labels) goes through CMS_E2E_PAT. The old
 # `contents: write` grant belonged to the retired push-to-main shape.
 permissions:
   contents: read
+  id-token: write
+  issues: write
 jobs:
   publish:
-    uses: Adam-S-Daniel/cms-platform/.github/workflows/publish-scheduled-posts.yml@v0.1.202
+    uses: Adam-S-Daniel/cms-platform/.github/workflows/publish-scheduled-posts.yml@v0.1.249
     with:
-      platform_ref: v0.1.202
+      platform_ref: v0.1.249
+      only: ${{ inputs.only }}
     secrets:
       CMS_E2E_PAT: ${{ secrets.CMS_E2E_PAT }}
+      MEDIA_ARCHIVE_CAPTURE_ROLE_ARN: ${{ secrets.MEDIA_ARCHIVE_CAPTURE_ROLE_ARN }}

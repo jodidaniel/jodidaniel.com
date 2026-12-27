@@ -51,14 +51,10 @@ Gotchas measured while setting this up (2026-08-29, platform v0.1.90),
   workflow (Draft/Review/Ready) — a Save applies immediately and the watcher
   rebuilds the site in ~2–10s. Prod behavior differs there; everything else
   (editors, fields, validation, media library) is the production admin UI.
-- **Sandboxed/egress-restricted environments** (Claude Code cloud): the
-  admin shell loads Decap from unpkg.com and the pages load Google Fonts —
-  both may be blocked. Mirror them from npm (`npm pack decap-cms@<pinned>`,
-  `@fontsource/raleway`, `@fontsource/source-sans-pro`), drop
-  `decap-cms.js` into the vendored gem's `theme/admin/` (the render hook
-  copies it into `_site/admin/`), point the shell's `<script src>` at it,
-  and serve the fonts from a local stylesheet. Test-instance-only edits —
-  never commit them.
+- **Sandboxed/egress-restricted environments** (Claude Code cloud): Decap is
+  vendored inside the theme gem and served from the same origin as `/admin`,
+  and the pages use the self-hosted Fraunces and Public Sans fonts, so
+  neither needs a CDN.
 - To test the **coming-soon state**, flip `site_live: false` in
   `_data/settings.yml` of the test copy (or, better, have the owner persona
   flip it through /admin — that rehearses the real go-live lever).
@@ -90,7 +86,9 @@ backend. Two boundaries decide what a session can do there, and both were
 measured on 2026-09-02 (platform v0.1.101, prod and `preview-pr220`):
 
 - **The credential boundary is the operator's, full stop.** The real `/admin`
-  is behind GitHub OAuth; a session does the unauthenticated subset and reports
+  is behind GitHub sign-in (the `jodidaniel-ai-cms-signin` GitHub App), and the
+  editor is served from `admin.jodidaniel.com` (since 2026-11-18), not the
+  apex; a session does the unauthenticated subset and reports
   BLOCKED for the rest until a logged-in browser or a scoped credential is
   handed over (#200, hard boundary 1). Nothing below changes that.
 - **Chromium in a Claude Code cloud session cannot reach the deployed site at
@@ -114,15 +112,15 @@ text extractor: HTTP status, tab title, the visible copy of the public pages,
 the 404 and `/preview/` pages, link labels against their destinations, and
 whether test content is really gone after cleanup. What it cannot judge:
 layout, contrast, spacing, and anything Decap renders — the `/admin` login
-screen included, because the shell is static and Decap mounts client-side
-from unpkg.
+screen included, because the shell is static and Decap mounts client-side.
 
 Two checks before judging anything on a deployed `/admin`:
 
 - **Confirm the CDN is serving the pinned platform.** `deploy-production`
   fires its CloudFront invalidation without waiting for it, so the edge can
   serve the previous admin for minutes after a green deploy (cms-platform
-  `AGENTS.md`, "A validation dispatch tests the code that is REACHABLE").
+  `AGENTS.md`, the bullet "A validation dispatch tests what is REACHABLE"
+  under "Operations: the short rules").
   Curl a served asset and grep for a symbol the pinned release introduced,
   e.g. `curl -s https://<host>/admin/publish-progress.js | grep -c
   'no-cache'` is non-zero from v0.1.101 on.

@@ -1,0 +1,8 @@
+{%- comment -%}
+  Sets `section_page_url` to the address of the section page whose
+  `section_anchor` is `include.anchor` (/work/ for "expertise", and so on), or
+  "" when that section has no page of its own.
+{%- endcomment -%}
+{%- assign section_page_url = "" -%}
+{%- assign section_page_hit = site.pages | where: "section_anchor", include.anchor | first -%}
+{%- if section_page_hit -%}{%- assign section_page_url = section_page_hit.url | relative_url -%}{%- endif -%}

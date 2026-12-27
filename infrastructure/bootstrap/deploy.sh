@@ -108,14 +108,13 @@ export MEDIA_ARCHIVE_BUCKET="jodidaniel-com-media-archive"
 export GITHUB_REPO="${GITHUB_REPO:-jodidaniel.com}"
 export APEX_DOMAIN="${APEX_DOMAIN:-jodidaniel.com}"
 # The editor's own host (cms-platform#517; runbook: cms-platform
-# docs/ADMIN-AUTH-SECURITY.md, "Runbook, per site"). Defaulted here because the
-# platform script re-sends every parameter: a redeploy without it would ask
-# CloudFormation to REMOVE the admin distribution, certificate and record.
+# docs/ADMIN-AUTH-SECURITY.md, "Runbook, per site"), live since 2026-11-18;
+# <apex>/admin redirects to it. Defaulted here because the platform script
+# re-sends every parameter: a redeploy without it would ask CloudFormation to
+# REMOVE the admin distribution, certificate and record.
 # `-` and not `:-` on purpose: an explicitly empty ADMIN_DOMAIN is the
-# rollback (`ADMIN_DOMAIN= bash infrastructure/bootstrap/deploy.sh`). The first
-# run with this default CREATES the admin host and turns <apex>/admin into a
-# redirect to it, so deploy the OAuth proxy with the admin origin in
-# ALLOWED_ORIGINS first (runbook step 2).
+# rollback (`ADMIN_DOMAIN= bash infrastructure/bootstrap/deploy.sh`), and the
+# OAuth proxy's ALLOWED_ORIGINS must list the admin origin either way.
 export ADMIN_DOMAIN="${ADMIN_DOMAIN-admin.${APEX_DOMAIN}}"
 if [[ -n "$PROXY_STACK_NAME" && "$BOOTSTRAP_STACK_NAME" == "$PROXY_STACK_NAME" ]]; then
   error "Refusing: the bootstrap stack name ${BOOTSTRAP_STACK_NAME} is the STACK_NAME in ${PARAMS_FILE}, the OAuth proxy stack. Nothing was deployed."

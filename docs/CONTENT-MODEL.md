@@ -12,7 +12,8 @@ data file:
 | `_data/header.yml`   | `name`, `tagline`                              | **Header / Hero** (`site_header`) |
 | `_data/about.yml`    | `photo`, `intro_heading`, `lead`, `bio[]`, `nav[]` | **About** (`site_about`) |
 | `_data/contact.yml`  | `heading`, `intro`, `links[]`                  | **Contact** (`site_contact`) |
-| `_data/settings.yml` | `site_live` (coming-soon mode), `coming_soon`, `seo` (site name, launch title, Google description), `footer`, `back_to_top_label`, `skip_link_label`, `section_headings`, `share` (link-preview picture and search-engine-only facts) | **Site Settings** (`site_settings`) |
+| `_data/e2e_publish_loop.yml` | `test_fixture`, `marker`, `image`: the only data the platform's publish tests change. No layout reads it; the theme prints it at `/e2e/data/e2e-publish-loop/` (noindex, in no sitemap, feed or listing) | Not in the sidebar: `e2e_fixture` has `hide: true` (cms-platform#1367) |
+| `_data/settings.yml` | `site_live` (coming-soon mode), `coming_soon`, `seo` (site name, launch title, Google description), `footer`, `back_to_top_label`, `skip_link_label`, `section_headings`, `section_pages` (the four section pages' headings, "see all" button text and how much the home page shows), `share` (link-preview picture and search-engine-only facts) | **Site Settings** (`site_settings`) |
 | `_data/not_found.yml` | `heading`, `message`, `home_link_label`, `skip_link_label` — the 404 page (`404.html` → `_layouts/not-found.html`) | **Site Settings** → "Page-Not-Found Page" (`site_settings` file `not_found`) |
 
 **The About photo can be any shape.** `photo` is one image path; the owner
@@ -65,6 +66,29 @@ honestly.
   owner can upload a different picture in `/admin` without it. Unit tests:
   `scripts/test-share-image.rb`.
 
+- **The daily media round trip does not use this field** (cms-platform#1367).
+  The `cms-media-roundtrip` loop (`.github/workflows/cms-media-roundtrip.yml`,
+  daily 15:37 UTC) uploads its test picture into the hidden test entry
+  `_data/e2e_publish_loop.yml`, which no public page reads, then clears it and
+  deletes the upload.
+- **`_data/settings.yml` holds no comments.** Decap rewrites the whole file on
+  every save from `/admin`, so notes about it live here instead:
+  - `site_title` is the name in the tab; `launch_title` is the ROLE ONLY.
+    `{% seo %}` composes the tab title as "<launch_title> | <site_title>";
+    putting her name in `launch_title` renders "Jodi Daniel Digital Health Law
+    & Policy Leader | Jodi Daniel" (jekyll-seo-tag strips the "|" from a page
+    title and appends the site title anyway). Measured on the built `_site`.
+  - The launch title and description are the real copy and stay in the file,
+    held back at the point of use while `site_live` is false: `_layouts/home.html`
+    skips `{% seo %}` and serves `site_title` plus
+    `coming_soon.seo_description`, so go-live stays a one-line flag flip
+    (issue #26). Keep `coming_soon.seo_description` free of any marketing claim.
+  - `section_headings` read as labels a person would say out loud (Jodi's
+    2026-08-30 feedback). `media_authored_heading` / `media_coverage_heading`
+    split what she wrote from what was written about her; see the
+    `media_authored_cats` / `media_coverage_cats` comment in `_includes/media-categories.html`.
+  - `back_to_top_label` and `skip_link_label` are accessible labels kept
+    editable under the site's "every visible string" rule (#198, WCAG 2.4.1).
 - **Open**: `_includes/home-seo.html` calls `{% seo %}` with the share titles led
   by her name (the tab `<title>` is unchanged) and adds one `Person` JSON-LD
   built only from repo content: current role and firm (first Experience item
@@ -90,14 +114,15 @@ changed the URL hash and nothing else happened, with no error anywhere to
 explain why. The owner's experienced symptom was "I renamed a nav label and
 now the button is dead."
 
-`admin/collections.site.yml` now makes `anchor` a `select` over the six
+`admin/collections.site.yml` now makes `anchor` a `select` over the seven
 sections in `_layouts/home.html` this nav can actually jump to. `about` is
 deliberately excluded from the options: the nav list renders *inside* the
 About card itself, so a pill pointing at its own container isn't a meaningful
 destination.
 
 **This options list is DUAL-MAINTAINED with `_layouts/home.html`**, exactly
-like `media_by_category` there vs. the media `category` select `options:`
+like `media_authored_cats` / `media_coverage_cats` (`_includes/media-categories.html`) vs. the media
+`category` select `options:`
 (see "Outbound link label + PDF button label" below): adding, removing, or
 renaming a `<section id="...">` in the layout means editing this options list
 too, or the new/renamed section becomes unreachable from the nav picker with
@@ -118,6 +143,59 @@ prints a `note` saying so. The verifier's second, coming-soon-off pass (issue #3
 see "What the build verifies" further down) runs it for real against a
 disposable build with coming-soon mode forced off, where a skip is a failure.
 
+### Section pages: `/work/`, `/career/`, `/built/`, `/writing/`
+
+The full home page is short: four sections show a summary and end with a pill
+button to a page of their own that lists everything, and her other
+accomplishments (honors, boards, roles) have a fifth page, `/recognition/`. No new kind of content —
+each page reads the same collection as its home section.
+
+| Page | Home section (`section_anchor`) | Home page shows | The page shows |
+|---|---|---|---|
+| `/work/` (`work.html`) | `expertise` | titles only | every area with its description |
+| `/career/` (`career.html`) | `experience` | period, role, organization | the timeline with descriptions |
+| `/built/` (`built.html`) | `accomplishments` | the first `home_count` (default 4) of the `group: built` items | every `group: built` item |
+| `/recognition/` (`recognition.html`) | none (`section_anchor: recognition`, `band: accomplishments`) | nothing; a second pill under What She Helped Build links here | every `group: other` item: honors, rankings, boards, roles |
+| `/writing/` (`writing.html`) | `media` | the newest `home_count` per category (default 2) | every item, one column, newest first, grouped by year, a dot in its category's color, category filter buttons |
+
+- **Copy**: `_data/settings.yml` `section_pages.<anchor>` — `heading` (the page's
+  h1 and tab title; blank falls back to `section_headings.<anchor>_heading`),
+  `see_all_label` (the pill), `home_count`, and for `media` also `all_label`,
+  `filter_label` and `undated_label`. `/admin`: Site Settings → Section Pages.
+- **Wiring**: each page is a root file with `layout: section-page` and
+  `section_anchor:`. `_includes/section-page-url.html` finds a section's page by
+  that key, so the home intro nav links a section to its page when one exists
+  (Events, Education and Contact still jump down the page; the dock keeps
+  in-page anchors) and `_includes/see-all.html` renders the pill. The nav's
+  `anchor` closed set is unchanged: the four sections are still on the home
+  page, so the verifier's anchor checks still hold.
+- **Coming-soon mode**: `_layouts/section-page.html` renders only the
+  coming-soon shell while `site_live` is false (noindex, the site name as the
+  title, no heading), and `_plugins/section_pages.rb` keeps the pages out of
+  `sitemap.xml` and sets their `title` only once live
+  (`ruby scripts/test-section-pages.rb`). The launch preview gets the full
+  pages the same way it gets the full home page: the platform's
+  `launch-preview` job rewrites `site_live` to true in its build tree.
+  `scripts/verify-build-artifacts.rb` checks both states (its "section pages"
+  group), including that no bio title appears on a coming-soon section page.
+- **Year groups on `/writing/`**: the `media_year` filter
+  (`_plugins/media_order.rb`): the owner's "Ongoing" text, else the year of
+  `sort_date`, else `undated_label`. The groups follow `newest_first`, so they
+  come out in list order. `/media/<slug>/`'s back link returns to the item's row
+  on `/writing/`.
+- **Color bands**: every home section is a flat band, and each section page's
+  header is its section's band. All band colors are `--band-<section>-{bg,ink,head,sub}`
+  custom properties in `assets/css/dot.css`; `--cat-1..5` color the category
+  dots. A color set is one block of those values (`:root` is the default,
+  "Paint"; `html[data-colors=sea|earth|quiet]` the others).
+  `A11yRules.band_contrast_problems` (`scripts/a11y_rules.rb`) fails the build
+  if any set's text is under 4.5:1 on its band or a dot under 3:1 on white.
+  `assets/js/color-sets.js` is a preview-only review aid (it returns at once
+  unless the host is `preview-*.jodidaniel.com` or local) that switches sets
+  and carries `?colors=<id>` across internal links; remove it and
+  `_includes/color-sets.html` once a set is chosen, and make that set the
+  `:root` values.
+
 ### Repeating sections → folder collections (one file per item, ordered by `weight`)
 
 Declared in `_config.yml` `collections:` with **`output: false`** (editable
@@ -131,30 +209,37 @@ ordered by `start_date`, not `weight`" below.
 
 | Collection | Directory | Per-item fields |
 |------------|-----------|-----------------|
-| `expertise`       | `_expertise/`       | `title`, `description`, `weight` |
-| `experience`      | `_experience/`      | `title`, `org`, `period`, `description`, `weight` |
-| `accomplishments` | `_accomplishments/` | `published` ("Show on site", first), `title`, `text`, `weight` |
-| `media`           | `_media/`           | `published` ("Show on site", first), `category`, `title`, `sort_date` ("Date", optional), `date_display` ("Show the date as", optional), `source`, `article_url` (optional; blank renders the row as plain text), `link_label` (optional), `pdf_archive_file` (optional), `pdf_public` ("Let visitors download this PDF", default `false`), `pdf_label` (optional) |
-| `education`       | `_education/`       | `degree`, `field`, `school`, `weight` |
-| `events`          | `_events/`          | `published` ("Show on site", first), `title`, `org`, `start_date`, `end_date` (optional), `date_display`, `location`, `session` (optional), `event_url` (optional) |
+| `expertise`       | `_expertise/`       | `published` ("Hidden", first), `title`, `description`, `weight` |
+| `experience`      | `_experience/`      | `published` ("Hidden", first), `title`, `org`, `period`, `description`, `weight` |
+| `accomplishments` | `_accomplishments/` | `published` ("Hidden", first), `title`, `text`, `group` ("Where It Shows": `built`, things she helped create, shown under What She Helped Build and on `/built/`; `other`, everything else, on `/recognition/` only; no value counts as `built`), `weight` |
+| `media`           | `_media/`           | `published` ("Hidden", first), `category`, `title`, `sort_date` ("Date", optional), `date_display` ("Show the date as", optional), `source`, `article_url` (optional; blank renders the row as plain text), `link_label` (optional), `pdf_archive_file` (optional), `pdf_public` ("Let visitors download this PDF", default `false`), `pdf_label` (optional) |
+| `education`       | `_education/`       | `published` ("Hidden", first), `degree`, `field`, `school`, `weight` |
+| `events`          | `_events/`          | `published` ("Hidden", first), `title`, `org`, `start_date`, `end_date` (optional), `date_display`, `location`, `session` (optional), `event_url` (optional) |
 
-**Hidden items: `published` ("Show on site").** `accomplishments`, `media`
-and `events` carry Jekyll's own `published` key as a boolean in `/admin`. Off
-(`published: false`) keeps the item in the repo and in `/admin` but out of
+**Hidden items: `published` ("Hidden").** Every folder collection
+carries Jekyll's own `published` key, shown in `/admin` as the platform's
+**Hidden** switch (`widget: hidden-switch`, the key inverted, so the switch and the
+list's status use one word). On (`published: false`) keeps the item in the
+repo and in `/admin` but out of
 `site.<collection>`, so it renders nowhere and a hidden media item gets no
-`/media/<slug>/` page.
+`/media/<slug>/` page. It is the one way to take an item off the site without
+deleting it: cms-platform hides Decap's "Published ▾ → Unpublish", which
+deleted the item and then published it again (cms-platform's
+`docs/PUBLISHING-UX.md` §2.6). In the `/admin` lists such an item reads
+**Hidden**; one with saved changes not yet published reads **Draft**.
 
 The words follow one model (cms-platform#1177): **Publish** is the button
 only, **Draft** means saved changes not yet published, and the switch's states
 are **shown** and **hidden**. So the switch's hint never says "draft"; it reads
-"You do not need to touch this to publish. Turn it off only to hide an item
-without deleting it." It is the FIRST field, directly under the status bar
+"You do not need to touch this to publish. Turn it on only to keep an item
+off the site without deleting it." It is the FIRST field, directly under the status bar
 whose wording depends on it, and the platform's `switch-state-line.js` says its
 state in words beside it. `scripts/verify-build-artifacts.rb` fails a field
 label that says "publish" (other than a Publish Date) or a `published` label,
 hint, filter or summary that says "draft". Every committed
-item states the key explicitly: Decap shows a **missing** boolean as off, so an
-item without it would be hidden the first time someone saves it.
+item states the key explicitly: the Hidden switch reads a missing key as shown,
+but the plain boolean these collections used before cms-platform v0.1.213 read
+it as off and hid the item on its next save.
 `scripts/verify-build-artifacts.rb` runs its built-output media checks over the
 published items only, and checks drafts separately (source rules hold, no built
 page, title absent from the home page).
@@ -240,14 +325,14 @@ each forced by what the section actually needs:
   existing ones — the trade-off every other section's `weight` field makes
   in the other direction (an explicit, editor-controlled order that has to
   be kept in sync by hand).
-- **`start_date` must stay a quoted `"YYYY-MM-DD"` string, never a bare
-  date.** Decap's `string` widget always writes a quoted scalar, so a
-  Decap-saved value parses as a Ruby/YAML String. A hand edit that drops the
-  quotes (`start_date: 2026-09-17`) gets auto-resolved to a YAML timestamp
-  (a `Date` object) instead, and `sort: 'start_date'` on a mix of Strings
-  and Dates compares mismatched types — `scripts/verify-build-artifacts.rb`
-  asserts every `_events/*.md`'s `start_date` is a String matching
-  `\A\d{4}-\d{2}-\d{2}\z` for exactly this reason. The admin seam uses the
+- **`start_date` may be saved with or without quotes.** Decap's `string`
+  widget writes `start_date: 2027-01-14` bare, which YAML reads as a `Date`;
+  a hand edit may quote it, which stays a String. `sort: 'start_date'` cannot
+  compare the two, so `_plugins/event_dates.rb` turns every event's
+  `start_date` and `end_date` into the same ISO String before any page
+  renders (`ruby scripts/test-event-dates.rb`).
+  `scripts/verify-build-artifacts.rb` accepts either spelling but fails any
+  value that is not a real `YYYY-MM-DD` day. The admin seam uses the
   equivalent `pattern: ['^[0-9]{4}-[0-9]{2}-[0-9]{2}$', ...]`. Its
   backslash-free spelling survives the whole-fragment YAML round-trip that a
   platform field-library `$ref` activates while keeping the same date shape.
@@ -287,9 +372,7 @@ session", per its `/admin` hint) has no talk to record, so it can simply be
 deleted, or left to drop off on its own (confirm with her first: she may have
 spoken anyway). The DHNY
 Summit was removed this way; ADAPT moved to Talks & Panels on 2026-10-31 and DirectTrust on 2026-11-04. Talks & Panels lists newest first by
-its Date, so give the moved item the talk's date. An in-browser
-upcoming/past split on one Speaking list is planned for the restructure and
-is not built yet.
+its Date, so give the moved item the talk's date.
 
 **The new `about.yml` field, `lead`, costs above-the-fold space.** Feedback
 item 2 split the About card's copy in two: `lead` is a single sentence that
@@ -297,9 +380,10 @@ renders *above* the nav pills (in `.intro-lead`), and the rest of `bio[]`
 renders *below* them (in `.intro-bio`) — see `_layouts/home.html` and
 `assets/css/jodidaniel.css`. `lead` and the nav pills are the only content
 above the fold on a laptop-height viewport; every character added to `lead`
-pushes the nav pills further down the page, which is exactly what
-`measure-fold.js` (see the CSS above-the-fold tuning it drove) exists to
-catch before it ships. Keep it to roughly one sentence.
+pushes the nav pills further down the page. `scripts/verify-build-artifacts.rb`
+checks the DOM order that makes the fold possible (lead and nav before the
+bio) but not the pixels, so look at the page in a browser before shipping a
+longer `lead`. Keep it to roughly one sentence.
 
 **Media is special**: items carry a `category`, and the five categories live
 in **two GROUPS** — the owner's request to separate media appearances/
@@ -344,7 +428,8 @@ the item's optional archived **`pdf`** next to the outbound **`article_url`**,
 each with an optional per-item button-label override (`link_label`,
 `pdf_label`) — see "Outbound link label + PDF button label" below.
 
-The home page's media rows link **straight to `article_url`** (a new tab).
+The media rows (the home page's newest few per category, and every row on
+`/writing/`, both from `_includes/media-row.html`) link **straight to `article_url`** (a new tab).
 A row keeps `/media/<slug>/` as its target only when that page offers
 something the source does not: a published PDF (the PDF button's three
 conditions). `article_url` is optional ("Article URL" in `/admin`): an item
@@ -413,7 +498,7 @@ Before #194, `_layouts/media.html` hardcoded the outbound link's text as
 podcast episode, a Supreme Court amicus brief PDF, or a conference talk, and a
 literal in the layout besides (never `/admin`-editable). The fix is a per-item
 optional override plus a category-derived default, the same shape as
-`media_by_category` below:
+the `media_authored_cats` / `media_coverage_cats` lists below:
 
 - **`link_label`** (optional string). When an editor sets it, that exact text
   is the button's label — for the unusual item the category default doesn't
@@ -437,7 +522,7 @@ optional override plus a category-derived default, the same shape as
   **This map is the THIRD leg of a three-way dual-maintenance triangle**,
   alongside the `category` select `options:` in `admin/collections.site.yml`
   and the `media_authored_cats`/`media_coverage_cats` lists in
-  `_layouts/home.html` (see "Media is special" above) — adding, renaming, or
+  `_includes/media-categories.html`, which the home page and `/writing/` both read (see "Media is special" above) — adding, renaming, or
   moving a category between groups means editing all three, or the new/moved
   category silently falls back to "Read the article" on its own page, drops
   out of the home page's grouped list, or both.
@@ -553,7 +638,7 @@ is a coming-soon shell, so on the committed build none of those rows has a page
 to read, and neither do the nav, Events, Media-grouping and above-the-fold
 groups. So after checking the committed `_site`, the verifier copies the source
 into a temporary directory outside the repo (without `.git`), forces
-`site_live: true` in that copy only, adds six synthetic `_media` entries (one
+`site_live: true` in that copy only, adds synthetic `_media` entries (one
 withheld, one published, and `.PDF`, `.Pdf`, no suffix and `.pdf.txt` names,
 all ticked), builds it, and runs every assertion again. On that pass a group
 coming-soon mode would hide is a failure, and each PDF row above must run at least
@@ -587,7 +672,7 @@ rows.
 **The temporary copy holds tracked files only.** It is built from exactly the
 files `git ls-files` reports, never from "everything except", so the gitignored
 local content a working checkout carries (`infrastructure/site-params.env`, which
-holds real OAuth credentials, `.cms-platform`, `.jodidaniel-real-content`,
+holds the sign-in App's real credentials, `.cms-platform`, `.jodidaniel-real-content`,
 `e2e/node_modules`) never reaches `/tmp`. Without git metadata (a tarball
 checkout) it walks the tree instead and refuses `infrastructure/`, `*.env` and
 the same local-only names. The verifier asserts the copy holds nothing outside
@@ -605,9 +690,12 @@ would not, and a draft that passed locally could fail in CI.
 **The bucket exists and the deploy is wired.**
 `jodidaniel-com-media-archive` is live and verified private (public access
 blocked on all four axes, no bucket policy, versioning on, AES256), and the
-GitHub Actions role holds its own read-only statement — `s3:GetObject` +
+production deploy role holds its own read-only statement — `s3:GetObject` +
 `s3:ListBucket`, so a deploy can copy a capture out but can never overwrite or
-delete the only copy. Step 5 of the platform's `docs/MEDIA-ARCHIVE.md` is now
+delete the only copy. Only that role reads the archive: a preview gets a
+placeholder PDF for each opted-in key instead (cms-platform's
+[`docs/MEDIA-ARCHIVE.md`](https://github.com/Adam-S-Daniel/cms-platform/blob/main/docs/MEDIA-ARCHIVE.md),
+#1197). Step 5 of the platform's `docs/MEDIA-ARCHIVE.md` is now
 done here: `media_archive_bucket` is set on **both** deploy callers, and
 `platform_ref` on the production one.
 
@@ -635,14 +723,13 @@ cms-platform#360 fixed it by exempting the two opt-in keys from the key-set
 compare (and adding the pairing assertion above); it shipped in **v0.1.95**,
 so any ref from that release onward carries it.
 
-**What is still outstanding is the bytes.** All 8 `_media` entries naming a
-`pdf_archive_file` are `pdf_public: false` on `main`, so a production deploy
-finds nothing opted in and exits 0. But the archive objects are not uploaded —
-`bash scripts/media-archive.sh audit` lists all 8 as missing. That matters the
-moment a box is ticked: with the deploy wired, an entry whose `pdf_public` is
-true and whose object is absent now **fails the deploy loudly** (`exit 1`)
-rather than shipping a "Download PDF" button that 404s. Upload the object first,
-then tick the box.
+**Whether the bytes are uploaded is a live question.** Run
+`bash scripts/media-archive.sh audit` for which `_media` entries naming a
+`pdf_archive_file` have no object in the archive; the count is not recorded
+here because it changes. With the deploy wired, an entry whose `pdf_public` is
+true and whose object is absent **fails the deploy loudly** (`exit 1`) rather
+than shipping a "Download PDF" button that 404s. Upload the object first, then
+tick the box.
 
 **Adding an archived PDF, end to end.**
 
@@ -670,7 +757,7 @@ page's links once the site is live.
 file collections above — and **nothing else**. The generic platform
 collections (posts / tags / projects / pages / e2e) are hidden by
 `cms.base_collections: []` in `_config.yml` (an empty keep-list hides them all;
-honored by `cms-platform-theme` >= v0.1.7). This single-page bio has no blog.
+honored by `cms-platform-theme` >= v0.1.7). This bio (a home page plus four section pages) has no blog.
 
 The admin UI itself is **delivered by the gem** (`cms-platform-theme`), not
 vendored here. The only admin file this repo owns is the **site seam**

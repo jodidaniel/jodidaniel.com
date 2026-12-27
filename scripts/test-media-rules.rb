@@ -90,6 +90,20 @@ class MediaRulesTest < Minitest::Test
     end
   end
 
+  # The layouts drop an article link whose scheme could run script (the gem's
+  # safe_link_url filter); the row is then plain text, as with no link at all.
+  def test_home_row_with_a_script_scheme_is_not_a_link
+    ["javascript:alert(1)", " JavaScript:alert(1)", "java\tscript:alert(1)", "data:text/html,x", "vbscript:x"].each do |url|
+      assert_nil MediaRules.home_href("/repo/_media/1-a.md", { "article_url" => url }), url.inspect
+    end
+  end
+
+  def test_home_row_keeps_web_mail_and_site_links
+    ["https://example.com/a", "http://example.com/a", "mailto:a@example.com", "/media/x/", "//example.com/a"].each do |url|
+      assert_equal url, MediaRules.home_href("/repo/_media/1-a.md", { "article_url" => url }), url.inspect
+    end
+  end
+
   def test_a_pdf_the_item_page_would_not_offer_does_not_keep_the_item_page
     [
       { "pdf_archive_file" => "a.PDF", "pdf_public" => true },
@@ -184,5 +198,15 @@ class MediaRulesTest < Minitest::Test
     assert MediaRules.title_rendered?(html, "Health IT & Privacy"), "escaped ampersand"
     assert MediaRules.title_rendered?(html, %(It's "Here")), "escaped quotes, as Liquid's escape writes them"
     refute MediaRules.title_rendered?(html, "")
+  end
+
+  # --- the platform's publish test items (cms-platform#1367) ---
+
+  def test_publish_test_items_are_known_by_flag_or_name
+    assert MediaRules.publish_test_item?("/repo/_media/ordinary.md", { "test_fixture" => true })
+    assert MediaRules.publish_test_item?("/repo/_media/e2e-publish-loop-1.md", {})
+    assert MediaRules.publish_test_item?("/repo/_media/0-e2e-publish-loop-1.md", nil)
+    refute MediaRules.publish_test_item?("/repo/_media/1-why-e2e-tests-matter.md", { "test_fixture" => false })
+    refute MediaRules.publish_test_item?("/repo/_media/2018-jama.md", {})
   end
 end

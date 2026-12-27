@@ -16,6 +16,14 @@ module MediaRules
 
   module_function
 
+  # An item the platform's publish test made: flagged, or named `e2e-` after an
+  # optional order number. The rule of the theme's exclude_e2e_posts.rb.
+  def publish_test_item?(source_path, front_matter)
+    return true if front_matter.is_a?(Hash) && front_matter["test_fixture"] == true
+
+    page_slug(source_path, front_matter).match?(/\A(?:\d+-)?e2e-/)
+  end
+
   # The value of an optional text field, "" when the key is absent. Decap writes NO key
   # for an optional text field left blank (issue #338), so absent must mean empty.
   def optional_text(front_matter, key)
@@ -124,8 +132,26 @@ module MediaRules
   def home_href(source_path, front_matter)
     return "/media/#{page_slug(source_path, front_matter)}/" if public_pdf?(front_matter)
 
-    article = optional_text(front_matter, "article_url").strip
+    article = safe_link_url(optional_text(front_matter, "article_url"))
     article.empty? ? nil : article
+  end
+
+  SAFE_LINK_SCHEMES = %w[http https mailto].freeze
+
+  # Mirrors the cms-platform-theme gem's `safe_link_url` Liquid filter, which the
+  # layouts apply to `article_url`: the stripped value, or "" when its scheme is
+  # anything but http, https or mailto (javascript:, data:, ...). The scheme is
+  # read as a browser reads it: leading controls and spaces skipped, tabs and
+  # newlines ignored.
+  def safe_link_url(value)
+    value = value.to_s.strip
+    return "" if value.empty?
+
+    parsed = value.sub(/\A[\u0000- ]+/, "").delete("\t\n\r")
+    scheme = parsed[/\A([A-Za-z][A-Za-z0-9+.\-]*):/, 1]
+    return value if scheme.nil?
+
+    SAFE_LINK_SCHEMES.include?(scheme.downcase) ? value : ""
   end
 
   # Where the built page for a `_media` source file lives under the built site `site_dir`.

@@ -22,3 +22,14 @@ admin/config-local.yml
 # full mockup content lives here until it lands via a reviewed Decap PR, and
 # must never be committed onto the placeholder branch / main.
 .jodidaniel-real-content/
+# Local tool output (Python scripts under scripts/, the e2e harness when the
+# local lane places it here, Jekyll's incremental build).
+node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+.jekyll-metadata
+.sass-cache/
+*.log
+test-results/
+playwright-report/

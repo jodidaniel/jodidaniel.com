@@ -2,6 +2,38 @@
 .claude/hooks/*.sh text eol=lf
 # managed by _agent-guidance: the agent-checks runner must stay LF for bash (see ADR 0021)
 .githooks/* text eol=lf
+
+# Line endings (same rule as adamdaniel.ai, its issue 4085): without this,
+# Windows checkouts with core.autocrlf=true get CRLF working-tree files, which
+# breaks bash scripts such as infrastructure/bootstrap/deploy.sh under WSL and
+# Jekyll's "\n\n" excerpt separator. Text is LF in the index AND the working
+# tree on every platform. No file here needs CRLF (no .bat/.cmd/.ps1).
+* text=auto eol=lf
+
+# The share-card font's license is kept byte-for-byte as upstream ships it.
+scripts/share-card/OFL.txt -text
+
+# Binary types: never normalize.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.avif binary
+*.ico binary
+*.webm binary
+*.mp4 binary
+*.mov binary
+*.mp3 binary
+*.wav binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+*.eot binary
+*.pdf binary
+*.zip binary
+*.gz binary
 # managed by _agent-guidance: synced tooling is vendored, not this repo's code (see ADR 0048)
 .githooks/** linguist-vendored
 # managed by _agent-guidance: synced tooling is vendored, not this repo's code (see ADR 0048)

@@ -1,4 +1,5 @@
 ---
+published: true
 title: "Attorney-Advisor"
 org: "Civil Rights Division, Office of the General Counsel, HHS"
 period: "Prior to 2000"

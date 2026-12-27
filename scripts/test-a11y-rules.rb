@@ -286,4 +286,41 @@ class A11yRulesTest < Minitest::Test
     problems = A11yRules.media_heading_problems(GOOD_MEDIA, "Some other title")
     assert(problems.any? { |p| p.include?("not the item title") }, problems.inspect)
   end
+
+  # --- the color bands of dot.css ----------------------------------------------------------
+
+  BAND_CATS = (1..5).map { |n| "--cat-#{n}:#1e4a6d" }.join(";")
+  BAND_CSS = ":root{--dot:#ff5530;--band-a-bg:#1e4a6d;--band-a-ink:#fff;--band-a-head:#fff;--band-a-sub:#d3e0ea;" \
+             "--band-c-bg:var(--dot);--band-c-ink:#0e1f1b;--band-c-head:#0e1f1b;--band-c-sub:#0e1f1b;#{BAND_CATS}}" \
+             "html[data-colors=quiet]{--band-a-bg:#e6eef5;--band-a-ink:#0e1f1b;--band-a-head:#1e4a6d;--band-a-sub:#3e4d59}"
+
+  def test_band_sets_are_read_and_inherit_the_default
+    sets = A11yRules.band_color_sets(BAND_CSS)
+    assert_equal %w[paint quiet], sets.keys
+    assert_equal "#e6eef5", sets["quiet"]["--band-a-bg"]
+    assert_equal "#ff5530", A11yRules.band_value(sets["quiet"], "--band-c-bg")
+  end
+
+  def test_passing_bands_report_nothing
+    assert_empty A11yRules.band_contrast_problems(BAND_CSS)
+  end
+
+  def test_a_low_contrast_band_text_is_reported_in_its_set
+    css = BAND_CSS.sub("--band-a-sub:#3e4d59", "--band-a-sub:#9aa8b4")
+    problems = A11yRules.band_contrast_problems(css)
+    assert_equal 1, problems.size, problems.inspect
+    assert_match(/\Aquiet: a sub #9aa8b4 on #e6eef5/, problems.first)
+  end
+
+  def test_a_pale_category_dot_and_a_non_hex_value_are_reported
+    css = BAND_CSS.sub("--cat-3:#1e4a6d", "--cat-3:#c4923a").sub("--band-a-head:#fff", "--band-a-head:white")
+    problems = A11yRules.band_contrast_problems(css)
+    assert(problems.any? { |p| p.include?("--cat-3 #c4923a") }, problems.inspect)
+    assert(problems.any? { |p| p.include?("a head \"white\"") }, problems.inspect)
+  end
+
+  def test_no_sets_is_a_problem
+    assert_equal ["no color sets found"], A11yRules.band_contrast_problems("body{color:#000}")
+  end
+
 end
