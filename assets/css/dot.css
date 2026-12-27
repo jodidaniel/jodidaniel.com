@@ -64,7 +64,6 @@ h3{font-family:var(--head-font);font-weight:700;font-size:1.15rem;line-height:1.
 .media-category summary{list-style:none;cursor:pointer}
 .media-category summary::-webkit-details-marker{display:none}
 .media-category h3{display:flex;align-items:baseline;gap:.5rem;font-size:1.05rem;padding-bottom:.5rem}
-.cat-count{font-family:var(--body-font);font-weight:500;font-size:.85rem;color:var(--muted)}
 .media-list li a{display:block;text-decoration:none;padding:.7rem 0}
 .m-title{display:block;font-weight:600;line-height:1.35}
 .m-meta{display:flex;justify-content:space-between;gap:1rem;font-size:.85rem;color:var(--muted);margin-top:.2rem}
@@ -119,7 +118,7 @@ h3{font-family:var(--head-font);font-weight:700;font-size:1.15rem;line-height:1.
 .intro-nav ol{gap:.4rem 1.25rem}
 /* DOT. One typeface, black-green ink on white, and a single persimmon dot: the dot of the "i" in Jodi. It is the whole brand: it marks the current role, the place you are, the thing under your pointer. */
 @font-face{font-family:'Mona Sans';font-weight:200 900;font-stretch:75% 125%;font-display:swap;src:url('../fonts/mona-sans-latin-wdth-normal.woff2') format('woff2')}
-:root{--ground:#fff;--ink:#0e1f1b;--muted:#4b5a56;--dot:#ff5530;--dot-text:#d23a15;
+:root{--ground:#fff;--ink:#0e1f1b;--muted:#4b5a56;--dot:#ff5530;
 --body-font:'Mona Sans',sans-serif;--head-font:'Mona Sans',sans-serif;--head-weight:800;--name-font:'Mona Sans',sans-serif;--name-weight:900;--name-track:-.045em}
 .intro-section{grid-template-columns:minmax(0,1fr) 20rem;align-items:end;padding:3.5rem 0 3.5rem}
 .masthead{padding-bottom:1.75rem}
@@ -152,7 +151,6 @@ h3{font-weight:750;letter-spacing:-.01em}
 .media-list li a:hover{padding-left:1.6rem;background:none}
 .media-list li a:hover::before{transform:scale(1)}
 .media-list a:hover .m-title{text-decoration:none}
-.cat-count{color:var(--dot-text);font-weight:800}
 .degree{font-size:3rem;letter-spacing:-.04em;font-weight:900}
 .sec-contact{background:var(--dot);color:var(--ink)}
 .contact-intro{font-weight:900;letter-spacing:-.035em;font-stretch:108%;max-width:20ch}

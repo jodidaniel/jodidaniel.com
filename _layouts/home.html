@@ -318,7 +318,7 @@
               grows. Each category is a <details>, open in the markup, so everything is
               there without script; on a phone the script below folds all but
               the first, which turns five long lists into five tappable
-              headings with counts.
+              headings.
             {%- endcomment -%}
             <div class="sec-body">
             <div class="index-grid">
@@ -346,7 +346,7 @@
                   {%- assign category_items = all_media_sorted | where: "category", category | newest_first -%}
                   {%- if category_items and category_items != empty -%}
                   <details class="media-category" open>
-                      <summary><h3><span class="cat-name">{{ category | escape }}</span><span class="cat-count">{{ category_items.size | escape }}</span></h3></summary>
+                      <summary><h3><span class="cat-name">{{ category | escape }}</span></h3></summary>
                       <ul class="media-list">
                           {%- for item in category_items -%}
                           <li id="media-{{ item.slug | escape }}">
@@ -573,8 +573,6 @@
             });
         })();
         </script>
-        {%- comment -%} Brush ideas switcher: a review aid that runs only on preview hosts (see the script's header). {%- endcomment -%}
-        <script src="{{ '/assets/js/brush-preview.js' | relative_url }}" defer></script>
         </main>
         {%- endif -%}{%- comment -%} end: full-site sections (site_live) {%- endcomment -%}
 
