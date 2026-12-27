@@ -125,29 +125,13 @@
                     </nav>
                     {%- endif -%}
                 </div>
-                {%- comment -%}
-                  The caption is a name tag stuck on the photo. It is derived,
-                  not typed: the current role is the first Experience item
-                  whose period says "present" (the rule home-seo.html uses).
-                {%- endcomment -%}
+                {%- comment -%} The photo stands alone: no caption under it. {%- endcomment -%}
                 {%- if has_photo -%}
-                {%- assign plate_job = nil -%}
-                {%- assign plate_jobs = site.experience | sort_by_weight -%}
-                {%- for job in plate_jobs -%}
-                  {%- assign plate_period = job.period | downcase -%}
-                  {%- if plate_job == nil and plate_period contains "present" -%}{%- assign plate_job = job -%}{%- endif -%}
-                {%- endfor -%}
                 <figure class="portrait animate-in delay-3">
                     <span class="disc" aria-hidden="true"></span>
                     <div class="plate">
                         <img class="profile-image" src="{{ about.photo | relative_url | escape }}" alt="{{ site.data.header.name | escape }}" width="{{ shape.width | default: 400 | escape }}" height="{{ shape.height | default: 500 | escape }}" fetchpriority="high">
                     </div>
-                    {%- if plate_job and plate_job.title and plate_job.title != "" -%}
-                    <figcaption>
-                        <span class="plate-role">{{ plate_job.title | escape }}</span>
-                        {%- if plate_job.org and plate_job.org != "" %} <span class="plate-org">{{ plate_job.org | escape }}</span>{%- endif -%}
-                    </figcaption>
-                    {%- endif -%}
                 </figure>
                 {%- endif -%}
             </div>

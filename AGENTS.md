@@ -67,9 +67,10 @@ the "i" in Jodi (the h1 keeps the real letter; `.ji-g` clips its tittle). The
 coming-soon page, `media.html` and the 404 keep `jodidaniel.css`. Three things to
 know before changing the marked-up look:
 
-- **Every derived mark is computed, never typed**: the photo's name tag is the
-  first Experience item whose period says "present", and the same test rings
-  that role's dates in the timeline. Nothing reads the build date.
+- **Every derived mark is computed, never typed**: the current role is the
+  first Experience item whose period says "present", and that test marks the
+  role's dates in the timeline. Nothing reads the build date. The photo has
+  no caption.
 - **The photo slot adapts to the uploaded file.** `_plugins/photo_shape.rb`
   reads `about.photo` at build time (`ruby scripts/test-photo-shape.rb`): a
   landscape photo gets a wide card, anything else an upright one, a PNG with
