@@ -28,8 +28,6 @@ img{display:block;max-width:100%;height:auto}
 .intro-nav a{text-decoration:none;font-weight:600;font-size:.95rem;background:linear-gradient(currentColor,currentColor) left bottom/0 2px no-repeat;padding-bottom:2px;transition:background-size .25s ease}
 .intro-nav a:hover,.intro-nav a:focus-visible{background-size:100% 2px}
 .portrait{position:relative}
-.portrait figcaption{display:flex;flex-direction:column;margin-top:.75rem;font-size:.9rem;line-height:1.35}
-.plate-role{font-weight:700}
 .intro-bio{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:3rem;padding:3.5rem 0 1rem}
 .bio-para p{font-size:1.02rem}
 .bio-para:first-child p{font-size:clamp(1.3rem,2.2vw,1.65rem);line-height:1.4}
@@ -64,7 +62,6 @@ h3{font-family:var(--head-font);font-weight:700;font-size:1.15rem;line-height:1.
 .media-category summary{list-style:none;cursor:pointer}
 .media-category summary::-webkit-details-marker{display:none}
 .media-category h3{display:flex;align-items:baseline;gap:.5rem;font-size:1.05rem;padding-bottom:.5rem}
-.cat-count{font-family:var(--body-font);font-weight:500;font-size:.85rem;color:var(--muted)}
 .media-list li a{display:block;text-decoration:none;padding:.7rem 0}
 .m-title{display:block;font-weight:600;line-height:1.35}
 .m-meta{display:flex;justify-content:space-between;gap:1rem;font-size:.85rem;color:var(--muted);margin-top:.2rem}
@@ -119,7 +116,7 @@ h3{font-family:var(--head-font);font-weight:700;font-size:1.15rem;line-height:1.
 .intro-nav ol{gap:.4rem 1.25rem}
 /* DOT. One typeface, black-green ink on white, and a single persimmon dot: the dot of the "i" in Jodi. It is the whole brand: it marks the current role, the place you are, the thing under your pointer. */
 @font-face{font-family:'Mona Sans';font-weight:200 900;font-stretch:75% 125%;font-display:swap;src:url('../fonts/mona-sans-latin-wdth-normal.woff2') format('woff2')}
-:root{--ground:#fff;--ink:#0e1f1b;--muted:#4b5a56;--dot:#ff5530;--dot-text:#d23a15;
+:root{--ground:#fff;--ink:#0e1f1b;--muted:#4b5a56;--dot:#ff5530;
 --body-font:'Mona Sans',sans-serif;--head-font:'Mona Sans',sans-serif;--head-weight:800;--name-font:'Mona Sans',sans-serif;--name-weight:900;--name-track:-.045em}
 .intro-section{grid-template-columns:minmax(0,1fr) 20rem;align-items:end;padding:3.5rem 0 3.5rem}
 .masthead{padding-bottom:1.75rem}
@@ -136,7 +133,7 @@ h3{font-family:var(--head-font);font-weight:700;font-size:1.15rem;line-height:1.
 .tagline{font-weight:500;font-size:clamp(1.2rem,2vw,1.5rem);margin-top:1.5rem}
 .intro-nav a{font-size:.95rem;background-image:linear-gradient(var(--dot),var(--dot))}
 .plate img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 25%}
-.plate-role::before,.period.is-current::before,.rh-nav a[aria-current]::before{content:'';display:inline-block;width:.6em;height:.6em;border-radius:50%;background:var(--dot);margin-right:.5em}
+.period.is-current::before,.rh-nav a[aria-current]::before{content:'';display:inline-block;width:.6em;height:.6em;border-radius:50%;background:var(--dot);margin-right:.5em}
 .bio-para:first-child p{font-weight:500;letter-spacing:-.015em}
 .intro-bio strong{font-weight:750}
 .section-title{font-stretch:108%;letter-spacing:-.03em}
@@ -152,7 +149,6 @@ h3{font-weight:750;letter-spacing:-.01em}
 .media-list li a:hover{padding-left:1.6rem;background:none}
 .media-list li a:hover::before{transform:scale(1)}
 .media-list a:hover .m-title{text-decoration:none}
-.cat-count{color:var(--dot-text);font-weight:800}
 .degree{font-size:3rem;letter-spacing:-.04em;font-weight:900}
 .sec-contact{background:var(--dot);color:var(--ink)}
 .contact-intro{font-weight:900;letter-spacing:-.035em;font-stretch:108%;max-width:20ch}
@@ -163,11 +159,10 @@ h3{font-weight:750;letter-spacing:-.01em}
 @media (max-width:760px){.intro-section{grid-template-columns:1fr}}
 .masthead h1 .w{white-space:nowrap}@media (max-width:760px){.masthead h1{font-size:clamp(3.8rem,21vw,5.4rem)}}
 @media (max-width:760px){.portrait{max-width:14rem}.plate img{aspect-ratio:4/5}}
-@media (max-width:760px){.portrait{max-width:11rem}}
 .running-row{overflow:hidden}.rh-nav{overflow-x:auto;white-space:nowrap;min-width:0}
 iframe{box-sizing:border-box;max-width:100%}iframe[width][height]{height:auto;aspect-ratio:16/9}table:not([class]){display:block;max-width:100%;overflow-x:auto}
 .accomplishments-list li h3::before{content:"";display:inline-block;width:.45em;height:.45em;border-radius:50%;background:var(--dot);margin-right:.5em;vertical-align:.12em}
 .sec-grid>*{min-width:0}@media (max-width:900px){.sec-grid{grid-template-columns:minmax(0,1fr)}}
 .media-list li a{box-sizing:border-box;max-width:100%}.index-grid>*,.media-grid>*{min-width:0}@media (max-width:900px){.index-grid{grid-template-columns:minmax(0,1fr)}}
 .sec{overflow-x:clip}
-@media (max-width:760px){.portrait{max-width:100%;display:grid;grid-template-columns:11rem minmax(0,1fr);column-gap:1.1rem;align-items:end}.portrait .disc{display:none}.portrait figcaption{margin-top:0;font-size:1rem}}
+@media (max-width:760px){.portrait .disc{display:none}}
