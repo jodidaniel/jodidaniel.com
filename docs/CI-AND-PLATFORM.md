@@ -19,6 +19,12 @@ Two facts are specific to this site:
 
 ## Workflow triggers and scheduled-run behavior
 
+- **What makes this site deploy is generated from `_config.yml` `exclude:`.** The
+  `paths` lists in `deploy-production.yml` and `deploy-preview.yml` are never edited by
+  hand: change `exclude:`, then run
+  `node .cms-platform/e2e/deploy-paths.js --write --site .`. e2e fails while they
+  differ. An unknown file deploys. Rule and reasons: cms-platform's
+  `docs/OPERATIONS.md`, "What makes a site deploy".
 - **Every PR-triggered caller except `agent-checks` no longer fires on
   `pull_request: edited`** (read the `pull_request.types` in each workflow for
   the current set). A caller that skips emits **no check-run at all**, so an
