@@ -16,7 +16,7 @@ run-name: >-
         && format('push — {0} @{1}', github.ref_name, github.actor)
    || format('manual — @{0}', github.actor) }}
 
-# Daily, since cms-platform#1068's single-page media round trip: this site has
+# Weekly. cms-platform#1068's single-page media round trip: this site has
 # `cms.base_collections: []` (no posts collection), so the reusable runs
 # `cms-media-roundtrip-single-page.spec.js` here. It uploads a test picture into
 # the hidden test entry `_data/e2e_publish_loop.yml`, which no public page reads
@@ -24,7 +24,7 @@ run-name: >-
 # removes it, publishes again, then deletes the upload and waits for it to 404.
 # Needs cms-platform >= v0.1.242.
 #
-# Schedule: the cron lives in .github/scheduler.yml (15:37 UTC, clear of the
+# Schedule: the cron lives in .github/scheduler.yml (Thursdays 15:37 UTC, clear of the
 # host loop, publish-scheduled-posts and the editorial label audit); all
 # real-prod loops share the `prod-mutating-loop` lane, so an overlap queues
 # rather than collides.

@@ -16,7 +16,7 @@ run-name: >-
         && format('push — {0} @{1}', github.ref_name, github.actor)
    || format('manual — @{0}', github.actor) }}
 
-# Daily, since cms-platform#1068: the reusable's single-page loop
+# Weekly (Tuesdays). cms-platform#1068: the reusable's single-page loop
 # (`cms-publish-loop-single-page.spec.js`) publishes through this site's own
 # `media` folder collection and its hidden `_data/e2e_publish_loop.yml` entry,
 # then restores both; neither is ever on a public page (cms-platform#1367). The
@@ -24,7 +24,7 @@ run-name: >-
 # Off the hour, clear of canary-prod's 12:00 probe.
 #
 # Push: the examples/site caller's push paths are canary files this site does
-# not have, so this caller names its own. Both are changes the daily run used
+# not have, so this caller names its own. Both are changes the scheduled run used
 # to find a day or more late:
 # - this file, which every platform bump rewrites. The platform's recursion
 #   gate runs this loop, and only this loop, on a bump-only push, after the
