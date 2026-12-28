@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "searched_at": "2026-12-21T13:07:50Z",
+  "searched_at": "2026-12-28T13:13:24Z",
   "person": "Jodi Daniel",
   "findings": [
     {
@@ -20,7 +20,7 @@
         "path": "_media/1-health-policy-academy.md",
         "content": "---\ncategory: \"Talks & Panels\"\ntitle: \"Health Policy Academy\"\nsource: \"Alliance for Health Policy\"\ndate_display: \"March 2026\"\narticle_url: \"https://www.allhealthpolicy.org/events/panel-4-health-policy-academy-deep-dive-artificial-intelligence-in-health-care\"\nweight: 1\n---\n"
       },
-      "last_seen": "2026-12-15T10:48:05Z"
+      "last_seen": "2026-12-28T13:13:24Z"
     },
     {
       "id": "8c22bf569a5d32e3",
@@ -198,7 +198,7 @@
         "content": "---\ncategory: \"Talks & Panels\"\ntitle: \"Privacy AI and the Future of HIPAA\"\nsource: \"Second Opinion Media\"\ndate_display: \"June 2026\"\narticle_url: \"https://www.secondopinion.media/privacy-ai-and-the-future-of-hipaa/\"\nweight: 1\n---\n"
       },
       "first_seen": "2026-11-26T00:16:54Z",
-      "last_seen": "2026-12-21T13:07:50Z"
+      "last_seen": "2026-12-28T13:13:24Z"
     },
     {
       "id": "e0ab8376ea9c6d10",
@@ -252,7 +252,7 @@
         "content": "---\ncategory: \"Talks & Panels\"\ntitle: \"American Urological Association Annual Meeting 2026\"\nsource: \"Society of Academic Urologists\"\ndate_display: \"May 2026\"\narticle_url: \"https://sauweb.org/wp-content/uploads/2026/07/0850_DANIEL_Jodi.pdf\"\nweight: 1\n---\n"
       },
       "first_seen": "2026-11-26T00:16:54Z",
-      "last_seen": "2026-12-04T00:02:22Z",
+      "last_seen": "2026-12-28T13:13:24Z",
       "sources": [
         {
           "url": "https://sauweb.org/wp-content/uploads/2026/07/0850_DANIEL_Jodi.pdf",
@@ -428,7 +428,7 @@
         "content": "---\ncategory: \"Articles & Commentary\"\ntitle: \"OCR Finalizes Long-Awaited HIPAA Privacy Rule Changes, Bringing Health Apps into Focus\"\nsource: \"The Data Advisor\"\ndate_display: \"November 2026\"\narticle_url: \"https://www.wsgrdataadvisor.com/2026/11/ocr-finalizes-long-awaited-hipaa-privacy-rule-changes-bringing-health-apps-into-focus/\"\nweight: 1\n---\n"
       },
       "first_seen": "2026-12-04T00:02:22Z",
-      "last_seen": "2026-12-21T13:07:50Z"
+      "last_seen": "2026-12-28T13:13:24Z"
     },
     {
       "id": "c20dfaec478db3df",
@@ -455,7 +455,7 @@
         "content": "---\ncategory: \"Articles & Commentary\"\ntitle: \"2026 Year in Preview: AI Regulatory Developments for Companies to Watch Out For\"\nsource: \"The Data Advisor\"\ndate_display: \"January 2026\"\narticle_url: \"https://www.wsgrdataadvisor.com/2026/01/2026-year-in-preview-ai-regulatory-developments-for-companies-to-watch-out-for/\"\nweight: 1\n---\n"
       },
       "first_seen": "2026-12-04T00:02:22Z",
-      "last_seen": "2026-12-21T13:07:50Z"
+      "last_seen": "2026-12-28T13:13:24Z"
     },
     {
       "id": "2e978f3e5b695a1f",
@@ -482,7 +482,7 @@
         "content": "---\ncategory: \"Articles & Commentary\"\ntitle: \"Legal Framework for AI in Mental Healthcare\"\nsource: \"The Data Advisor\"\ndate_display: \"October 2025\"\narticle_url: \"https://www.wsgrdataadvisor.com/2025/10/legal-framework-for-ai-in-mental-healthcare/\"\nweight: 1\n---\n"
       },
       "first_seen": "2026-12-04T00:02:22Z",
-      "last_seen": "2026-12-21T13:07:50Z"
+      "last_seen": "2026-12-28T13:13:24Z"
     },
     {
       "id": "fbd6823788d42982",
@@ -563,10 +563,10 @@
         "collection": "media",
         "slug": "policy-in-the-fast-lane-w-jodi-daniel",
         "path": "_media/policy-in-the-fast-lane-w-jodi-daniel.md",
-        "content": "---\ncategory: \"Podcasts & Interviews\"\ntitle: \"Policy in the Fast Lane w. Jodi Daniel\"\nsource: \"Inside MedTech Innovation\"\nsort_date: \"2025-04-01\"\narticle_url: \"https://podcasts.apple.com/sg/podcast/policy-in-the-fast-lane-w-jodi-daniel/id1761418133?i=1000702980107\"\npublished: true\n---\n"
+        "content": "---\ncategory: \"Podcasts & Interviews\"\ntitle: \"Policy in the Fast Lane w. Jodi Daniel\"\nsource: \"Inside MedTech Innovation\"\nsort_date: \"2025-04-10\"\narticle_url: \"https://podcasts.apple.com/sg/podcast/policy-in-the-fast-lane-w-jodi-daniel/id1761418133?i=1000702980107\"\npublished: true\n---\n"
       },
       "first_seen": "2026-12-08T02:58:25Z",
-      "last_seen": "2026-12-15T10:48:05Z",
+      "last_seen": "2026-12-28T13:13:24Z",
       "possible_duplicates": [
         {
           "where": "site",
@@ -608,7 +608,7 @@
         "content": "---\ncategory: \"Articles & Commentary\"\ntitle: \"In Their Own Words: Q&A with Steve Posnack, Principal Deputy National Coordinator, Office of the National Coordinator for Health IT\"\nsource: \"The Consult\"\nsort_date: \"2026-12-07\"\narticle_url: \"https://www.theconsultblog.com/2026/12/in-their-own-words-qa-with-steve-posnack-principal-deputy-national-coordinator-office-of-the-national-coordinator-for-health-it/\"\npublished: true\n---\n"
       },
       "first_seen": "2026-12-15T10:48:05Z",
-      "last_seen": "2026-12-21T13:07:50Z",
+      "last_seen": "2026-12-28T13:13:24Z",
       "possible_duplicates": [
         {
           "where": "finding",
@@ -648,7 +648,7 @@
         "content": "---\ncategory: \"Articles & Commentary\"\ntitle: \"HTI-5 and the Shifting Role of Health IT Certification\"\nsource: \"The Consult\"\nsort_date: \"2026-10-30\"\narticle_url: \"https://www.theconsultblog.com/2026/10/hti-5-and-the-shifting-role-of-health-it-certification/\"\npublished: true\n---\n"
       },
       "first_seen": "2026-12-15T10:48:05Z",
-      "last_seen": "2026-12-21T13:07:50Z"
+      "last_seen": "2026-12-28T13:13:24Z"
     },
     {
       "id": "6277c8a6591bf9e3",
@@ -895,6 +895,152 @@
       },
       "first_seen": "2026-12-21T13:07:50Z",
       "last_seen": "2026-12-21T13:07:50Z"
+    },
+    {
+      "id": "26094c6e35d3dace",
+      "status": "confirmed",
+      "kind": "past_talk",
+      "title": "Health Data and AI",
+      "outlet": "Wilson Sonsini",
+      "date": "2026-12-08",
+      "end_date": null,
+      "primary_url": "https://www.theconsultblog.com/",
+      "other_urls": [
+        "https://www.linkedin.com/in/jodidaniel/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.theconsultblog.com/",
+          "excerpt": "…with Steve Posnack, Principal Deputy National Coordinator, Office of the National Coordinator for Health IT By Jodi Daniel on December 7, 2026 In Their Own Words is a new Q&A series on The Consult featuring the regulators, policymakers,…"
+        },
+        {
+          "url": "https://www.linkedin.com/in/jodidaniel/",
+          "author": "Jodi Goldstein Daniel",
+          "excerpt": "Jodi Goldstein Daniel - Wilson Sonsini Goodrich & Rosati | LinkedIn Skip to main content LinkedIn Top Content People Learning Jobs…"
+        }
+      ],
+      "reasons": [],
+      "entry": {
+        "collection": "media",
+        "slug": "health-data-and-ai",
+        "path": "_media/health-data-and-ai.md",
+        "content": "---\ncategory: \"Talks & Panels\"\ntitle: \"Health Data and AI\"\nsource: \"Wilson Sonsini\"\nsort_date: \"2026-12-08\"\narticle_url: \"https://www.theconsultblog.com/\"\npublished: true\n---\n"
+      },
+      "possible_duplicates": [
+        {
+          "where": "finding",
+          "title": "Clinical AI and Health Tech: An Inflection Point",
+          "date": "2026-12-08",
+          "outlet": "Wilson Sonsini",
+          "url": "https://www.theconsultblog.com/2026/12/webinar-health-data-and-ai-december-8-2026-1100-a-m-pt/",
+          "id": "a619f0f277829ae2",
+          "decision": null
+        }
+      ],
+      "first_seen": "2026-12-28T13:13:24Z",
+      "last_seen": "2026-12-28T13:13:24Z"
+    },
+    {
+      "id": "463b0335ddb43fdf",
+      "status": "unconfirmed",
+      "kind": "authored_article",
+      "title": "Evolving Expectations for AI in Mental Health",
+      "outlet": "Wilson Sonsini",
+      "date": "2026-09-22",
+      "end_date": null,
+      "primary_url": "https://www.wsgr.com/en/insights/evolving-expectations-for-ai-in-mental-health.html",
+      "other_urls": [
+        "https://www.allhealthpolicy.org/events/health-data-privacy-in-the-ai-era-navigating-federal-and-state-protections-and-emerging-risks"
+      ],
+      "sources": [
+        {
+          "url": "https://www.allhealthpolicy.org/events/health-data-privacy-in-the-ai-era-navigating-federal-and-state-protections-and-emerging-risks",
+          "excerpt": "…Medical Association, whose support makes this educational programming possible. Speakers and experts Speakers Jodi Daniel, J.D., MPHModeratorPartner, Wilson Sonsini Goodrich & RosatiBio Jodi Daniel is a partner at Wilson Sonsini where…"
+        }
+      ],
+      "reasons": [
+        {
+          "url": "https://www.wsgr.com/en/insights/evolving-expectations-for-ai-in-mental-health.html",
+          "main": true,
+          "code": "http-status",
+          "detail": "403",
+          "text": "turned away the search's automatic check."
+        }
+      ],
+      "entry": {
+        "collection": "media",
+        "slug": "evolving-expectations-for-ai-in-mental-health",
+        "path": "_media/evolving-expectations-for-ai-in-mental-health.md",
+        "content": "---\ncategory: \"Articles & Commentary\"\ntitle: \"Evolving Expectations for AI in Mental Health\"\nsource: \"Wilson Sonsini\"\nsort_date: \"2026-09-22\"\narticle_url: \"https://www.wsgr.com/en/insights/evolving-expectations-for-ai-in-mental-health.html\"\npublished: true\n---\n"
+      },
+      "possible_duplicates": [
+        {
+          "where": "site",
+          "title": "Health Data Privacy in the AI Era: Navigating Federal and State Protections and Emerging Risks (moderator)",
+          "date": "2026-10-22",
+          "outlet": "Alliance for Health Policy, congressional briefing, Washington, D.C.",
+          "url": "https://www.allhealthpolicy.org/events/health-data-privacy-in-the-ai-era-navigating-federal-and-state-protections-and-emerging-risks",
+          "path": "_media/health-data-privacy-in-the-ai-era-navigating-federal-and.md",
+          "collection": "media",
+          "slug": "health-data-privacy-in-the-ai-era-navigating-federal-and"
+        },
+        {
+          "where": "finding",
+          "title": "Evolving Expectations for AI in Mental Health",
+          "date": "2026-09-28",
+          "outlet": "The Consult",
+          "url": "https://www.theconsultblog.com/2026/09/evolving-expectations-for-ai-in-mental-health/",
+          "id": "7e0758667770c09b",
+          "decision": null
+        }
+      ],
+      "first_seen": "2026-12-28T13:13:24Z",
+      "last_seen": "2026-12-28T13:13:24Z"
+    },
+    {
+      "id": "067dd3e98d57e667",
+      "status": "unconfirmed",
+      "kind": "past_talk",
+      "title": "ADAPT 2026",
+      "outlet": "Healthcare Trust Institute",
+      "date": "2026-10-15",
+      "end_date": null,
+      "primary_url": "http://adapt-conference.com/speaker/jodi-daniel/",
+      "other_urls": [
+        "https://www.wsgr.com/en/events/index.html?in=17736"
+      ],
+      "sources": [
+        {
+          "url": "http://adapt-conference.com/speaker/jodi-daniel/",
+          "excerpt": "Jodi Daniel - ADAPT Skip to main content Agenda Hotel & Travel Speakers Sponsors Register ADAPT 2025 Recap Register Now Jodi…"
+        }
+      ],
+      "reasons": [
+        {
+          "url": "https://www.wsgr.com/en/events/index.html?in=17736",
+          "main": false,
+          "code": "http-status",
+          "detail": "403",
+          "text": "turned away the search's automatic check.",
+          "title": "Just a moment..."
+        },
+        {
+          "url": "",
+          "main": false,
+          "code": "no-second-source",
+          "detail": "",
+          "text": "Only one website backed it up, and the search needs two separate ones.",
+          "whole": true
+        }
+      ],
+      "entry": {
+        "collection": "media",
+        "slug": "adapt-2026",
+        "path": "_media/adapt-2026.md",
+        "content": "---\ncategory: \"Talks & Panels\"\ntitle: \"ADAPT 2026\"\nsource: \"Healthcare Trust Institute\"\nsort_date: \"2026-10-15\"\narticle_url: \"http://adapt-conference.com/speaker/jodi-daniel/\"\npublished: true\n---\n"
+      },
+      "first_seen": "2026-12-28T13:13:24Z",
+      "last_seen": "2026-12-28T13:13:24Z"
     }
   ]
 }
