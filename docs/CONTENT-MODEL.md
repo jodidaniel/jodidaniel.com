@@ -66,9 +66,9 @@ honestly.
   owner can upload a different picture in `/admin` without it. Unit tests:
   `scripts/test-share-image.rb`.
 
-- **The daily media round trip does not use this field** (cms-platform#1367).
+- **The weekly media round trip does not use this field** (cms-platform#1367).
   The `cms-media-roundtrip` loop (`.github/workflows/cms-media-roundtrip.yml`,
-  daily 15:37 UTC) uploads its test picture into the hidden test entry
+  Thursdays 15:37 UTC) uploads its test picture into the hidden test entry
   `_data/e2e_publish_loop.yml`, which no public page reads, then clears it and
   deletes the upload.
 - **`_data/settings.yml` holds no comments.** Decap rewrites the whole file on

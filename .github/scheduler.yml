@@ -34,12 +34,15 @@ cms-automerge-nudge.yml:
     - cron: "*/5 * * * *"
 
 cms-media-roundtrip.yml:
+  # Thursdays 15:37 UTC. Weekly, on a different day from the host loop.
   schedules:
-    - cron: "37 15 * * *"
+    - cron: "37 15 * * 4"
 
 cms-publish-loop-host.yml:
+  # Tuesdays 12:23 UTC. Weekly: a platform bump that touches the publish path
+  # and an admin/** or _config.yml change also run this loop at once.
   schedules:
-    - cron: "23 12 * * *"
+    - cron: "23 12 * * 2"
 
 cross-post.yml:
   # Weekly (Mondays): the scheduled run ONLY checks the LinkedIn token's age
