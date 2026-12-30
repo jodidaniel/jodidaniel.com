@@ -40,6 +40,8 @@
 #   CREATE_OIDC_PROVIDER=false   (the account's one GitHub OIDC provider exists)
 #   CREATE_APEX_DNS_RECORDS=false (the apex alias is not managed by this stack)
 #   GITHUB_ORG=jodidaniel, MEDIA_ARCHIVE_BUCKET=jodidaniel-com-media-archive
+#   MEDIA_ARCHIVE_UPLOADER=true  (the create-only IAM user the weekly Chrome PDF
+#     job on Adam's laptop uploads as; scripts/chrome-pdf-capture/README.md)
 # ADMIN_DOMAIN defaults to admin.<apex> (the editor's own host, cms-platform#517)
 # and, unlike the pins above, can be overridden: empty rolls it back.
 # They override the caller's environment and site-params.env on purpose. The
@@ -105,6 +107,7 @@ export CREATE_OIDC_PROVIDER="false"
 export CREATE_APEX_DNS_RECORDS="false"
 export GITHUB_ORG="jodidaniel"
 export MEDIA_ARCHIVE_BUCKET="jodidaniel-com-media-archive"
+export MEDIA_ARCHIVE_UPLOADER="true"
 export GITHUB_REPO="${GITHUB_REPO:-jodidaniel.com}"
 export APEX_DOMAIN="${APEX_DOMAIN:-jodidaniel.com}"
 # The editor's own host (cms-platform#517; runbook: cms-platform
