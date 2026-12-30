@@ -1,0 +1,6 @@
+# Pinned for chrome_pdf.py (render, check). pypdf matches cms-platform's pdf-archive job.
+PyYAML==6.0.5
+pypdf==7.4.0
+readability-lxml==0.9
+lxml-html-clean==0.4.8
+weasyprint==70.0

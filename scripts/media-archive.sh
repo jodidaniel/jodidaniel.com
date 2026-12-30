@@ -41,7 +41,10 @@ case "${1:-}" in
     # No public-read ACL, ever: the bucket blocks public access and the ONLY
     # sanctioned route to the public web is the deploy step, which copies an
     # object out only when its entry carries `pdf_public: true`.
-    aws s3 cp "$src" "s3://${BUCKET}/${PREFIX}/${name}" --content-type application/pdf
+    # Create-only: an object of that name already there answers 412 instead of
+    # being replaced (the archive's create-only IAM grant requires it, too).
+    aws s3api put-object --bucket "$BUCKET" --key "${PREFIX}/${name}" --body "$src" \
+      --content-type application/pdf --if-none-match '*' >/dev/null
     echo "uploaded ${name} — now set pdf_archive_file: \"${name}\" on the media item"
     ;;
   get)
