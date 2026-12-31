@@ -202,6 +202,13 @@
       "attempts": 3,
       "last_try": "2026-12-18",
       "failure": "blocked"
+    },
+    "modernizing-fda-oversight-of-clinical-ai": {
+      "state": "retrying",
+      "attempts": 1,
+      "last_try": "2026-12-31",
+      "failure": "blocked",
+      "next_try": "2027-01-01"
     }
   }
 }
