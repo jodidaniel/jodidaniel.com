@@ -205,10 +205,10 @@
     },
     "modernizing-fda-oversight-of-clinical-ai": {
       "state": "retrying",
-      "attempts": 1,
-      "last_try": "2026-12-31",
+      "attempts": 2,
+      "last_try": "2027-01-01",
       "failure": "blocked",
-      "next_try": "2027-01-01"
+      "next_try": "2027-01-08"
     }
   }
 }
